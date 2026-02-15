@@ -1,17 +1,16 @@
 import {
-  TextInput,
-  Textarea,
   Divider,
-  Subtitle,
-  Text,
-  Button,
-  Switch,
-  NumberInput,
   Select,
+  SelectContent,
   SelectItem,
-  MultiSelect,
-  MultiSelectItem,
-} from "@tremor/react";
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
+import { Button, Switch } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Textarea } from "@/components/ui/Textarea";
 import { FormEvent, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { MaintenanceRule } from "./model";
@@ -164,24 +163,24 @@ export default function CreateOrUpdateMaintenanceRule({
       className="py-2"
       onSubmit={editMode ? updateMaintenanceRule : addMaintenanceRule}
     >
-      <Subtitle>Maintenance Rule Metadata</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Maintenance Rule Metadata</p>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Name<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <TextInput
           placeholder="Maintenance Name"
           required={true}
           value={maintenanceName}
-          onValueChange={setMaintenanceName}
+          onChange={(e) => setMaintenanceName(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text>Description</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">Description</p>
         <Textarea
           placeholder="Maintenance Description"
           value={description}
-          onValueChange={setDescription}
+          onChange={(e) => setDescription(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
@@ -201,9 +200,9 @@ export default function CreateOrUpdateMaintenanceRule({
         </MultiSelect>
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Start At<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <DatePicker
           onChange={(date) => setStartTime(date)}
           showTimeSelect
@@ -217,49 +216,55 @@ export default function CreateOrUpdateMaintenanceRule({
         />
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           End After<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <div className="flex gap-2">
-          <NumberInput
+          <input
+            type="number"
             value={endInterval}
-            onValueChange={setEndInterval}
+            onChange={(e) => setEndInterval(Number(e.target.value) || 0)}
             min={1}
+            className="w-full rounded-md border border-gray-300 dark:border-gray-800 px-3 py-2 text-sm"
           />
           <Select value={intervalType} onValueChange={setIntervalType}>
-            <SelectItem value="minutes">Minutes</SelectItem>
-            <SelectItem value="hours">Hours</SelectItem>
-            <SelectItem value="days">Days</SelectItem>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="minutes">Minutes</SelectItem>
+              <SelectItem value="hours">Hours</SelectItem>
+              <SelectItem value="days">Days</SelectItem>
+            </SelectContent>
           </Select>
         </div>
-        <Text className="text-xs text-red-400">
+        <p className="text-xs text-red-400">
           * Please adjust when editing existing maintenance rule, as this is
           calculated upon submit.
-        </Text>
+        </p>
       </div>
       <div className="flex items-center space-x-3 mt-2.5 w-[300px] justify-between">
         <label
           htmlFor="ignoreSwitch"
-          className="text-tremor-default text-tremor-content dark:text-dark-tremor-content"
+          className="text-sm text-gray-700 dark:text-gray-300"
         >
           {ignoreText}
         </label>
-        <Switch id="ignoreSwitch" checked={suppress} onChange={setSuppress} />
+        <Switch id="ignoreSwitch" checked={suppress} onCheckedChange={setSuppress} />
       </div>
       <div className="flex items-center space-x-3 w-[300px] justify-between mt-2.5">
         <label
           htmlFor="enabledSwitch"
-          className="text-tremor-default text-tremor-content dark:text-dark-tremor-content"
+          className="text-sm text-gray-700 dark:text-gray-300"
         >
           Whether this rule is enabled or not
         </label>
-        <Switch id="enabledSwitch" checked={enabled} onChange={setEnabled} />
+        <Switch id="enabledSwitch" checked={enabled} onCheckedChange={setEnabled} />
       </div>
       <Divider />
       <div className={"space-x-1 flex flex-row justify-end items-center"}>
         {editMode ? (
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             onClick={exitEditMode}
@@ -269,7 +274,7 @@ export default function CreateOrUpdateMaintenanceRule({
         ) : null}
         <Button
           disabled={!submitEnabled()}
-          color="orange"
+          color="blue"
           size="xs"
           type="submit"
         >

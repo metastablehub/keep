@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "@tremor/react";
 import { TbChevronCompactRight, TbChevronCompactLeft } from "react-icons/tb";
 import { useLocalStorage } from "utils/hooks/useLocalStorage";
 
@@ -16,11 +15,11 @@ export const MinimizeMenuButton = () => {
         className="flex items-center justify-center"
         onClick={() => setisMenuMinimized(!isMenuMinimized)}
       >
-        <Icon
-          className="text-slate-600 p-0 opacity-50 hover:opacity-100"
-          icon={isMenuMinimized ? TbChevronCompactRight : TbChevronCompactLeft}
-          size="lg"
-        />
+        {isMenuMinimized ? (
+          <TbChevronCompactRight className="size-6 text-slate-600 p-0 opacity-50 hover:opacity-100" />
+        ) : (
+          <TbChevronCompactLeft className="size-6 text-slate-600 p-0 opacity-50 hover:opacity-100" />
+        )}
       </button>
     </div>
   );

@@ -4,16 +4,13 @@ import { useState, use } from "react";
 import { ExecutionsTable } from "../../../../../components/table/ExecutionsTable";
 import {
   Card,
-  Title,
-  Icon,
-  Subtitle,
   Table,
   TableHead,
   TableRow,
   TableHeaderCell,
   TableBody,
   TableCell,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { useEnrichmentEvents } from "@/utils/hooks/useEnrichmentEvents";
 import { Link } from "@/components/ui";
 import {
@@ -55,13 +52,13 @@ export default function MappingExecutionsPage(props: {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <Subtitle className="text-sm">
+        <p className="text-gray-500 dark:text-gray-400 text-sm">
           <Link href="/mapping">All Rules</Link>{" "}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+          <ArrowRightIcon className="size-4" />{" "}
           {rule?.name || `Rule ${params.rule_id}`}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" /> Executions
-        </Subtitle>
-        <Title>Mapping Rule Executions</Title>
+          <ArrowRightIcon className="size-4" /> Executions
+        </p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Mapping Rule Executions</h3>
       </div>
 
       <div className="space-y-4">
@@ -82,7 +79,7 @@ export default function MappingExecutionsPage(props: {
               className="flex justify-between items-center cursor-pointer"
               onClick={() => setIsDataPreviewExpanded(!isDataPreviewExpanded)}
             >
-              <Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
                 Data Preview
                 <Tooltip
                   content={
@@ -92,12 +89,12 @@ export default function MappingExecutionsPage(props: {
                 >
                   <QuestionMarkCircleIcon className="w-4 h-4 ml-1 text-gray-400" />
                 </Tooltip>
-              </Title>
-              <Icon
-                icon={isDataPreviewExpanded ? ChevronUpIcon : ChevronDownIcon}
-                color="gray"
-                size="xs"
-              />
+              </h3>
+              {isDataPreviewExpanded ? (
+                <ChevronUpIcon className="size-4 text-gray-500" />
+              ) : (
+                <ChevronDownIcon className="size-4 text-gray-500" />
+              )}
             </div>
             {isDataPreviewExpanded && (
               <div className="mt-4 max-h-96 overflow-auto">

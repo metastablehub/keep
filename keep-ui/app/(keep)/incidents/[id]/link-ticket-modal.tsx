@@ -1,9 +1,16 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { Button, Text, Select, SelectItem } from "@tremor/react";
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
-import { TextInput } from "@/components/ui";
+import { TextInput } from "@/components/ui/TextInput";
 import { DynamicImageProviderIcon } from "@/components/ui";
 import { useApi } from "@/shared/lib/hooks/useApi";
 import { useFetchProviders } from "@/app/(keep)/providers/page.client";
@@ -117,9 +124,9 @@ export function LinkTicketModal({
         className="w-[500px]"
       >
         <div className="flex flex-col gap-4">
-          <Text className="text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Loading ticketing providers...
-          </Text>
+          </p>
           <div className="flex justify-end">
             <Button variant="secondary" onClick={handleCancel}>
               Close
@@ -140,9 +147,9 @@ export function LinkTicketModal({
         className="w-[500px]"
       >
         <div className="flex flex-col gap-4">
-          <Text className="text-red-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500 text-red-500">
             No ticketing providers are configured. Please configure a ticketing provider first.
-          </Text>
+          </p>
           <div className="flex justify-end">
             <Button variant="secondary" onClick={handleCancel}>
               Close
@@ -163,15 +170,18 @@ export function LinkTicketModal({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {ticketingProviders.length > 1 && (
           <div>
-            <Text className="mb-2">
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
               Ticketing Provider <span className="text-red-500">*</span>
-            </Text>
+            </p>
             <Select
-              placeholder="Select a ticketing provider"
               value={selectedProviderId}
               onValueChange={setSelectedProviderId}
               disabled={isLoading}
             >
+              <SelectTrigger>
+                <SelectValue placeholder="Select a ticketing provider" />
+              </SelectTrigger>
+              <SelectContent>
               {ticketingProviders.map((provider) => (
                 <SelectItem key={provider.id} value={provider.id}>
                   <div className="flex items-center gap-2">
@@ -195,6 +205,7 @@ export function LinkTicketModal({
                   </div>
                 </SelectItem>
               ))}
+              </SelectContent>
             </Select>
           </div>
         )}
@@ -202,7 +213,7 @@ export function LinkTicketModal({
         {/* Show selected provider info if there's a single ticketing provider or provider is selected */}
         {(ticketingProviders.length === 1 || selectedProviderId) && (
           <>
-            <Text className="text-sm font-medium mb-1">Selected Provider</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500 font-medium mb-1">Selected Provider</p>
             <div className="bg-gray-50 p-3 rounded-md space-y-2">
               <div className="flex items-center gap-3">
                 {selectedProvider && (
@@ -214,23 +225,23 @@ export function LinkTicketModal({
                       alt={selectedProvider.type}
                       providerType={selectedProvider.type}
                     />
-                    <Text className="text-base text-gray-600">
+                    <p className="text-sm text-gray-500 dark:text-gray-500 text-base text-gray-600">
                       {selectedProvider.display_name || selectedProvider.id}
-                    </Text>
+                    </p>
                   </>
                 )}
               </div>
-              <Text className="text-xsm text-gray-500 ml-2 break-all">
+              <p className="text-sm text-gray-500 dark:text-gray-500 text-xs ml-2 break-all">
                 {selectedProvider ? getProviderBaseUrl(selectedProvider) : ""}
-              </Text>
+              </p>
             </div>
           </>
         )}
 
         <div>
-          <Text className="mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
             Ticket ID <span className="text-gray-500">(optional)</span>
-          </Text>
+          </p>
           <TextInput
             placeholder={`Enter ${selectedProvider?.display_name || 'ticketing'} ticket ID`}
             value={ticketId}
@@ -240,9 +251,9 @@ export function LinkTicketModal({
         </div>
 
         <div>
-          <Text className="mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
             Ticket URL <span className="text-red-500">*</span>
-          </Text>
+          </p>
           <TextInput
             placeholder="Enter the full URL to the ticket (e.g., https://company.atlassian.net/browse/PROJ-123)"
             value={ticketUrl}
@@ -262,7 +273,6 @@ export function LinkTicketModal({
           </Button>
           <Button
             variant="primary"
-            color="orange"
             type="submit"
             disabled={isLoading || !ticketUrl.trim() || (ticketingProviders.length > 1 && !selectedProviderId)}
           >

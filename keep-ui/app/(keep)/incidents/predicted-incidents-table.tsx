@@ -1,4 +1,5 @@
-import { Button, Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
+import { Button } from "@/components/ui";
 import {
   DisplayColumnDef,
   ExpandedState,
@@ -86,9 +87,8 @@ export default function PredictedIncidentsTable({
         <div className={"space-x-1 flex flex-row items-center justify-center"}>
           {/*If user wants to edit the mapping. We use the callback to set the data in mapping.tsx which is then passed to the create-new-mapping.tsx form*/}
           <Button
-            color="orange"
             size="xs"
-            tooltip="Confirm incident"
+            title="Confirm incident"
             variant="secondary"
             icon={MdDone}
             onClick={async (e: React.MouseEvent) => {
@@ -98,10 +98,9 @@ export default function PredictedIncidentsTable({
             }}
           />
           <Button
-            color="red"
             size="xs"
             variant="secondary"
-            tooltip={"Discard"}
+            tooltip="Discard"
             icon={MdBlock}
             onClick={async (e: React.MouseEvent) => {
               e.preventDefault();

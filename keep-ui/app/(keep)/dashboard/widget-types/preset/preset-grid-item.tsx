@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { WidgetData, WidgetType, PresetPanelType } from "../../types";
 import { usePresetAlertsCount } from "@/features/presets/custom-preset-links";
 import { useDashboardPreset } from "@/utils/hooks/useDashboardPresets";
-import { Button, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { FireIcon } from "@heroicons/react/24/outline";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import Skeleton from "react-loading-skeleton";
@@ -164,12 +164,10 @@ const PresetGridItem: React.FC<GridItemProps> = ({ item }) => {
               )}
 
               {preset?.counter_shows_firing_only && (
-                <Icon
-                  className="p-0"
+                <FireIcon
+                  className="p-0 size-5"
                   style={{ color: getColor() }}
-                  size={"md"}
-                  icon={FireIcon}
-                ></Icon>
+                />
               )}
             </>
           )}
@@ -196,7 +194,6 @@ const PresetGridItem: React.FC<GridItemProps> = ({ item }) => {
         </div>
         <div className="flex items-center">
           <Button
-            color="orange"
             variant="secondary"
             size="xs"
             onClick={handleGoToPresetClick}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { MdLink, MdOutlineBookmarkAdd, MdOutlineOpenInNew } from "react-icons/md";
 import { type IncidentDto } from "@/entities/incidents/model";
 import { LinkTicketModal } from "./link-ticket-modal";
@@ -74,7 +74,6 @@ export function TicketingIncidentOptions({
     <>
       {linkedTicket ? (
         <Button
-          color="orange"
           size="xs"
           variant="secondary"
           className="!py-0.5 mr-2"
@@ -87,7 +86,6 @@ export function TicketingIncidentOptions({
       ) : (
         <>
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             className="!py-0.5 mr-2"
@@ -97,7 +95,6 @@ export function TicketingIncidentOptions({
             Create New Ticket
           </Button>
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             className="!py-0.5 mr-2"

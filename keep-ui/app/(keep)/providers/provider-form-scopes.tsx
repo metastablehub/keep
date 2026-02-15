@@ -1,18 +1,18 @@
 import {
   Accordion,
-  AccordionHeader,
-  AccordionBody,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Badge,
+  Button,
+  Callout,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
-  Icon,
-  Button,
-  Callout,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { Provider } from "@/shared/api/providers";
 import {
   ArrowPathIcon,
@@ -35,18 +35,18 @@ const ProviderFormScopes = ({
     (scope) => scope !== true && scope !== undefined
   );
   return (
-    <Accordion className="mb-5" defaultOpen={true}>
-      <AccordionHeader>Scopes</AccordionHeader>
-      <AccordionBody className="overflow-hidden">
+    <Accordion type="single" collapsible defaultValue="scopes" className="mb-5">
+      <AccordionItem value="scopes">
+        <AccordionTrigger>Scopes</AccordionTrigger>
+        <AccordionContent className="overflow-hidden">
         {provider.installed && (
           <Button
-            color="gray"
             size="xs"
-            icon={ArrowPathIcon}
             onClick={onRevalidate}
             variant="secondary"
-            loading={refreshLoading}
+            isLoading={refreshLoading}
           >
+            <ArrowPathIcon className="size-4 mr-1" aria-hidden="true" />
             Validate Scopes
           </Button>
         )}
@@ -54,7 +54,7 @@ const ProviderFormScopes = ({
           <Callout
             title="Installed With Missing Scopes"
             className="mt-5"
-            color="gray"
+            variant="neutral"
           >
             Provider is installed. Ignore missing scopes if you don&apos;t need
             related features.
@@ -93,12 +93,12 @@ const ProviderFormScopes = ({
                     </TableCell>
                     <TableCell id="scope-badge">
                       <Badge
-                        color={
+                        variant={
                           validatedScopes[scope.name] === true // scope is tested and valid
-                            ? "emerald"
+                            ? "success"
                             : validatedScopes[scope.name] === undefined // scope was not tested
-                            ? "gray"
-                            : "red" // scope was tested and is a string, meaning it has an error
+                            ? "neutral"
+                            : "error" // scope was tested and is a string, meaning it has an error
                         }
                         className={`truncate ${
                           isScopeLong ? "max-w-lg" : "max-w-xs"
@@ -115,12 +115,9 @@ const ProviderFormScopes = ({
                       <div className="flex items-center break-words whitespace-normal">
                         {scope.description}
                         {scope.mandatory_for_webhook ? (
-                          <Icon
-                            icon={QuestionMarkCircleIcon}
-                            variant="simple"
-                            color="gray"
-                            size="sm"
-                            tooltip="Mandatory for webhook installation"
+                          <QuestionMarkCircleIcon
+                            className="size-5 text-gray-500 ml-1"
+                            title="Mandatory for webhook installation"
                           />
                         ) : null}
                       </div>
@@ -131,7 +128,8 @@ const ProviderFormScopes = ({
             }
           </TableBody>
         </Table>
-      </AccordionBody>
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   );
 };

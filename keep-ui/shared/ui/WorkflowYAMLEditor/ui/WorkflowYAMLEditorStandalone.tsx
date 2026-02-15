@@ -8,7 +8,7 @@ import { useProviders } from "@/utils/hooks/useProviders";
 import { useWorkflowActions } from "@/entities/workflows/model/useWorkflowActions";
 import { WorkflowYamlEditorHeader } from "./WorkflowYamlEditorHeader";
 import { getOrderedWorkflowYamlString } from "@/entities/workflows/lib/yaml-utils";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { WorkflowTestRunButton } from "@/features/workflows/test-run";
 import { useWorkflowYAMLEditorStore } from "@/entities/workflows/model/workflow-yaml-editor-store";
 
@@ -138,7 +138,6 @@ export function WorkflowYAMLEditorStandalone({
           data-testid="wf-yaml-editor-test-run-button"
         />
         <Button
-          color="orange"
           size="sm"
           className="min-w-28 relative disabled:opacity-70"
           disabled={!hasUnsavedChanges || isSaving}

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useWorkflowStore } from "@/entities/workflows";
 import { StepEditorV2 } from "./StepEditor";
-import { Divider } from "@tremor/react";
+import { Divider } from "@/components/tremor-raw";
 import clsx from "clsx";
 import { ChevronRightIcon, Cog8ToothIcon } from "@heroicons/react/24/outline";
 import { WorkflowToolbox } from "../WorkflowToolbox";

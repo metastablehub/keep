@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { IncidentDto } from "@/entities/incidents/model";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
 import { useIncidentAlerts } from "@/utils/hooks/useIncidents";
-import { Button, Card } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
 import { AlertSeverity } from "@/entities/alerts/ui";
 import { AlertDto, AuditEvent } from "@/entities/alerts/model";
 import {
@@ -262,7 +262,7 @@ const IncidentTimelineNoAlerts: React.FC = () => {
         description="No alerts found for this incident. Go to the alerts feed and assign alerts to view the timeline."
       >
         <Button
-          color="orange"
+          color="blue"
           variant="primary"
           size="md"
           onClick={() => router.push("/alerts/feed")}

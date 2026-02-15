@@ -2,7 +2,7 @@ import Modal from "@/components/ui/Modal";
 import "react-loading-skeleton/dist/skeleton.css";
 import { WorkflowTemplates } from "./workflow-templates";
 import { useRouter } from "next/navigation";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { PageSubtitle } from "@/shared/ui";
 
 interface CreateWorkflowModalProps {
@@ -32,7 +32,6 @@ export const CreateWorkflowModal: React.FC<CreateWorkflowModalProps> = ({
               Or skip this, and{" "}
               <Button
                 className="ml-2"
-                color="orange"
                 size="xs"
                 variant="primary"
                 onClick={() => router.push("/workflows/builder")}

@@ -1,12 +1,6 @@
 import { useRef } from "react";
-import {
-  Button,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanels,
-  TabPanel,
-} from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/tremor-raw";
 import { Popover } from "@headlessui/react";
 import { FiSettings } from "react-icons/fi";
 import { FloatingArrow, arrow, offset, useFloating } from "@floating-ui/react";
@@ -46,7 +40,6 @@ export default function SettingsSelection({
         <>
           <Popover.Button
             variant="light"
-            color="gray"
             as={Button}
             icon={FiSettings}
             ref={refs.setReference}
@@ -73,33 +66,33 @@ export default function SettingsSelection({
               className="flex flex-col"
               style={{ maxHeight: "calc(80vh - 40px)" }}
             >
-              <TabGroup className="flex flex-col flex-1">
-                <TabList className="mb-4">
-                  <Tab data-testid="tab-columns">Columns</Tab>
-                  <Tab data-testid="tab-theme">Theme</Tab>
-                  <Tab data-testid="tab-row-style">Row Style</Tab>
-                  <Tab data-testid="tab-action-tray">Action Tray</Tab>
-                </TabList>
-                <TabPanels className="flex-1 overflow-hidden">
-                  <TabPanel className="h-full" data-testid="panel-columns">
+              <Tabs defaultValue="columns" className="flex flex-col flex-1">
+                <TabsList className="mb-4">
+                  <TabsTrigger value="columns" data-testid="tab-columns">Columns</TabsTrigger>
+                  <TabsTrigger value="theme" data-testid="tab-theme">Theme</TabsTrigger>
+                  <TabsTrigger value="row-style" data-testid="tab-row-style">Row Style</TabsTrigger>
+                  <TabsTrigger value="action-tray" data-testid="tab-action-tray">Action Tray</TabsTrigger>
+                </TabsList>
+                <div className="flex-1 overflow-hidden">
+                  <TabsContent value="columns" className="h-full mt-0" data-testid="panel-columns">
                     <ColumnSelection
                       table={table}
                       presetName={presetName}
                       presetId={presetId}
                       onClose={close}
                     />
-                  </TabPanel>
-                  <TabPanel className="h-full" data-testid="panel-theme">
+                  </TabsContent>
+                  <TabsContent value="theme" className="h-full mt-0" data-testid="panel-theme">
                     <AlertTableThemeSelection onClose={close} />
-                  </TabPanel>
-                  <TabPanel className="h-full" data-testid="panel-row-style">
+                  </TabsContent>
+                  <TabsContent value="row-style" className="h-full mt-0" data-testid="panel-row-style">
                     <RowStyleSelection onClose={close} />
-                  </TabPanel>
-                  <TabPanel className="h-full" data-testid="panel-action-tray">
+                  </TabsContent>
+                  <TabsContent value="action-tray" className="h-full mt-0" data-testid="panel-action-tray">
                     <ActionTraySelection onClose={close} />
-                  </TabPanel>
-                </TabPanels>
-              </TabGroup>
+                  </TabsContent>
+                </div>
+              </Tabs>
             </div>
           </Popover.Panel>
         </>

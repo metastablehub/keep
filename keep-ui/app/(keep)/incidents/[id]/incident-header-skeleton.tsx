@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon, Subtitle } from "@tremor/react";
 import { Link } from "@/components/ui";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
 import React from "react";
@@ -8,10 +7,10 @@ import React from "react";
 export function IncidentHeaderSkeleton() {
   return (
     <header className="flex flex-col gap-4">
-      <Subtitle className="text-sm">
+      <p className="text-gray-500 dark:text-gray-400 text-sm">
         <Link href="/incidents">All Incidents</Link>{" "}
-        <Icon icon={ArrowRightIcon} color="gray" size="xs" /> Incident Details
-      </Subtitle>
+        <ArrowRightIcon className="size-4" /> Incident Details
+      </p>
     </header>
   );
 }

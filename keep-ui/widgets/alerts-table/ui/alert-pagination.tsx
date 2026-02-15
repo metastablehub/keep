@@ -6,7 +6,7 @@ import {
   ChevronRightIcon,
   TableCellsIcon,
 } from "@heroicons/react/16/solid";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { SingleValueProps, components, GroupBase } from "react-select";
 import { AlertDto } from "@/entities/alerts/model";
 import { Table } from "@tanstack/react-table";
@@ -48,13 +48,13 @@ export default function AlertPagination({
 
   return (
     <div className="flex justify-between items-center">
-      <Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">
         {pageCount ? (
           <>
             Showing {pageCount === 0 ? 0 : pageIndex + 1} of {pageCount}
           </>
         ) : null}
-      </Text>
+      </p>
       <div className="flex gap-1">
         <Select
           components={{ SingleValue }}
@@ -80,7 +80,6 @@ export default function AlertPagination({
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -89,7 +88,6 @@ export default function AlertPagination({
             onClick={table.previousPage}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -98,7 +96,6 @@ export default function AlertPagination({
             onClick={table.nextPage}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -107,17 +104,15 @@ export default function AlertPagination({
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
         </div>
         {isRefreshAllowed && (
           <Button
             icon={ArrowPathIcon}
-            color="orange"
             size="xs"
             disabled={isValidating}
-            loading={isValidating}
+            isLoading={isValidating}
             onClick={async () => await mutate()}
             title="Refresh"
           />

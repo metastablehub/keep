@@ -1,6 +1,6 @@
 // TODO: move models to entities/alerts
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
-import { Badge, Card, Text } from "@tremor/react";
+import { Badge, Card } from "@/components/tremor-raw";
 
 interface AlertsCountBadgeProps {
   presetCEL: string;
@@ -35,10 +35,10 @@ export const AlertsCountBadge: React.FC<AlertsCountBadgeProps> = ({
               vertical ? "flex-col" : "flex-row"
             } items-center gap-2`}
           >
-            <Badge size="xl" color="orange">
+            <Badge size="lg" variant="warning">
               ...
             </Badge>
-            <Text className="text-sm">Searching...</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500">Searching...</p>
           </div>
         </div>
       </Card>
@@ -58,16 +58,16 @@ export const AlertsCountBadge: React.FC<AlertsCountBadgeProps> = ({
             vertical ? "flex-col" : "flex-row"
           } items-center gap-2`}
         >
-          <Badge data-testid="alerts-count-badge" size="xl" color="orange">
+          <Badge data-testid="alerts-count-badge" size="lg" color="blue">
             {totalCount}
           </Badge>
-          <Text className="text-sm">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             {totalCount === 1 ? "Alert" : "Alerts"} found
-          </Text>
+          </p>
         </div>
       </div>
       {description && (
-        <Text className="text-center text-gray-500 mt-2">{description}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 text-center mt-2">{description}</p>
       )}
     </Card>
   );

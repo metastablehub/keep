@@ -1,6 +1,6 @@
 import { useUIBuilderUnsavedChanges } from "@/entities/workflows/model/workflow-store";
 import { useWorkflowYAMLEditorStore } from "@/entities/workflows/model/workflow-yaml-editor-store";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 
 export function WorkflowUnsavedChangesForm({
   onClose,
@@ -35,12 +35,11 @@ export function WorkflowUnsavedChangesForm({
           <Button
             variant="secondary"
             size="sm"
-            color="rose"
             onClick={onRunWithoutSaving}
           >
             Discard all changes and run
           </Button>
-          <Button variant="primary" size="sm" color="orange" type="submit">
+          <Button variant="primary" size="sm"  type="submit">
             Return to editor
           </Button>
         </div>
@@ -64,7 +63,6 @@ export function WorkflowUnsavedChangesForm({
           <Button
             variant="secondary"
             size="sm"
-            color="orange"
             onClick={onClose}
           >
             Cancel
@@ -73,7 +71,6 @@ export function WorkflowUnsavedChangesForm({
             <Button
               variant="secondary"
               size="sm"
-              color="rose"
               onClick={onRunWithoutSaving}
               data-testid="wf-unsaved-changes-discard-and-run"
             >
@@ -82,7 +79,6 @@ export function WorkflowUnsavedChangesForm({
             <Button
               variant="primary"
               size="sm"
-              color="orange"
               type="submit"
               data-testid="wf-unsaved-changes-save-and-run"
             >
@@ -111,7 +107,6 @@ export function WorkflowUnsavedChangesForm({
           <Button
             variant="secondary"
             size="sm"
-            color="orange"
             onClick={onClose}
           >
             Cancel
@@ -120,7 +115,6 @@ export function WorkflowUnsavedChangesForm({
             <Button
               variant="secondary"
               size="sm"
-              color="orange"
               onClick={onRunWithoutSaving}
               data-testid="wf-unsaved-changes-discard-and-run"
             >
@@ -129,7 +123,6 @@ export function WorkflowUnsavedChangesForm({
             <Button
               variant="primary"
               size="sm"
-              color="orange"
               type="submit"
               data-testid="wf-unsaved-changes-save-and-run"
             >

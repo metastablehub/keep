@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useRef } from "react";
-import { Card, Callout, Button, Badge } from "@tremor/react";
+import { Card, Callout, Button, Badge } from "@/components/tremor-raw";
 import Loading from "@/app/(keep)/loading";
 import {
   ArrowPathIcon,
   ExclamationCircleIcon,
 } from "@heroicons/react/24/outline";
-import { TabGroup, Tab, TabList, TabPanel, TabPanels } from "@tremor/react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/tremor-raw";
 import {
   WorkflowExecutionDetail,
   WorkflowExecutionFailure,
@@ -244,11 +244,11 @@ export function WorkflowExecutionResultsInternal({
         <span className="flex items-center gap-2">
           Workflow Definition
           {!showRevision ? null : isLatestRevision ? (
-            <Badge color="green" size="xs">
+            <Badge variant="success" size="xs">
               Current
             </Badge>
           ) : (
-            <Badge color="gray" size="xs">
+            <Badge variant="neutral" size="xs">
               Rev.{" "}
               {isWorkflowExecution(executionData)
                 ? executionData.workflow_revision
@@ -276,7 +276,7 @@ export function WorkflowExecutionResultsInternal({
             <Callout
               title="Error"
               icon={ExclamationCircleIcon}
-              color="rose"
+              variant="error"
               className="mx-4"
             >
               Failed to load workflow definition for revision{" "}
@@ -341,7 +341,7 @@ export function WorkflowExecutionResultsInternal({
               className="mb-4"
               title="Error"
               icon={ExclamationCircleIcon}
-              color="rose"
+              variant="error"
             >
               Failed to load workflow execution
             </Callout>
@@ -372,7 +372,6 @@ export function WorkflowExecutionResultsInternal({
               {/* In case not all logs are loaded */}
               <Button
                 variant="light"
-                color="gray"
                 size="sm"
                 icon={RefreshIcon}
                 onClick={refreshExecutionData}
@@ -384,7 +383,6 @@ export function WorkflowExecutionResultsInternal({
             <EmptyStateCard title="No logs found">
               <Button
                 variant="primary"
-                color="orange"
                 size="sm"
                 icon={RefreshIcon}
                 onClick={refreshExecutionData}
@@ -396,18 +394,16 @@ export function WorkflowExecutionResultsInternal({
         </div>
         <div className="px-2">
           <Card className="p-0 overflow-hidden">
-            <TabGroup>
-              <TabList className="p-2">
+            <Tabs defaultValue={tabs[0]?.id}>
+              <TabsList className="p-2">
                 {tabs.map((tab) => (
-                  <Tab key={tab.id}>{tab.name}</Tab>
+                  <TabsTrigger key={tab.id} value={tab.id}>{tab.name}</TabsTrigger>
                 ))}
-              </TabList>
-              <TabPanels>
-                {tabs.map((tab) => (
-                  <TabPanel key={tab.id}>{tab.content}</TabPanel>
-                ))}
-              </TabPanels>
-            </TabGroup>
+              </TabsList>
+              {tabs.map((tab) => (
+                <TabsContent key={tab.id} value={tab.id}>{tab.content}</TabsContent>
+              ))}
+            </Tabs>
           </Card>
         </div>
       </ResizableColumns>

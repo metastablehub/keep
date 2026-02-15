@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { useMemo, useState } from "react";
 import { Rule } from "utils/hooks/useRules";
 import { CorrelationSidebar } from "./CorrelationSidebar";
@@ -65,7 +65,7 @@ export const CorrelationTable = ({ rules }: CorrelationTableProps) => {
         cell: (context) => {
           const template = context.getValue();
           return template ? (
-            <Badge title={context.getValue() as string} color="orange">
+            <Badge title={context.getValue() as string} variant="warning">
               {
                 <div className="max-w-28 md:max-w-40 2xl:max-w-96 overflow-hidden overflow-ellipsis">
                   {template}
@@ -73,7 +73,7 @@ export const CorrelationTable = ({ rules }: CorrelationTableProps) => {
               }
             </Badge>
           ) : (
-            <Badge color="gray">default</Badge>
+            <Badge variant="neutral">default</Badge>
           );
         },
       }),
@@ -81,7 +81,7 @@ export const CorrelationTable = ({ rules }: CorrelationTableProps) => {
         header: "Incident Prefix",
         cell: (context) =>
           context.getValue() && (
-            <Badge color="orange">{context.getValue()}</Badge>
+            <Badge variant="warning">{context.getValue()}</Badge>
           ),
       }),
       columnHelper.accessor("definition_cel", {
@@ -138,7 +138,6 @@ export const CorrelationTable = ({ rules }: CorrelationTableProps) => {
           </PageSubtitle>
         </div>
         <Button
-          color="orange"
           size="md"
           variant="primary"
           onClick={() => setIsRuleCreation(true)}

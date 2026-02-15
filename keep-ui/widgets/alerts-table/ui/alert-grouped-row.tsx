@@ -1,4 +1,4 @@
-import { TableRow, TableCell } from "@tremor/react";
+import { TableRow, TableCell } from "@/components/tremor-raw";
 import { AlertDto } from "@/entities/alerts/model";
 import { Table, flexRender, Row } from "@tanstack/react-table";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
@@ -67,7 +67,7 @@ export const GroupedRow = ({
     return (
       <>
         {/* Group Header Row */}
-        <TableRow className="bg-orange-100 hover:bg-orange-200 cursor-pointer border-t border-orange-300">
+        <TableRow className="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer border-t border-gray-200 dark:border-gray-800">
           {/* Render a single cell that spans the entire width */}
           <TableCell
             colSpan={row.getVisibleCells().length}

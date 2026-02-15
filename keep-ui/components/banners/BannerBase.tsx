@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Text, Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import Image from "next/image";
 import KeepPng from "../../keep.png";
 import { capture } from "@/shared/lib/capture";
@@ -26,41 +26,39 @@ const KeepBanner = ({
           height={20}
           className="inline-block mr-2"
         />
-        <Text className="text-sm font-medium text-black flex-grow">
+        <p className="text-sm text-gray-500 dark:text-gray-500 font-medium text-black flex-grow">
           {text}
-        </Text>
+        </p>
         <div className="flex items-center gap-2">
           <Button
-            className="[&>span]:text-xs"
+            className="[&>span]:text-xs !bg-orange-500 hover:!bg-orange-600"
             onClick={() => {
               capture("star-us", {
                 source: bannerId,
               });
-              {newWindow ? window.open(
+              newWindow ? window.open(
                 "https://www.github.com/keephq/keep",
                 "_blank",
                 "noopener,noreferrer"
-              ) : window.location.href = "https://www.github.com/keephq/keep"}
+              ) : (window.location.href = "https://www.github.com/keephq/keep")
             }}
             variant="primary"
-            color="orange"
             size="xs"
           >
             Give us a ⭐️
           </Button>
           <Button
-            className="[&>span]:text-xs"
+            className="[&>span]:text-xs !bg-orange-50 !text-orange-700 hover:!bg-orange-100"
             onClick={() => {
-              capture("talk-to-us", {
-                source: bannerId,
-              });
-              {newWindow ? window.open(
+                capture("talk-to-us", {
+                  source: bannerId,
+                });
+                newWindow ? window.open(
                 "https://www.keephq.dev/meet-keep",
                 "_blank",
                 "noopener,noreferrer"
-              ) : window.location.href = "https://www.keephq.dev/meet-keep"}
+              ) : (window.location.href = "https://www.keephq.dev/meet-keep")
             }}
-            color="orange"
             variant="secondary"
             size="xs"
           >

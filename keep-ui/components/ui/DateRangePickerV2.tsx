@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import * as Popover from "@radix-ui/react-popover";
-import { Button, Badge, Subtitle, Text } from "@tremor/react";
+import { Button, Badge } from "@/components/tremor-raw";
 import { Calendar } from "./Calendar";
 import {
   Play,
@@ -445,10 +445,10 @@ export default function EnhancedDateRangePickerV2({
           >
             <div className="flex items-center w-full">
               <Badge
-                color={
+                variant={
                   "isPaused" in timeFrame && !(timeFrame as any).isPaused
-                    ? "green"
-                    : "gray"
+                    ? "success"
+                    : "neutral"
                 }
                 className={`mr-2 min-w-14 justify-center ${
                   "isPaused" in timeFrame && !(timeFrame as any).isPaused
@@ -459,7 +459,7 @@ export default function EnhancedDateRangePickerV2({
                 {selectedTimeFrameInfo.badgeText}
               </Badge>
               <span className="text-gray-900 text-left translate-y-[1px] min-w-[300px]">
-                <Text>{selectedTimeFrameInfo.optionText}</Text>
+                <p className="text-sm text-gray-500 dark:text-gray-500">{selectedTimeFrameInfo.optionText}</p>
               </span>
               <ChevronDown className="w-4 h-4 ml-auto text-gray-500" />
             </div>
@@ -483,7 +483,7 @@ export default function EnhancedDateRangePickerV2({
                       onClick={() => handlePresetSelect(preset)}
                     >
                       <Badge
-                        color="gray"
+                        variant="neutral"
                         className="mr-2 min-w-14 justify-center text-sm"
                       >
                         {preset.badge}
@@ -501,7 +501,7 @@ export default function EnhancedDateRangePickerV2({
                   >
                     <div className="flex items-center w-full">
                       <Badge
-                        color="gray"
+                        variant="neutral"
                         className="mr-2 min-w-14 justify-center"
                       >
                         <CalendarIcon size={16} />
@@ -519,7 +519,7 @@ export default function EnhancedDateRangePickerV2({
                   >
                     <div className="flex items-center w-full">
                       <Badge
-                        color="gray"
+                        variant="neutral"
                         className="mr-2 min-w-14 justify-center"
                       >
                         <ChevronRight size={16} />
@@ -535,14 +535,14 @@ export default function EnhancedDateRangePickerV2({
                   <div className="absolute right-full top-0 w-64 border bg-white shadow-md">
                     {categories.map((category, index) => (
                       <div key={index} className="p-3">
-                        <Subtitle className="text-xs text-gray-500 font-medium mb-2">
+                        <p className="text-gray-500 dark:text-gray-400 text-xs font-medium mb-2">
                           {category.title}
-                        </Subtitle>
+                        </p>
                         <div className="flex flex-wrap gap-1.5">
                           {category.options.map((option, optionIndex) => (
                             <Badge
                               key={optionIndex}
-                              color="gray"
+                              variant="neutral"
                               className="cursor-pointer transition-colors text-sm"
                               onClick={() => handlePresetSelect(option)}
                             >
@@ -583,7 +583,6 @@ export default function EnhancedDateRangePickerV2({
               timeFrame.type === "all-time") && (
               <Button
                 size="xs"
-                color="gray"
                 variant="secondary"
                 className="justify-start rounded-none first:rounded-l last:rounded-r border-b border-gray-200 h-full"
                 onClick={togglePlayPause}

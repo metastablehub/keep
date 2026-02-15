@@ -5,7 +5,7 @@ import {
   ChevronRightIcon,
   TableCellsIcon,
 } from "@heroicons/react/24/outline";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { SingleValueProps, components, GroupBase } from "react-select";
 import { Table } from "@tanstack/react-table";
 import { Select } from "@/shared/ui";
@@ -36,13 +36,13 @@ export default function Pagination<T>({ table, isRefreshAllowed }: Props<T>) {
 
   return (
     <div className="flex justify-between items-center">
-      <Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">
         {pageCount ? (
           <>
             Showing {pageCount === 0 ? 0 : pageIndex + 1} of {pageCount}
           </>
         ) : null}
-      </Text>
+      </p>
       <div className="flex gap-1">
         <Select
           components={{ SingleValue }}
@@ -68,7 +68,6 @@ export default function Pagination<T>({ table, isRefreshAllowed }: Props<T>) {
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -77,7 +76,6 @@ export default function Pagination<T>({ table, isRefreshAllowed }: Props<T>) {
             onClick={table.previousPage}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -86,7 +84,6 @@ export default function Pagination<T>({ table, isRefreshAllowed }: Props<T>) {
             onClick={table.nextPage}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -95,7 +92,6 @@ export default function Pagination<T>({ table, isRefreshAllowed }: Props<T>) {
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
         </div>

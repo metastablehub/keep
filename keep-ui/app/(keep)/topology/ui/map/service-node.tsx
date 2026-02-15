@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Handle, NodeProps, NodeToolbar, Position } from "@xyflow/react";
 import { useRouter } from "next/navigation";
 import { ServiceNodeType, TopologyService } from "../../model/models";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { getColorForUUID } from "@/app/(keep)/topology/lib/badge-colors";
 import { clsx } from "clsx";
 import { DynamicImageProviderIcon } from "@/components/ui";
@@ -11,7 +11,7 @@ const THRESHOLD = 5;
 
 function ServiceDetailsTooltip({ data }: { data: TopologyService }) {
   return (
-    <div className="py-2 px-3 bg-tremor-background-muted border rounded shadow-lg flex flex-col gap-2 text-xs">
+    <div className="py-2 px-3 bg-gray-50 dark:bg-gray-900 border rounded shadow-lg flex flex-col gap-2 text-xs">
       {data.service && (
         <div>
           <p className="text-gray-500">Service</p>
@@ -118,7 +118,7 @@ export function ServiceNode({ data, selected }: NodeProps<ServiceNodeType>) {
       <div
         className={clsx(
           "flex flex-col gap-1 bg-white p-4 border-2 border-gray-200 rounded-xl shadow-lg relative transition-colors",
-          selected && "border-tremor-brand"
+          selected && "border-blue-500"
         )}
         onMouseEnter={() => setShowDetails(true)}
         onMouseLeave={() => setShowDetails(false)}
@@ -157,7 +157,20 @@ export function ServiceNode({ data, selected }: NodeProps<ServiceNodeType>) {
           {data?.applications?.map((app) => {
             const color = getColorForUUID(app.id);
             return (
-              <Badge key={app.id} color={color}>
+              <Badge
+                key={app.id}
+                variant={
+                  ["red", "rose"].includes(color)
+                    ? "error"
+                    : ["green", "emerald", "lime", "teal"].includes(color)
+                    ? "success"
+                    : ["orange", "amber", "yellow"].includes(color)
+                    ? "warning"
+                    : ["blue", "sky", "indigo", "violet", "cyan"].includes(color)
+                    ? "default"
+                    : "neutral"
+                }
+              >
                 {app.name}
               </Badge>
             );

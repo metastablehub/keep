@@ -1,4 +1,4 @@
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { RectangleStackIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 
@@ -28,14 +28,14 @@ export function EmptyStateCard({
     >
       <div className="flex flex-col items-center justify-center max-w-md">
         <Icon
-          className="mx-auto size-8 text-tremor-content-strong/80"
+          className="mx-auto size-8 text-gray-900/80 dark:text-gray-50/80"
           aria-hidden={true}
         />
-        <p className="mt-2 text-xl font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">
+        <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-gray-50">
           {title}
         </p>
         {description && (
-          <p className="text-md text-gray-700 dark:text-dark-tremor-content">
+          <p className="text-md text-gray-700 dark:text-gray-300">
             {description}
           </p>
         )}

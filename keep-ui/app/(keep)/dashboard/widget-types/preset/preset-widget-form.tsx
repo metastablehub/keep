@@ -2,13 +2,14 @@ import { Trashcan } from "@/components/icons";
 import { Preset } from "@/entities/presets/model";
 import {
   Button,
-  Icon,
   Select,
+  SelectContent,
   SelectItem,
-  Subtitle,
-  TextInput,
+  SelectTrigger,
+  SelectValue,
   Switch,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { useEffect, useMemo, useState } from "react";
 import {
   Controller,
@@ -159,7 +160,7 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
   return (
     <>
       <div className="mb-4 mt-2">
-        <Subtitle>Preset</Subtitle>
+        <p className="text-gray-500 dark:text-gray-400">Preset</p>
         <Controller
           name="selectedPreset"
           control={control}
@@ -171,22 +172,26 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
           }}
           render={({ field }) => (
             <Select
-              {...field}
-              placeholder="Select a preset"
-              error={!!get(errors, "selectedPreset.message")}
-              errorMessage={get(errors, "selectedPreset.message")}
+              value={field.value}
+              onValueChange={field.onChange}
+              disabled={field.disabled}
             >
+              <SelectTrigger hasError={!!get(errors, "selectedPreset.message")}>
+                <SelectValue placeholder="Select a preset" />
+              </SelectTrigger>
+              <SelectContent>
               {presets.map((preset) => (
                 <SelectItem key={preset.id} value={preset.id}>
                   {preset.name}
                 </SelectItem>
               ))}
+              </SelectContent>
             </Select>
           )}
         />
       </div>
       <div className="mb-4 mt-2">
-        <Subtitle>Panel Type</Subtitle>
+        <p className="text-gray-500 dark:text-gray-400">Panel Type</p>
         <Controller
           name="presetPanelType"
           control={control}
@@ -198,17 +203,21 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
           }}
           render={({ field }) => (
             <Select
-              {...field}
-              placeholder="Select a panel type"
-              error={!!get(errors, "presetPanelType.message")}
-              errorMessage={get(errors, "presetPanelType.message")}
+              value={field.value}
+              onValueChange={field.onChange}
+              disabled={field.disabled}
             >
+              <SelectTrigger hasError={!!get(errors, "presetPanelType.message")}>
+                <SelectValue placeholder="Select a panel type" />
+              </SelectTrigger>
+              <SelectContent>
               <SelectItem value={PresetPanelType.ALERT_TABLE}>
                 Alert Table
               </SelectItem>
               <SelectItem value={PresetPanelType.ALERT_COUNT_PANEL}>
                 Alert Count Panel
               </SelectItem>
+              </SelectContent>
             </Select>
           )}
         />
@@ -217,21 +226,21 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
         <>
           <div className="mb-4 mt-2">
             <div className="flex items-center justify-between">
-              <Subtitle>Show Firing Alerts Only</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400">Show Firing Alerts Only</p>
               <Controller
                 name="showFiringOnly"
                 control={control}
                 render={({ field }) => (
                   <Switch
                     checked={field.value}
-                    onChange={field.onChange}
+                    onCheckedChange={field.onChange}
                   />
                 )}
               />
             </div>
           </div>
           <div className="mb-4 mt-2">
-            <Subtitle>Custom Link (optional)</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400">Custom Link (optional)</p>
             <Controller
               name="customLink"
               control={control}
@@ -249,7 +258,7 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
       {formValues.presetPanelType === PresetPanelType.ALERT_TABLE && (
         <>
           <div className="mb-4 mt-2">
-            <Subtitle>Last alerts count to display</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400">Last alerts count to display</p>
             <Controller
               name="countOfLastAlerts"
               control={control}
@@ -280,9 +289,8 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
       )}
       <div className="mb-4">
         <div className="flex items-center justify-between">
-          <Subtitle>Thresholds</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Thresholds</p>
           <Button
-            color="orange"
             variant="secondary"
             type="button"
             onClick={handleAddThreshold}
@@ -312,7 +320,7 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
                   onClick={() => remove(index)}
                   className="p-2"
                 >
-                  <Icon color="orange" icon={Trashcan} className="h-5 w-5" />
+                  <Trashcan className="h-5 w-5 text-orange-500" />
                 </button>
               )}
             </div>

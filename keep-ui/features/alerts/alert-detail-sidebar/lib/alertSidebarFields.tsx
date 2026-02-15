@@ -1,11 +1,11 @@
 import { ReactNode } from "react";
 import { AlertDto } from "@/entities/alerts/model";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { FieldHeader } from "@/shared/ui";
 import { DynamicImageProviderIcon } from "@/components/ui";
 import { FormattedContent } from "@/shared/ui/FormattedContent/FormattedContent";
 import { Link } from "@/components/ui";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { ClipboardDocumentIcon } from "@heroicons/react/24/outline";
 import { QuestionMarkCircleIcon } from "@heroicons/react/20/solid";
 import { Tooltip } from "@/shared/ui";
@@ -173,14 +173,13 @@ export const alertSidebarFieldsConfig: Record<
             <Button
               icon={ClipboardDocumentIcon}
               size="xs"
-              color="orange"
               variant="light"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 handleCopyFingerprint(alert.fingerprint);
               }}
-              tooltip="Copy fingerprint"
+              title="Copy fingerprint"
             />
           )}
         </div>
@@ -206,14 +205,13 @@ export const alertSidebarFieldsConfig: Record<
             <Button
               icon={ClipboardDocumentIcon}
               size="xs"
-              color="orange"
               variant="light"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 handleCopyUrl(alert.url);
               }}
-              tooltip="Copy URL"
+              title="Copy URL"
             />
           )}
         </div>

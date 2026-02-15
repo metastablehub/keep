@@ -1,4 +1,5 @@
 import React from "react";
+/* TODO: AreaChart - migrate to alternative chart library */
 import { AreaChart } from "@tremor/react";
 import { WidgetData } from "../../types";
 

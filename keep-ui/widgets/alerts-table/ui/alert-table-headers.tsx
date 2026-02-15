@@ -28,7 +28,7 @@ import {
   Header,
   Table,
 } from "@tanstack/react-table";
-import { TableHead, TableHeaderCell, TableRow } from "@tremor/react";
+import { TableHead, TableHeaderCell, TableRow } from "@/components/tremor-raw";
 import { AlertDto } from "@/entities/alerts/model";
 import { useLocalStorage } from "@/utils/hooks/useLocalStorage";
 import { getColumnsIds } from "@/widgets/alerts-table/lib/alert-table-utils";
@@ -505,7 +505,7 @@ export default function AlertsTableHeaders({
           <TableRow
             key={headerGroup.id}
             className={clsx(
-              "border-b border-tremor-border dark:border-dark-tremor-border",
+              "border-b border-gray-200 dark:border-gray-800",
               "[&>th]:p-0"
             )}
           >

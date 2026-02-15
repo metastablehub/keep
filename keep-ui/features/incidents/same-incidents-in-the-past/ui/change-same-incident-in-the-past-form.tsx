@@ -1,4 +1,4 @@
-import { Button, Divider, Title } from "@tremor/react";
+import { Button, Divider } from "@/components/tremor-raw";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useIncidents, usePollIncidents } from "@/utils/hooks/useIncidents";
@@ -70,13 +70,13 @@ export function ChangeSameIncidentInThePastForm({
       return (
         <div className="flex flex-col items-center justify-center gap-y-8 h-full">
           <div className="text-center space-y-3">
-            <Title className="text-2xl">No Incidents Yet</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-2xl">No Incidents Yet</h3>
           </div>
 
           <div className="flex items-center justify-between w-full gap-6">
             <Button
               className="flex-1"
-              color="orange"
+              color="blue"
               onClick={() => router.push("/incidents")}
             >
               Incidents page
@@ -129,7 +129,7 @@ export function ChangeSameIncidentInThePastForm({
             </Button>
           )}
           <Button
-            color="orange"
+            color="blue"
             onClick={handleLinkIncident}
             disabled={selectedIncident === null}
           >

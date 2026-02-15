@@ -9,8 +9,9 @@ import {
   TableHeaderCell,
   TableRow,
   Badge,
-  SparkAreaChart,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+/* TODO: SparkAreaChart - migrate to alternative chart library */
+import { SparkAreaChart } from "@tremor/react";
 import {
   getCommonPinningStylesAndClassNames,
   PageSubtitle,
@@ -173,16 +174,16 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
               </span>
               <div className="flex items-center ml-2">
                 {info.row.original.default ? (
-                  <Badge color="gray" size="xs" className="mx-1">
+                  <Badge variant="neutral" size="xs" className="mx-1">
                     Default
                   </Badge>
                 ) : (
-                  <Badge color="orange" size="xs" className="mx-1">
+                  <Badge variant="warning" size="xs" className="mx-1">
                     Custom
                   </Badge>
                 )}
                 {info.row.original.full_deduplication && (
-                  <Badge color="orange" size="xs" className="ml-1">
+                  <Badge variant="warning" size="xs" className="ml-1">
                     Full Deduplication
                   </Badge>
                 )}
@@ -253,7 +254,7 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
           if (!displayFields || displayFields.length === 0) {
             return (
               <div className="flex flex-wrap items-center gap-2 w-[200px]">
-                <Badge color="orange" size="md">
+                <Badge variant="warning" size="md">
                   N/A
                 </Badge>
               </div>
@@ -265,7 +266,7 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
               {displayFields.map((field: string, index: number) => (
                 <React.Fragment key={field}>
                   {index > 0 && <PlusIcon className="w-4 h-4 text-gray-400" />}
-                  <Badge color="orange" size="md">
+                  <Badge variant="warning" size="md">
                     {field}
                   </Badge>
                 </React.Fragment>
@@ -282,14 +283,13 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
               size="xs"
               variant="secondary"
               icon={PauseIcon}
-              tooltip="Disable Rule"
+              title="Disable Rule"
             /> */}
             <Button
               size="xs"
               variant="secondary"
-              color="red"
               icon={TrashIcon}
-              tooltip={resolveDeleteButtonTooltip(info.row.original)}
+              title={resolveDeleteButtonTooltip(info.row.original)}
               disabled={
                 info.row.original.default || info.row.original.is_provisioned
               }
@@ -338,7 +338,6 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
           </PageSubtitle>
         </div>
         <Button
-          color="orange"
           onClick={() => {
             setSelectedDeduplicationRule(null);
             setIsSidebarOpen(true);
@@ -356,7 +355,7 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="border-b border-tremor-border dark:border-dark-tremor-border"
+                className="border-b border-gray-200 dark:border-gray-800"
               >
                 {headerGroup.headers.map((header) => {
                   const { style, className } =

@@ -1,6 +1,6 @@
 import React from "react";
 import { useWorkflowStore } from "@/entities/workflows";
-import { Button, Divider, Icon, Subtitle, Text } from "@tremor/react";
+import { Button, Divider } from "@/components/tremor-raw";
 import { BackspaceIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { TextInput } from "@/components/ui";
 import { EditorLayout } from "./StepEditor";
@@ -45,9 +45,9 @@ export function WorkflowEditorV2() {
   let renderDivider = false;
   return (
     <EditorLayout>
-      <Subtitle className="font-medium flex items-baseline justify-between">
+      <p className="text-gray-500 dark:text-gray-400 font-medium flex items-baseline justify-between">
         Workflow Settings
-      </Subtitle>
+      </p>
       <div className="flex flex-col gap-2">
         {propertyKeys.map((key, index) => {
           const isTrigger = [
@@ -73,7 +73,7 @@ export function WorkflowEditorV2() {
             <div key={key}>
               {renderDivider && <Divider />}
               {(key === selectedNode || !isTrigger) && (
-                <Text className="capitalize mb-1.5">{key}</Text>
+                <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1.5">{key}</p>
               )}
 
               {(() => {
@@ -119,11 +119,9 @@ export function WorkflowEditorV2() {
                                 handleChange(key, updatedConsts);
                               }}
                             />
-                            <Icon
-                              icon={BackspaceIcon}
-                              className="cursor-pointer"
-                              color="red"
-                              tooltip={`Remove ${constKey}`}
+                            <BackspaceIcon
+                              className="size-5 cursor-pointer text-red-500"
+                              title={`Remove ${constKey}`}
                               onClick={() => {
                                 const updatedConsts = {
                                   ...(properties[key] as {
@@ -140,8 +138,7 @@ export function WorkflowEditorV2() {
                           onClick={addNewConstant}
                           size="xs"
                           className="ml-1 mt-1"
-                          variant="light"
-                          color="gray"
+                          variant="ghost"
                           icon={PlusIcon}
                         >
                           Add Constant
@@ -155,7 +152,7 @@ export function WorkflowEditorV2() {
                         onChange={(e: any) => handleChange(key, e.target.value)}
                         value={properties[key] || ("" as string)}
                         error={!!error}
-                        errorMessage={error?.[0]}
+                        errorMessage={error?.[0] as string}
                       />
                     );
                 }

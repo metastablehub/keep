@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import "react-quill-new/dist/quill.snow.css";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { AlertDto } from "@/entities/alerts/model";
 import Modal from "@/components/ui/Modal";
 import { useApi } from "@/shared/lib/hooks/useApi";
@@ -106,14 +106,14 @@ export const AlertNoteModal = ({
         <Button // Use Tremor button for Cancel
           onClick={handleNoteClose}
           variant="secondary"
-          color="orange"
+          color="blue"
         >
           {readOnly ? "Close" : "Cancel"}
         </Button>
         {!readOnly && (
           <Button // Use Tremor button for Save
             onClick={saveNote}
-            color="orange"
+            color="blue"
           >
             Save
           </Button>

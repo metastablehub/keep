@@ -1,4 +1,3 @@
-import { Icon } from "@tremor/react";
 import ProviderForm from "../../providers/provider-form";
 import { Provider as FullProvider } from "@/shared/api/providers";
 import { useState } from "react";
@@ -37,18 +36,14 @@ export const ProvidersCarousel = ({
             />
             <span className="text-sm">{provider.display_name}</span>
             {provider.installed ? (
-              <Icon
-                icon={CheckCircleIcon}
-                color="green"
-                size="sm"
-                tooltip="Connected"
+              <CheckCircleIcon
+                className="size-5 text-green-500"
+                title="Connected"
               />
             ) : (
-              <Icon
-                icon={XCircleIcon}
-                color="red"
-                size="sm"
-                tooltip="Disconnected"
+              <XCircleIcon
+                className="size-5 text-red-500"
+                title="Disconnected"
               />
             )}
           </button>

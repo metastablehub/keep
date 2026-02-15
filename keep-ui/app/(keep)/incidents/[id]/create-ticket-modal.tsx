@@ -1,7 +1,16 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { Button, Text, Select, SelectItem, TextInput, Textarea } from "@tremor/react";
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Textarea } from "@/components/ui/Textarea";
 import Modal from "@/components/ui/Modal";
 import { DynamicImageProviderIcon } from "@/components/ui";
 import { useFetchProviders } from "@/app/(keep)/providers/page.client";
@@ -75,9 +84,9 @@ export function CreateTicketModal({
         className="w-[450px]"
       >
         <div className="flex flex-col gap-4">
-          <Text className="text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Loading ticketing providers...
-          </Text>
+          </p>
           <div className="flex justify-end">
             <Button variant="secondary" onClick={handleCancel}>
               Close
@@ -98,9 +107,9 @@ export function CreateTicketModal({
         className="w-[450px]"
       >
         <div className="flex flex-col gap-4">
-          <Text className="text-red-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500 text-red-500">
             No providers with ticket creation URL are configured. Please configure a ticketing creation URL first.
-          </Text>
+          </p>
           <div className="flex justify-end">
             <Button variant="secondary" onClick={handleCancel}>
               Close
@@ -122,14 +131,17 @@ export function CreateTicketModal({
         {/* Only show Select if there are multiple providers */}
         {ticketingProviders.length > 1 ? (
           <div>
-            <Text className="mb-2">
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
               Select Ticketing Provider <span className="text-red-500">*</span>
-            </Text>
+            </p>
             <Select
-              placeholder="Select a ticketing provider"
               value={selectedProviderId}
               onValueChange={setSelectedProviderId}
             >
+              <SelectTrigger>
+                <SelectValue placeholder="Select a ticketing provider" />
+              </SelectTrigger>
+              <SelectContent>
               {ticketingProviders.map((provider) => (
                 <SelectItem key={provider.id} value={provider.id}>
                   <div className="flex items-center gap-2">
@@ -151,15 +163,16 @@ export function CreateTicketModal({
                   </div>
                 </SelectItem>
               ))}
+              </SelectContent>
             </Select>
           </div>
         ) : null}
 
         {/* Ticket Title Input */}
         <div>
-          <Text className="mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
             Ticket Title <span className="text-red-500">*</span>
-          </Text>
+          </p>
           <TextInput
             placeholder="Enter ticket title"
             value={ticketTitle}
@@ -169,9 +182,9 @@ export function CreateTicketModal({
 
         {/* Ticket Description Input */}
         <div>
-          <Text className="mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
             Ticket Description
-          </Text>
+          </p>
           <Textarea
             placeholder="Enter ticket description"
             value={ticketDescription}
@@ -183,7 +196,7 @@ export function CreateTicketModal({
         {/* Show selected provider info */}
         {selectedProvider && (
           <>
-            <Text className="text-sm font-medium mb-1">Selected Provider</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500 font-medium mb-1">Selected Provider</p>
 
             <div className="bg-gray-50 p-3 rounded-md space-y-2">
               <div className="flex items-center gap-3">
@@ -194,23 +207,23 @@ export function CreateTicketModal({
                   alt={selectedProvider.type}
                   providerType={selectedProvider.type}
                 />
-                <Text className="text-base text-gray-600">
+                <p className="text-sm text-gray-500 dark:text-gray-500 text-base text-gray-600">
                   {selectedProvider.display_name || selectedProvider.id}
-                </Text>
+                </p>
 
               </div>
-              <Text className="text-xsm text-gray-500 ml-2 break-all">
+              <p className="text-sm text-gray-500 dark:text-gray-500 text-xs ml-2 break-all">
                   {getProviderBaseUrl(selectedProvider)}
-                </Text>
+                </p>
             </div>
             <div className="mt-1 p-2 bg-blue-50 border border-blue-200 rounded-md">
-              <Text className="text-sm text-blue-700">
+              <p className="text-sm text-gray-500 dark:text-gray-500 text-blue-700">
                 <strong>Note:</strong> After creating the ticket, you&apos;ll need to manually link it back to this incident using the ticket URL.
-              </Text>
+              </p>
             </div>
-            <Text className="text-sm text-orange-500 mt-1">
+            <p className="text-sm text-orange-500 mt-1">
               You will be redirected to the {selectedProvider.display_name || selectedProvider.id} instance with the details above.
-            </Text>
+            </p>
           </>
         )}
 
@@ -224,7 +237,6 @@ export function CreateTicketModal({
           </Button>
           <Button
             variant="primary"
-            color="orange"
             onClick={handleCreateTicket}
             disabled={!selectedProviderId || !ticketTitle.trim()}
           >

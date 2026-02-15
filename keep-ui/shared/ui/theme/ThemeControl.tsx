@@ -1,12 +1,13 @@
-import { LOCALSTORAGE_THEME_KEY } from "@/shared/constants";
+"use client";
+
 import {
   ComputerDesktopIcon,
   MoonIcon,
   SunIcon,
 } from "@heroicons/react/20/solid";
-import { useLocalStorage } from "utils/hooks/useLocalStorage";
+import { useTheme } from "next-themes";
 import { DropdownMenu } from "@/shared/ui";
-import clsx from "clsx";
+import { cx } from "@/shared/lib/utils";
 
 const THEMES = {
   light: { id: "light", icon: SunIcon, title: "Light" },
@@ -15,45 +16,28 @@ const THEMES = {
 };
 
 export function ThemeControl({ className }: { className?: string }) {
-  const [theme, setTheme] = useLocalStorage<string | null>(
-    LOCALSTORAGE_THEME_KEY,
-    null
-  );
+  const { theme, setTheme } = useTheme();
 
-  const updateTheme = (theme: string) => {
-    setTheme(theme === "system" ? null : theme);
-    if (theme !== "system") {
-      document.documentElement.classList[theme === "dark" ? "add" : "remove"](
-        "workaround-dark"
-      );
-      // If system theme is selected, <WatchUpdateTheme /> will handle the rest
-    }
-  };
-
-  const value = theme === null ? "system" : theme;
+  const value = theme || "system";
 
   return (
     <DropdownMenu.Menu
       icon={() => (
         <>
-          <span className="workaround-dark-hidden">
-            <SunIcon className="w-4 h-4" />
-          </span>
-          <span className="hidden workaround-dark-visible">
-            <MoonIcon className="w-4 h-4" />
-          </span>
+          <SunIcon className="w-4 h-4 dark:hidden" />
+          <MoonIcon className="hidden w-4 h-4 dark:block" />
         </>
       )}
       label=""
-      className={clsx(value !== "system" && "text-tremor-brand", className)}
+      className={cx(value !== "system" && "text-blue-500", className)}
     >
       {Object.values(THEMES).map(({ id, icon: Icon, title }) => (
         <DropdownMenu.Item
           key={id}
           icon={Icon}
           label={title}
-          onClick={() => updateTheme(id)}
-          className={clsx(id === value && "text-tremor-brand")}
+          onClick={() => setTheme(id)}
+          className={cx(id === value && "text-blue-500")}
         />
       ))}
     </DropdownMenu.Menu>

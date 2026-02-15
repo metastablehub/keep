@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { Provider } from "@/shared/api/providers";
 import { useRouter, useSearchParams } from "next/navigation";
 import { v4 as uuidv4 } from "uuid";

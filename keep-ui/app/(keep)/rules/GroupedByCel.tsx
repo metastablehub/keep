@@ -1,6 +1,6 @@
 import React from "react";
 import { PlusIcon } from "@radix-ui/react-icons";
-import { Badge, Icon } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import * as Tooltip from "@radix-ui/react-tooltip";
 
 type GroupedByCellProps = {
@@ -19,11 +19,11 @@ export const GroupedByCell = ({ fields }: GroupedByCellProps) => {
   function renderFields(fields: string[]): React.JSX.Element[] | React.JSX.Element {
     return fields.map((group, index) => (
       <>
-        <Badge color="orange" key={group}>
+        <Badge variant="warning" key={group}>
           {group}
         </Badge>
         {fields.length !== index + 1 && (
-          <Icon icon={PlusIcon} size="xs" color="slate" />
+          <PlusIcon className="size-4 text-gray-500" />
         )}
       </>
     ));
@@ -34,7 +34,7 @@ export const GroupedByCell = ({ fields }: GroupedByCellProps) => {
       {renderFields(displayedFields)}
       {fieldsInTooltip.length > 0 && (
         <>
-          <Icon icon={PlusIcon} size="xs" color="slate" />
+          <PlusIcon className="size-4 text-gray-500" />
 
           <Tooltip.Provider>
             <Tooltip.Root>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, use } from "react";
-import { Card, Title, Icon, Subtitle } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { useEnrichmentEvents } from "@/utils/hooks/useEnrichmentEvents";
 import { Link } from "@/components/ui";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
@@ -39,13 +39,13 @@ export default function ExtractionExecutionsPage(props: {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <Subtitle className="text-sm">
+        <p className="text-gray-500 dark:text-gray-400 text-sm">
           <Link href="/extraction">All Rules</Link>{" "}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+          <ArrowRightIcon className="size-4" />{" "}
           {rule?.name || `Rule ${params.rule_id}`}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" /> Executions
-        </Subtitle>
-        <Title>Extraction Rule Executions</Title>
+          <ArrowRightIcon className="size-4" /> Executions
+        </p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Extraction Rule Executions</h3>
       </div>
 
       <Card>

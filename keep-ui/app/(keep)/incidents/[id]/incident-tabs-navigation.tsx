@@ -28,7 +28,7 @@ export function IncidentTabsNavigation() {
   const { data: alerts } = useIncidentAlerts(id);
 
   return (
-    <TabLinkNavigation className="sticky xl:-top-10 -top-4 bg-tremor-background-muted">
+    <TabLinkNavigation className="sticky xl:-top-10 -top-4 bg-gray-50 dark:bg-gray-900">
       {tabs.map((tab) => (
         <TabNavigationLink
           key={tab.path}

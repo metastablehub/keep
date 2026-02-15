@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { WidgetData, WidgetType, Threshold } from "../../types";
 import { usePresetAlertsCount } from "@/features/presets/custom-preset-links";
 import { useDashboardPreset } from "@/utils/hooks/useDashboardPresets";
-import { Button, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { FireIcon } from "@heroicons/react/24/outline";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -136,17 +136,14 @@ const WidgetAlertCountPanel: React.FC<WidgetAlertCountPanelProps> = ({
           <div className="flex items-center justify-center text-sm font-medium text-gray-700 h-4">
             <span>{label}</span>
             {showFiringOnly && (
-              <Icon
-                className="ml-1"
+              <FireIcon
+                className="ml-1 size-5"
                 style={{ color }}
-                size="sm"
-                icon={FireIcon}
               />
             )}
           </div>
           <div className="flex items-center space-x-1">
             <Button
-              color="orange"
               variant="secondary"
               size="xs"
               onClick={handleGoToPresetClick}
@@ -155,7 +152,6 @@ const WidgetAlertCountPanel: React.FC<WidgetAlertCountPanelProps> = ({
             </Button>
             {customLink && (
               <Button
-                color="blue"
                 variant="secondary"
                 size="xs"
                 onClick={handleCustomLinkClick}

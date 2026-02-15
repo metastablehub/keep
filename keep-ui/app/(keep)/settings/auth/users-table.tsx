@@ -6,10 +6,9 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-  Text,
   Button,
   Badge,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import Image from "next/image";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { AuthType } from "utils/authenticationType";
@@ -40,7 +39,7 @@ export function UsersTable({
   return (
     <Table>
       <TableHead>
-        <TableRow className="border-b border-tremor-border dark:border-dark-tremor-border">
+        <TableRow className="border-b border-gray-200 dark:border-gray-800">
           <TableHeaderCell className="w-3/12">
             {authType === AuthType.AUTH0 || authType === AuthType.KEYCLOAK
               ? "Email"
@@ -75,20 +74,20 @@ export function UsersTable({
                     email={user.email}
                     size="sm"
                   />
-                  <Text className="truncate">{user.email}</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500 truncate">{user.email}</p>
                 </div>
                 <div className="ml-2">
-                  {user.ldap && <Badge color="orange">LDAP</Badge>}
+                  {user.ldap && <Badge>LDAP</Badge>}
                 </div>
               </div>
             </TableCell>
             <TableCell className="w-2/12">
-              <Text>{user.name}</Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">{user.name}</p>
             </TableCell>
             <TableCell className="w-2/12">
               <div className="flex flex-wrap gap-1">
                 {user.role && (
-                  <Badge color="orange" className="text-xs">
+                  <Badge color="blue" className="text-xs">
                     {user.role}
                   </Badge>
                 )}
@@ -98,12 +97,12 @@ export function UsersTable({
               <TableCell className="w-2/12">
                 <div className="flex flex-wrap gap-1">
                   {user.groups?.slice(0, 4).map((group, index) => (
-                    <Badge key={index} color="orange" className="text-xs">
+                    <Badge key={index} color="blue" className="text-xs">
                       {group.name}
                     </Badge>
                   ))}
                   {user.groups && user.groups.length > 4 && (
-                    <Badge color="orange" className="text-xs">
+                    <Badge color="blue" className="text-xs">
                       +{user.groups.length - 4} more
                     </Badge>
                   )}
@@ -111,11 +110,11 @@ export function UsersTable({
               </TableCell>
             )}
             <TableCell className="w-2/12">
-              <Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">
                 {user.last_login
                   ? new Date(user.last_login).toLocaleString()
                   : "Never"}
-              </Text>
+              </p>
             </TableCell>
             <TableCell className="w-1/12">
               {!isDisabled &&
@@ -126,7 +125,7 @@ export function UsersTable({
                     <Button
                       icon={TrashIcon}
                       variant="light"
-                      color="orange"
+                      color="blue"
                       className="opacity-0 group-hover:opacity-100 transition-opacity"
                       onClick={(e) =>
                         onDeleteUser && onDeleteUser(user.email, e)

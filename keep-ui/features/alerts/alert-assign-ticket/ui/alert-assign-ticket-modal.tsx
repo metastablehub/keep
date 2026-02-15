@@ -1,6 +1,7 @@
 import React from "react";
 import Select, { components } from "react-select";
-import { Button, TextInput, Text, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
 import { Providers } from "@/shared/api/providers";
@@ -168,10 +169,9 @@ export const AlertAssignTicketModal = ({
                 <label className="block text-sm font-medium text-gray-700">
                   Ticket Provider
                 </label>
-                <Icon
-                  icon={QuestionMarkCircleIcon}
-                  tooltip="Select a Ticketing provider from the list below, Keep will use the select provider and Ticket URL to enrich your alert."
-                  className="w-2 h-2 ml-2 z-[60]"
+                <QuestionMarkCircleIcon
+                  title="Select a Ticketing provider from the list below, Keep will use the select provider and Ticket URL to enrich your alert."
+                  className="w-4 h-4 ml-2 z-[60]"
                 />
               </div>
               <Controller
@@ -226,12 +226,10 @@ export const AlertAssignTicketModal = ({
               <Button
                 onClick={handleModalClose}
                 variant="secondary"
-                color="orange"
               >
                 Cancel
               </Button>
               <Button
-                color="orange"
                 variant="primary"
                 type="submit"
                 disabled={isSubmitting}
@@ -242,22 +240,20 @@ export const AlertAssignTicketModal = ({
           </form>
         ) : (
           <div className="text-center mt-4">
-            <Text className="text-gray-700 text-sm">
+            <p className="text-sm text-gray-500 dark:text-gray-500 text-gray-700 text-sm">
               Please connect at least one ticketing provider to use this
               feature.
-            </Text>
+            </p>
             <Button
               onClick={() =>
                 window.open("/providers?labels=ticketing", "_blank")
               }
-              color="orange"
               className="mt-4 mr-4"
             >
-              <Text>Connect Ticketing Provider</Text>
+              Connect Ticketing Provider
             </Button>
             <Button
               onClick={handleModalClose}
-              color="orange"
               variant="secondary"
               className="mt-4 border border-orange-500 text-orange-500"
             >

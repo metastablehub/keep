@@ -7,7 +7,7 @@ import {
   ChevronRightIcon,
   TableCellsIcon,
 } from "@heroicons/react/16/solid";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import type { Table } from "@tanstack/react-table";
 import type { GroupBase, SingleValueProps } from "react-select";
 import { components } from "react-select";
@@ -41,13 +41,13 @@ export function TablePagination({ table }: Props) {
 
   return (
     <div className="flex justify-between items-center">
-      <Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">
         {pageCount ? (
           <>
             Showing {pageCount === 0 ? 0 : pageIndex + 1} of {pageCount}
           </>
         ) : null}
-      </Text>
+      </p>
       <div className="flex gap-1">
         <Select
           components={{ SingleValue }}
@@ -68,7 +68,6 @@ export function TablePagination({ table }: Props) {
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -77,7 +76,6 @@ export function TablePagination({ table }: Props) {
             onClick={table.previousPage}
             disabled={!table.getCanPreviousPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -86,7 +84,6 @@ export function TablePagination({ table }: Props) {
             onClick={table.nextPage}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -95,7 +92,6 @@ export function TablePagination({ table }: Props) {
             onClick={() => table.setPageIndex(pageCount - 1)}
             disabled={!table.getCanNextPage()}
             size="xs"
-            color="gray"
             variant="secondary"
           />
         </div>

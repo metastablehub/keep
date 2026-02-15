@@ -1,13 +1,12 @@
 import {
   Button,
-  Icon,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import {
   DisplayColumnDef,
   ExpandedState,
@@ -47,7 +46,6 @@ export default function MaintenanceRulesTable({
       cell: (context) => (
         <div className={"space-x-1 flex flex-row items-center justify-center"}>
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             icon={MdModeEdit}
@@ -57,7 +55,6 @@ export default function MaintenanceRulesTable({
             }}
           />
           <Button
-            color="red"
             size="xs"
             variant="secondary"
             icon={MdRemoveCircle}
@@ -104,9 +101,9 @@ export default function MaintenanceRulesTable({
       cell: (context) => (
         <div>
           {context.row.original.enabled ? (
-            <Icon icon={IoCheckmark} size="md" color="orange" />
+            <IoCheckmark className="size-5 text-orange-500" />
           ) : (
-            <Icon icon={HiMiniXMark} size="md" color="orange" />
+            <HiMiniXMark className="size-5 text-orange-500" />
           )}
         </div>
       ),
@@ -140,12 +137,12 @@ export default function MaintenanceRulesTable({
       <TableHead>
         {table.getHeaderGroups().map((headerGroup) => (
           <TableRow
-            className="border-b border-tremor-border dark:border-dark-tremor-border"
+            className="border-b border-gray-200 dark:border-gray-800"
             key={headerGroup.id}
           >
             {headerGroup.headers.map((header) => (
               <TableHeaderCell
-                className="text-tremor-content-strong dark:text-dark-tremor-content-strong"
+                className="text-gray-900 dark:text-gray-50"
                 key={header.id}
               >
                 {flexRender(
@@ -161,7 +158,7 @@ export default function MaintenanceRulesTable({
         {table.getRowModel().rows.map((row) => (
           <>
             <TableRow
-              className="even:bg-tremor-background-muted even:dark:bg-dark-tremor-background-muted hover:bg-slate-100"
+              className="even:bg-gray-50 even:dark:bg-gray-900 hover:bg-slate-100"
               key={row.id}
               onClick={() => row.toggleExpanded()}
             >

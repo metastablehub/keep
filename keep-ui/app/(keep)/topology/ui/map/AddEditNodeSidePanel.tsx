@@ -1,6 +1,7 @@
 import SidePanel from "@/components/SidePanel";
 import { useApi } from "@/shared/lib/hooks/useApi";
-import { Button, TextInput } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import React, { useState, ChangeEvent } from "react";
 import { toast } from "react-toastify";
 import { KeyedMutator } from "swr";
@@ -259,20 +260,20 @@ export function AddEditNodeSidePanel({
       </div>
       <div className="sticky bottom-0 p-4 border-t border-gray-200 bg-white flex justify-end gap-2">
         {editData ? (
-          <Button onClick={handleUpdate} color="orange" variant="primary">
+          <Button onClick={handleUpdate} color="blue" variant="primary">
             Update
           </Button>
         ) : (
           <Button
             onClick={handleSave}
-            color="orange"
+            color="blue"
             variant="primary"
             disabled={!handleSaveValidation()}
           >
             Save
           </Button>
         )}
-        <Button onClick={handleClosePanel} color="orange" variant="secondary">
+        <Button onClick={handleClosePanel} color="blue" variant="secondary">
           Close
         </Button>
       </div>

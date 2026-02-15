@@ -1,6 +1,14 @@
 import React, { useState } from "react";
 import Modal from "@/components/ui/Modal";
-import { Button, Select, SelectItem, Subtitle, TextInput } from "@tremor/react";
+import {
+  Button,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { WidgetData, WidgetType } from "./types";
 import { Controller, get, useForm, useWatch } from "react-hook-form";
 import { MetricsWidget } from "@/utils/hooks/useDashboardMetricWidgets";
@@ -87,7 +95,7 @@ const WidgetModal: React.FC<WidgetModalProps> = ({
     >
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="mb-4 mt-2">
-          <Subtitle>Widget Name</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Widget Name</p>
           <Controller
             name="widgetName"
             control={control}
@@ -105,7 +113,7 @@ const WidgetModal: React.FC<WidgetModalProps> = ({
           />
         </div>
         <div className="mb-4 mt-2">
-          <Subtitle>Widget Type</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Widget Type</p>
           <Controller
             name="widgetType"
             control={control}
@@ -118,11 +126,14 @@ const WidgetModal: React.FC<WidgetModalProps> = ({
             render={({ field }) => {
               return (
                 <Select
-                  {...field}
-                  placeholder="Select a Widget Type"
-                  error={!!get(errors, "selectedWidgetType.message")}
-                  errorMessage={get(errors, "selectedWidgetType.message")}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  disabled={field.disabled}
                 >
+                  <SelectTrigger hasError={!!get(errors, "selectedWidgetType.message")}>
+                    <SelectValue placeholder="Select a Widget Type" />
+                  </SelectTrigger>
+                  <SelectContent>
                   {[
                     { key: WidgetType.PRESET, value: "Preset" },
                     {
@@ -135,6 +146,7 @@ const WidgetModal: React.FC<WidgetModalProps> = ({
                       {value}
                     </SelectItem>
                   ))}
+                  </SelectContent>
                 </Select>
               );
             }}
@@ -169,7 +181,6 @@ const WidgetModal: React.FC<WidgetModalProps> = ({
           ></MetricWidgetForm>
         )}
         <Button
-          color="orange"
           type="submit"
           disabled={!isValid || !innerFormState.isValid}
         >

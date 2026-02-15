@@ -1,4 +1,3 @@
-import { Card, Text } from "@tremor/react";
 import Image from "next/image";
 
 export const metadata = {
@@ -12,9 +11,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="bg-tremor-background-subtle">
+    <html lang="en" className="bg-gray-50 dark:bg-gray-950">
       <body>
-        <div className="min-h-screen flex items-center justify-center bg-tremor-background-subtle p-4">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 p-4">
           <div className="flex flex-col items-center gap-6">
             <div className="flex items-center gap-3">
               <Image
@@ -25,17 +24,15 @@ export default function RootLayout({
                 priority
                 className="object-contain h-full"
               />
-              <Text className="text-tremor-title font-bold text-tremor-content-strong">
+              <span className="text-lg font-bold text-gray-900 dark:text-gray-50">
                 Keep
-              </Text>
+              </span>
             </div>
-            <Card
-              className="w-full max-w-md p-8 min-w-96 flex flex-col gap-6 items-center"
-              decoration="top"
-              decorationColor="orange"
+            <div
+              className="w-full max-w-md p-8 min-w-96 flex flex-col gap-6 items-center rounded-lg border border-t-4 border-t-blue-500 border-gray-200 dark:border-gray-800 bg-white dark:bg-[#090E1A] shadow-sm"
             >
               {children}
-            </Card>
+            </div>
           </div>
         </div>
       </body>

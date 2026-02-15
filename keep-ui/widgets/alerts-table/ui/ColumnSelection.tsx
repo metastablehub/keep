@@ -1,6 +1,7 @@
 import React, { FormEvent, useState } from "react";
 import { Table } from "@tanstack/table-core";
-import { Button, TextInput } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { VisibilityState } from "@tanstack/react-table";
 import { FiSearch } from "react-icons/fi";
 import { AlertDto } from "@/entities/alerts/model";
@@ -191,7 +192,6 @@ export default function ColumnSelection({
           )}
         </div>
         <TextInput
-          icon={FiSearch}
           placeholder="Search fields..."
           value={searchTerm}
           onChange={(e) => handleSearchChange(e.target.value)}
@@ -246,9 +246,8 @@ export default function ColumnSelection({
       </div>
       <Button
         className="mt-4"
-        color="orange"
         type="submit"
-        loading={useBackend && isLoading}
+        isLoading={useBackend && isLoading}
         disabled={useBackend && isLoading}
       >
         {useBackend && isLoading ? "Saving..." : "Save changes"}

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Card, Button, Title, TextInput } from "@tremor/react";
+import { Card, Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import useSWR from "swr";
 import Loading from "@/app/(keep)/loading";
 import { useApi } from "@/shared/lib/hooks/useApi";
@@ -243,7 +244,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             value={settings.host}
             onChange={handleChange}
             placeholder="smtp.example.com"
-            color="orange"
             error={!!errors.host}
           />
           <label className="block text-sm font-medium mb-1 text-gray-500">
@@ -264,7 +264,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             name="port"
             value={settings.port.toString()}
             onChange={handleChange}
-            color="orange"
             error={!!errors.port}
           />
           <label className="block text-sm font-medium mb-1 text-gray-500">
@@ -288,7 +287,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             name="from_email"
             value={settings.from_email}
             onChange={handleChange}
-            color="orange"
             error={!!errors.from_email}
             placeholder="keepserver@example.com"
           />
@@ -310,7 +308,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             name="username"
             value={settings.username}
             onChange={handleChange}
-            color="orange"
             error={!!errors.username}
           />
           <label className="block text-sm font-medium mb-1 text-gray-500">
@@ -328,7 +325,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             name="password"
             value={settings.password}
             onChange={handleChange}
-            color="orange"
             error={!!errors.password}
           />
           <label className="block text-sm font-medium mb-1 text-gray-500">
@@ -352,12 +348,11 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
 
         <div className="flex flex-col justify-end space-y-2 mt-6">
           <div className="flex justify-end space-x-2">
-            <Button onClick={onSave} color="orange" className="px-4 py-2">
+            <Button onClick={onSave} className="px-4 py-2">
               Save
             </Button>
             <Button
               onClick={onDelete}
-              color="orange"
               className="px-4 py-2"
               disabled={!smtpInstalled}
             >
@@ -392,7 +387,6 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
             value={settings.to_email}
             onChange={handleChange}
             placeholder="recipient@example.com"
-            color="orange"
             error={!!errors.to_email}
           />
           <label className="block text-sm font-medium mb-1 text-gray-500">
@@ -403,7 +397,7 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
           )}
         </div>
         <div className="flex justify-end space-x-2 mt-6">
-          <Button onClick={onTest} color="orange" className="px-4 py-2">
+          <Button onClick={onTest} className="px-4 py-2">
             Test
           </Button>
         </div>
@@ -412,7 +406,9 @@ export default function SMTPSettingsForm({ selectedTab }: Props) {
         <Card
           className={`p-4 ${testResult.status ? "bg-green-100" : "bg-red-100"}`}
         >
-          <Title>{testResult.status ? "Success" : "Failure"}</Title>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+            {testResult.status ? "Success" : "Failure"}
+          </h3>
           <div
             className="mt-2 whitespace-pre-wrap"
             style={{ overflowX: "auto" }}

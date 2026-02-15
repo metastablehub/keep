@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Button, Callout, Card } from "@tremor/react";
+import { Badge, Button, Callout, Card } from "@/components/tremor-raw";
 import { useMaintenanceRules } from "utils/hooks/useMaintenanceRules";
 import Loading from "@/app/(keep)/loading";
 import { MdWarning } from "react-icons/md";

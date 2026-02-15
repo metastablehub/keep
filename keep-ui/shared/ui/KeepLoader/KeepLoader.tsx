@@ -1,4 +1,3 @@
-import { Subtitle, Title } from "@tremor/react";
 import clsx from "clsx";
 import Image from "next/image";
 
@@ -29,11 +28,11 @@ export function KeepLoader({
         width={200}
         height={200}
       />
-      <Title>{loadingText}</Title>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">{loadingText}</h3>
       {slowLoading && (
-        <Subtitle>
+        <p className="text-gray-500 dark:text-gray-400">
           This is taking a bit longer then usual, please wait...
-        </Subtitle>
+        </p>
       )}
     </main>
   );

@@ -8,7 +8,7 @@ import React, { useState } from "react";
 import { useIncident, useIncidentAlerts } from "@/utils/hooks/useIncidents";
 import { Disclosure } from "@headlessui/react";
 import { IoChevronDown } from "react-icons/io5";
-import { Badge, Callout } from "@tremor/react";
+import { Badge, Callout } from "@/components/tremor-raw";
 import { Button, DynamicImageProviderIcon, Link } from "@/components/ui";
 import { IncidentChangeStatusSelect } from "features/incidents/change-incident-status";
 import { getIncidentName } from "@/entities/incidents/lib/utils";
@@ -145,7 +145,7 @@ function Summary({
         loading={generatingSummary}
         icon={TbSparkles}
         size="xs"
-        tooltip={
+        title={
           !config?.OPEN_AI_API_KEY_SET
             ? "AI is not configured"
             : "Generate AI summary"
@@ -172,23 +172,19 @@ function MergedCallout({
 
   return (
     <Callout
-      // @ts-ignore
-      title={
-        <div>
-          <p>This incident was merged into</p>
-          <Link
-            icon={() => (
-              <StatusIcon className="!p-0" status={merged_incident.status} />
-            )}
-            href={`/incidents/${merged_incident?.id}`}
-          >
-            {getIncidentName(merged_incident)}
-          </Link>
-        </div>
-      }
-      color="purple"
+      title="This incident was merged into"
+      variant="default"
       className={className}
-    />
+    >
+      <Link
+        icon={() => (
+          <StatusIcon className="!p-0" status={merged_incident.status} />
+        )}
+        href={`/incidents/${merged_incident?.id}`}
+      >
+        {getIncidentName(merged_incident)}
+      </Link>
+    </Callout>
   );
 }
 
@@ -291,7 +287,7 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
   }
   return (
     // Adding padding bottom to visually separate from the tabs
-    <div className="flex gap-6 items-start w-full text-tremor-default">
+    <div className="flex gap-6 items-start w-full text-sm">
       <div className="basis-2/3 grow">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <div className="max-w-2xl">
@@ -372,23 +368,8 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
                       <div className="flex flex-wrap gap-1 truncate">
                         <Badge
                           size="sm"
-                          color="orange"
-                          icon={
-                            incident.enrichments?.incident_provider
-                              ? (props: any) => (
-                                  <DynamicImageProviderIcon
-                                    providerType={
-                                      incident.enrichments?.incident_provider
-                                    }
-                                    src={`/icons/${incident.enrichments?.incident_provider}-icon.png`}
-                                    height="24"
-                                    width="24"
-                                    {...props}
-                                  />
-                                )
-                              : undefined
-                          }
-                          className="cursor-pointer text-ellipsis"
+                          variant="warning"
+                          className="cursor-pointer text-ellipsis inline-flex items-center gap-1"
                           onClick={() =>
                             window.open(
                               incident.enrichments.incident_url,
@@ -396,6 +377,16 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
                             )
                           }
                         >
+                          {incident.enrichments?.incident_provider && (
+                            <DynamicImageProviderIcon
+                              providerType={
+                                incident.enrichments?.incident_provider
+                              }
+                              src={`/icons/${incident.enrichments?.incident_provider}-icon.png`}
+                              height="24"
+                              width="24"
+                            />
+                          )}
                           {incident.enrichments?.incident_title ??
                             incident.user_generated_name}
                         </Badge>
@@ -427,20 +418,17 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
                         return (
                           <Badge
                             key={repo}
-                            color="orange"
+                            variant="warning"
                             size="sm"
-                            icon={(props: any) => (
-                              <DynamicImageProviderIcon
-                                providerType="github"
-                                src={`/icons/github-icon.png`}
-                                height="24"
-                                width="24"
-                                {...props}
-                              />
-                            )}
-                            className="cursor-pointer"
+                            className="cursor-pointer inline-flex items-center gap-1"
                             onClick={() => window.open(repo, "_blank")}
                           >
+                            <DynamicImageProviderIcon
+                              providerType="github"
+                              src={`/icons/github-icon.png`}
+                              height="24"
+                              width="24"
+                            />
                             {repoName}
                           </Badge>
                         );
@@ -483,10 +471,10 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
                     <FieldHeader>Grouped by</FieldHeader>
                     <div className="flex flex-wrap gap-1">
                       <Badge
-                        color="orange"
+                        variant="warning"
                         size="sm"
                         className="cursor-pointer overflow-ellipsis"
-                        tooltip={incident.rule_fingerprint}
+                        title={incident.rule_fingerprint}
                       >
                         {incident.rule_fingerprint.length > 10
                           ? incident.rule_fingerprint.slice(0, 10) + "..."
@@ -556,9 +544,9 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
           <FieldHeader>Resolve on</FieldHeader>
           <Badge
             size="sm"
-            color="orange"
+            variant="warning"
             className="cursor-help"
-            tooltip={
+            title={
               incident.resolve_on === "all_resolved"
                 ? "Incident will be resolved when all its alerts are resolved"
                 : "Incident will resolve only when manually set to resolved"

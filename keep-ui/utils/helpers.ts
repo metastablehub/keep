@@ -1,5 +1,5 @@
-import { twMerge } from "tailwind-merge";
-import { clsx, type ClassValue } from "clsx";
+// Re-export cn/cx from canonical location for backward compatibility
+export { cn, cx } from "@/shared/lib/utils";
 
 export function onlyUnique(value: string, index: number, array: string[]) {
   return array.indexOf(value) === index;
@@ -33,10 +33,6 @@ export function toDateObjectWithFallback(date: string | Date) {
   }
   // If the date is not a valid date, return a date object with the current date time
   return new Date();
-}
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
 }
 
 export function areSetsEqual<T>(set1: Set<T>, set2: Set<T>): boolean {

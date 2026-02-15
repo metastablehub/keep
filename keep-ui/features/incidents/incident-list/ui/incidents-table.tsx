@@ -1,4 +1,4 @@
-import { Badge, Card, Subtitle, Title } from "@tremor/react";
+import { Badge, Card } from "@/components/tremor-raw";
 import {
   ExpandedState,
   createColumnHelper,
@@ -51,7 +51,7 @@ function SelectedRowActions({
     <div className="w-full flex justify-between">
       <div>
         <Button
-          color="orange"
+          color="blue"
           variant="primary"
           icon={DocumentChartBarIcon}
           tooltip="Generate report for currently visible incidents"
@@ -64,12 +64,12 @@ function SelectedRowActions({
 
       <div className="flex gap-2 items-center">
         {selectedRowIds.length ? (
-          <span className="accent-dark-tremor-content text-sm px-2">
+          <span className="text-gray-700 dark:text-gray-300 text-sm px-2">
             {selectedRowIds.length} selected
           </span>
         ) : null}
         <Button
-          color="orange"
+          color="blue"
           variant="primary"
           size="md"
           disabled={selectedRowIds.length < 2}
@@ -366,10 +366,10 @@ export default function IncidentsTable({
         <Card className="flex-grow">
           <div className="flex flex-col items-center justify-center gap-y-8 h-full">
             <div className="text-center space-y-3">
-              <Title className="text-2xl">No Incidents Matching Filters</Title>
-              <Subtitle className="text-gray-400">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-2xl">No Incidents Matching Filters</h3>
+              <p className="text-gray-500 dark:text-gray-400 text-gray-400">
                 Try changing the filters
-              </Subtitle>
+              </p>
             </div>
           </div>
         </Card>

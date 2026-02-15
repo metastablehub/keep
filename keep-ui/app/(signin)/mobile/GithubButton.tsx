@@ -1,7 +1,7 @@
 // GithubButton.tsx - Client Component
 "use client";
 
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { Github } from "lucide-react";
 
 export function GithubButton() {

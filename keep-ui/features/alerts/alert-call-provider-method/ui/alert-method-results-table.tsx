@@ -5,7 +5,7 @@ import {
   TableHeaderCell,
   TableBody,
   TableCell,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 
 export default function AlertMethodResultsTable({
   results,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { EyeOff, Eye } from "lucide-react";
 import { GenericTable } from "@/components/table/GenericTable";
@@ -61,7 +61,7 @@ const WorkflowSecrets = ({ workflowId }: { workflowId: string }) => {
             onClick={() => toggleShowValue(row.original.name)}
             className="p-1 rounded"
             icon={showValues[row.original.name] ? EyeOff : Eye}
-            color="orange"
+            color="blue"
             variant="secondary"
           />
         </div>
@@ -112,7 +112,7 @@ const WorkflowSecrets = ({ workflowId }: { workflowId: string }) => {
           <Button
             onClick={handleAddSecret}
             variant="primary"
-            color="orange"
+            color="blue"
             icon={PlusIcon}
           >
             Add Secret

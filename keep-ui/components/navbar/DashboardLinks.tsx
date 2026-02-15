@@ -10,7 +10,7 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, SortableContext } from "@dnd-kit/sortable";
 import { usePathname, useRouter } from "next/navigation";
-import { Subtitle, Button, Badge, Text } from "@tremor/react";
+import { Button, Badge } from "@/components/tremor-raw";
 import { Disclosure } from "@headlessui/react";
 import { IoChevronUp } from "react-icons/io5";
 import clsx from "clsx";
@@ -87,11 +87,11 @@ export const DashboardLinks = () => {
         {({ open }) => (
           <>
             <div className="flex justify-between items-center w-full">
-              <Subtitle className="text-xs ml-2 text-gray-900 font-medium uppercase">
+              <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
                 Dashboards
-              </Subtitle>
+              </p>
               <div className="flex items-center">
-                <Badge color="orange" size="xs" className="ml-2 mr-2">
+                <Badge variant="warning" size="xs" className="ml-2 mr-2">
                   Beta
                 </Badge>
                 <IoChevronUp
@@ -127,18 +127,17 @@ export const DashboardLinks = () => {
                 />
               ))
             ) : (
-              <Text className="text-xs max-w-[200px] px-2">
+              <p className="text-sm text-gray-500 dark:text-gray-500 text-xs max-w-[200px] px-2">
                 Dashboards will appear here when saved.
-              </Text>
+              </p>
             )}
           </SortableContext>
         </DndContext>
         {/* TODO: use link instead of button */}
         <Button
           size="xs"
-          color="orange"
           variant="secondary"
-          className="h-5 mx-2"
+          className="h-5 mx-2 !bg-orange-50 !text-orange-700 hover:!bg-orange-100"
           onClick={handleCreateDashboard}
           icon={PlusIcon}
         >

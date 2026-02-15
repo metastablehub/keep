@@ -4,7 +4,8 @@ import {
   useIncidentActions,
   type IncidentDto,
 } from "@/entities/incidents/model";
-import { Badge, Button, Icon, Subtitle } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
+import { Button } from "@/components/ui";
 import { Link } from "@/components/ui";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
 import { MdBlock, MdDone, MdModeEdit, MdPlayArrow } from "react-icons/md";
@@ -67,18 +68,18 @@ export function IncidentHeader({
       <header className="flex flex-col mb-1">
         <div className="flex flex-row justify-between items-end mb-2.5">
           <div>
-            <Subtitle className="text-sm">
+            <p className="text-gray-500 dark:text-gray-400 text-sm">
               <Link href="/incidents">All Incidents</Link>{" "}
-              <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+              <ArrowRightIcon className="size-4" />{" "}
               {incident.is_candidate ? "" : "Possible "}
               {getIncidentName(incident)}
               {pathNameCapitalized && (
                 <>
-                  <Icon icon={ArrowRightIcon} color="gray" size="xs" />
+                  <ArrowRightIcon className="size-4" />
                   {pathNameCapitalized}
                 </>
               )}
-            </Subtitle>
+            </p>
           </div>
 
           {!incident.is_candidate && (
@@ -89,7 +90,6 @@ export function IncidentHeader({
                 />
               )}
               <Button
-                color="orange"
                 size="xs"
                 variant="secondary"
                 className="!py-0.5 mr-2"
@@ -103,7 +103,6 @@ export function IncidentHeader({
                 Run Workflow
               </Button>
               <Button
-                color="orange"
                 size="xs"
                 variant="secondary"
                 className="!py-0.5"
@@ -123,21 +122,23 @@ export function IncidentHeader({
           <div className="prose-2xl flex-grow flex gap-1">
             {incident.incident_type == "topology" && (
               <Badge
-                color="blue"
+                variant="default"
                 size="xs"
-                icon={TbTopologyStar3}
-                tooltip="Created by topology correlation"
+                title="Created by topology correlation"
+                className="inline-flex items-center gap-1"
               >
+                <TbTopologyStar3 className="size-4" />
                 Topology
               </Badge>
             )}
             {incident.rule_is_deleted && (
               <Badge
-                color="orange"
+                variant="warning"
                 size="xs"
-                icon={TbInfoCircle}
-                tooltip={`Created by deleted rule ${incident.rule_name}`}
+                title={`Created by deleted rule ${incident.rule_name}`}
+                className="inline-flex items-center gap-1"
               >
+                <TbInfoCircle className="size-4" />
                 Orphaned
               </Badge>
             )}
@@ -145,11 +146,9 @@ export function IncidentHeader({
           {incident.is_candidate && (
             <div className="space-x-1 flex flex-row items-center justify-center">
               <Button
-                color="orange"
                 size="xs"
-                tooltip="Confirm incident"
+                title="Confirm incident"
                 variant="secondary"
-                title="Confirm"
                 icon={MdDone}
                 onClick={(e: React.MouseEvent) => {
                   e.preventDefault();
@@ -160,10 +159,9 @@ export function IncidentHeader({
                 Confirm
               </Button>
               <Button
-                color="red"
                 size="xs"
                 variant="secondary"
-                tooltip={"Discard"}
+                tooltip="Discard"
                 icon={MdBlock}
                 onClick={async (e: React.MouseEvent) => {
                   e.preventDefault();

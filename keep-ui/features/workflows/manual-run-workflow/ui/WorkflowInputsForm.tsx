@@ -1,6 +1,6 @@
 import { WorkflowInput } from "@/entities/workflows/model/yaml.types";
 import { WorkflowInputFields } from "@/entities/workflows/ui/WorkflowInputFields";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useEffect, useMemo, useState } from "react";
 
 interface WorkflowInputsFormProps {
@@ -52,7 +52,7 @@ export function WorkflowInputsForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-      <Text className="font-bold">Inputs required to run the workflow</Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">Inputs required to run the workflow</p>
       <WorkflowInputFields
         workflowInputs={enhancedInputs}
         inputValues={inputValues}
@@ -68,7 +68,6 @@ export function WorkflowInputsForm({
         </Button>
         <Button
           variant="primary"
-          color="orange"
           type="submit"
           data-testid="wf-inputs-form-submit"
         >

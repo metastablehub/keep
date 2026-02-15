@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Title, Subtitle, Card, TextInput } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { usePermissions } from "utils/hooks/usePermissions";
 import { useUsers } from "@/entities/users/model/useUsers";
 import { useGroups } from "utils/hooks/useGroups";
@@ -132,8 +133,8 @@ export default function PermissionsTab({ isDisabled = false }: Props) {
   return (
     <div className="h-full w-full flex flex-col">
       <div className="mb-4">
-        <Title>Permissions Management</Title>
-        <Subtitle>Manage permissions for resources</Subtitle>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Permissions Management</h3>
+        <p className="text-gray-500 dark:text-gray-400">Manage permissions for resources</p>
       </div>
 
       <TextInput

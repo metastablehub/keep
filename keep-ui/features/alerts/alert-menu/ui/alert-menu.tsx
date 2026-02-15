@@ -25,7 +25,6 @@ import {
 } from "@heroicons/react/20/solid";
 import { IoNotificationsOffOutline, IoExpandSharp } from "react-icons/io5";
 import { EllipsisHorizontalIcon } from "@heroicons/react/20/solid";
-import { Icon } from "@tremor/react";
 import { ProviderMethod } from "@/shared/api/providers";
 import type { AlertDto, ViewedAlert } from "@/entities/alerts/model";
 import { useProviders } from "@/utils/hooks/useProviders";
@@ -211,7 +210,7 @@ export function AlertMenu({
   const actionIconButtonClassName = clsx(
     "text-gray-500 leading-none p-2 prevent-row-click hover:bg-slate-200 [&>[role='tooltip']]:z-50",
     rowStyle === "relaxed" || isInSidebar
-      ? "rounded-tremor-default"
+      ? "rounded-lg"
       : "rounded-none"
   );
 
@@ -235,8 +234,7 @@ export function AlertMenu({
         onClick={openAlertPayloadModal}
         variant="light"
         icon={() => (
-          <Icon
-            icon={TbCodeDots}
+          <TbCodeDots
             className={clsx(
               "w-4 h-4 object-cover rounded text-gray-500",
               viewedAlert ? "text-orange-400" : ""
@@ -261,8 +259,7 @@ export function AlertMenu({
         }}
         variant="light"
         icon={() => (
-          <Icon
-            icon={IoExpandSharp}
+          <IoExpandSharp
             className={clsx(
               "w-4 h-4 object-cover rounded",
               expanded ? "text-orange-400" : "text-gray-500"
@@ -300,7 +297,7 @@ export function AlertMenu({
           className={actionIconButtonClassName}
           tooltip="Open Original Alert"
           icon={() => (
-            <Icon icon={LinkIcon} className="w-4 h-4 text-gray-500" />
+            <LinkIcon className="w-4 h-4 text-gray-500" />
           )}
         />
       )}
@@ -324,8 +321,7 @@ export function AlertMenu({
               : "Assign Ticket"
           }
           icon={() => (
-            <Icon
-              icon={TbTicket}
+            <TbTicket
               className={`w-4 h-4 ${
                 ticketUrl ? "text-green-500" : "text-gray-500"
               }`}
@@ -343,7 +339,7 @@ export function AlertMenu({
           className={actionIconButtonClassName}
           tooltip="View Playbook"
           icon={() => (
-            <Icon icon={BookOpenIcon} className="w-4 h-4 text-gray-500" />
+            <BookOpenIcon className="w-4 h-4 text-gray-500" />
           )}
         />
       )}
@@ -356,12 +352,14 @@ export function AlertMenu({
           }}
           className={actionIconButtonClassName}
           tooltip={note ? "Edit Note" : "Add Note"}
-          icon={() => (
-            <Icon
-              icon={note ? RiStickyNoteLine : RiStickyNoteAddLine}
-              className={`w-4 h-4 ${note ? "text-green-500" : "text-gray-500"}`}
-            />
-          )}
+          icon={() => {
+            const NoteIcon = note ? RiStickyNoteLine : RiStickyNoteAddLine;
+            return (
+              <NoteIcon
+                className={`w-4 h-4 ${note ? "text-green-500" : "text-gray-500"}`}
+              />
+            );
+          }}
         />
       )}
       {relevantWorkflowExecution && (
@@ -381,24 +379,25 @@ export function AlertMenu({
             new Date(relevantWorkflowExecution.workflow_started),
             "MMM d, yyyy HH:mm"
           )}`}
-          icon={() => (
-            <Icon
-              icon={
-                relevantWorkflowExecution.workflow_status === "success"
-                  ? CheckCircleIcon
-                  : relevantWorkflowExecution.workflow_status === "error"
-                    ? XCircleIcon
-                    : ClockIcon
-              }
-              className={`w-4 h-4 ${
-                relevantWorkflowExecution.workflow_status === "success"
-                  ? "text-green-500"
-                  : relevantWorkflowExecution.workflow_status === "error"
-                    ? "text-red-500"
-                    : "text-gray-500"
-              }`}
-            />
-          )}
+icon={() => {
+            const StatusIcon =
+              relevantWorkflowExecution.workflow_status === "success"
+                ? CheckCircleIcon
+                : relevantWorkflowExecution.workflow_status === "error"
+                  ? XCircleIcon
+                  : ClockIcon;
+            return (
+              <StatusIcon
+                className={`w-4 h-4 ${
+                  relevantWorkflowExecution.workflow_status === "success"
+                    ? "text-green-500"
+                    : relevantWorkflowExecution.workflow_status === "error"
+                      ? "text-red-500"
+                      : "text-gray-500"
+                }`}
+              />
+            );
+          }}
         />
       )}
     </div>
@@ -573,9 +572,12 @@ export function AlertMenu({
                   toggleSidebar?.();
                 }}
                 disabled={item.disabled}
-                className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-50 rounded-tremor-default"
+                className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 disabled:opacity-50 rounded-lg"
               >
-                <Icon className="w-4 h-4" />
+                {(() => {
+                  const IconComponent = item.icon;
+                  return <IconComponent className="w-4 h-4" />;
+                })()}
                 <span>{item.label}</span>
               </button>
             );

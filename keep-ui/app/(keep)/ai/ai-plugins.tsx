@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Title } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { useAIStats, useAIActions } from "utils/hooks/useAI";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
@@ -109,7 +109,7 @@ export function AIPlugins() {
                     className="mr-4 rounded-lg"
                   />
                   <div>
-                    <Title>No AI enabled for this tenant</Title>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">No AI enabled for this tenant</h3>
                     <p className="pt-2">
                       AI plugins can correlate, enrich, or summarize your alerts
                       and incidents by leveraging the the context within Keep
@@ -217,7 +217,7 @@ export function AIPlugins() {
                           algorithm_config.settings_proposed_by_algorithm
                         ) && (
                         <Card className="m-2 mt-4 p-2">
-                          <Title>The new settings proposal</Title>
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">The new settings proposal</h3>
                           <p className="text-sm">
                             The last time the model was trained and used for
                             inference, it suggested a configuration update.

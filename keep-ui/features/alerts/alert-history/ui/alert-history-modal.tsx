@@ -2,7 +2,7 @@ import { Fragment, useState } from "react";
 import { AlertDto, AlertKnownKeys } from "@/entities/alerts/model";
 import { AlertTable } from "@/widgets/alerts-table/ui/alert-table";
 import { useAlertTableCols } from "@/widgets/alerts-table/lib/alert-table-utils";
-import { Button, Flex, Subtitle, Title, Divider } from "@tremor/react";
+import { Button, Divider } from "@/components/tremor-raw";
 import AlertHistoryCharts from "./alert-history-charts";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -75,24 +75,24 @@ const AlertHistoryPanel = ({
 
   return (
     <Fragment>
-      <Flex alignItems="center" justifyContent="between">
+      <div className="flex items-center justify-between">
         <div className="w-11/12">
-          <Title className="truncate">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 truncate">
             History of: {alertsHistoryWithDate.at(0)?.name}
-          </Title>
-          <Subtitle>
+          </h3>
+          <p className="text-gray-500 dark:text-gray-400">
             Showing: {alertsHistoryWithDate.length} alerts (1000 maximum)
-          </Subtitle>
-          <Subtitle>First Occurence: {minLastReceived.toString()}</Subtitle>
-          <Subtitle>Last Occurence: {maxLastReceived.toString()}</Subtitle>
+          </p>
+          <p className="text-gray-500 dark:text-gray-400">First Occurence: {minLastReceived.toString()}</p>
+          <p className="text-gray-500 dark:text-gray-400">Last Occurence: {maxLastReceived.toString()}</p>
         </div>
         <Button
-          className="mt-2 bg-white border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300"
+          variant="secondary"
           onClick={() => router.replace(`/alerts/${presetName.toLowerCase()}`)}
         >
           Close
         </Button>
-      </Flex>
+      </div>
       <Divider />
       {alertsHistoryWithDate.length && (
         <AlertHistoryCharts
@@ -146,8 +146,8 @@ export function AlertHistoryModal({ alerts, presetName, onClose }: Props) {
     <Modal
       isOpen={selectedAlert !== undefined}
       onClose={onClose}
-      className="w-full max-w-screen-2xl max-h-[710px] transform overflow-scroll ring-tremor bg-white
-                    p-6 text-left align-middle shadow-tremor transition-all rounded-xl"
+      className="w-full max-w-screen-2xl max-h-[710px] transform overflow-scroll ring-2 ring-gray-200 dark:ring-gray-800 bg-white
+                    p-6 text-left align-middle shadow-lg transition-all rounded-xl"
     >
       <AlertHistoryPanel
         alertsHistoryWithDate={alertsHistoryWithDate}

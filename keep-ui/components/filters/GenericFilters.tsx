@@ -2,7 +2,8 @@ import GenericPopover from "@/components/popover/GenericPopover";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useRef, useState, useEffect, ChangeEvent, useMemo } from "react";
 import { GoPlusCircle } from "react-icons/go";
-import { DateRangePicker, DateRangePickerValue, Title } from "@tremor/react";
+/* TODO: DateRangePicker, DateRangePickerValue - migrate to alternative */
+import { DateRangePicker, DateRangePickerValue } from "@tremor/react";
 import { MdOutlineDateRange } from "react-icons/md";
 import { IconType } from "react-icons";
 import { endOfDay } from "date-fns";

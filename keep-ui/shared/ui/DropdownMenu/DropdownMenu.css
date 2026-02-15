@@ -1,5 +1,5 @@
 .DropdownMenuButton {
-  @apply border-slate-200 p-2 rounded-tremor-default;
+  @apply border-slate-200 p-2 rounded-lg;
 }
 
 .DropdownMenuButton[data-open],

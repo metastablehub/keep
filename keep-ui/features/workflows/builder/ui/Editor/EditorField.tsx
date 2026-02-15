@@ -1,6 +1,7 @@
-import { Text, TextareaProps, TextInputProps } from "@tremor/react";
 import { Textarea, TextInput } from "@/components/ui";
 import React from "react";
+import type { TextareaProps } from "@/components/ui/Textarea";
+import type { TextInputProps } from "@/components/ui/TextInput";
 
 export function EditorField({
   name,
@@ -11,7 +12,7 @@ export function EditorField({
   if (name === "code") {
     return (
       <div>
-        <Text className="capitalize mb-1.5">{name}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1.5">{name}</p>
         <Textarea
           id={name}
           placeholder={name}
@@ -25,7 +26,7 @@ export function EditorField({
   if (asTextarea) {
     return (
       <div>
-        <Text className="capitalize mb-1.5">{name}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1.5">{name}</p>
         <Textarea
           id={name}
           placeholder={name}
@@ -38,7 +39,7 @@ export function EditorField({
   }
   return (
     <div>
-      <Text className="capitalize mb-1.5">{name}</Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1.5">{name}</p>
       <TextInput
         id={name}
         placeholder={name}

@@ -1,6 +1,4 @@
 import React, { useCallback, useMemo } from "react";
-import { Icon } from "@tremor/react";
-import { Text } from "@tremor/react";
 import { FacetValueProps } from "./alert-table-facet-types";
 import { getStatusIcon, getStatusColor } from "@/shared/lib/status-utils";
 import { BellIcon, BellSlashIcon, FireIcon } from "@heroicons/react/24/outline";
@@ -95,37 +93,40 @@ export const FacetValue: React.FC<FacetValueProps> = ({
         return <UserStatefulAvatar email={label} size="xs" />;
       }
       if (facetKey === "status") {
+        const StatusIcon = getStatusIcon(label);
+        const colorMap: Record<string, string> = {
+          red: "text-red-500",
+          green: "text-green-500",
+          gray: "text-gray-500",
+          purple: "text-purple-500",
+        };
+        const colorClass = colorMap[getStatusColor(label)] || "text-gray-500";
         return (
-          <Icon
-            icon={getStatusIcon(label)}
-            size="sm"
-            color={getStatusColor(label)}
-            className="!p-0"
-          />
+          <StatusIcon className={`size-5 !p-0 ${colorClass}`} aria-hidden="true" />
         );
       }
       if (facetKey === "dismissed") {
+        const DismissedIcon = label === "true" ? BellSlashIcon : BellIcon;
         return (
-          <Icon
-            icon={label === "true" ? BellSlashIcon : BellIcon}
-            size="sm"
-            className="text-gray-600 !p-0"
-          />
+          <DismissedIcon className="size-5 text-gray-600 !p-0" aria-hidden="true" />
         );
       }
       if (facetKey === "incident") {
         if (incident) {
+          const IncidentStatusIcon = getStatusIcon(incident.status);
+          const colorMap: Record<string, string> = {
+            red: "text-red-500",
+            green: "text-green-500",
+            gray: "text-gray-500",
+            purple: "text-purple-500",
+          };
+          const colorClass = colorMap[getStatusColor(incident.status)] || "text-gray-500";
           return (
-            <Icon
-              icon={getStatusIcon(incident.status)}
-              size="sm"
-              color={getStatusColor(incident.status)}
-              className="!p-0"
-            />
+            <IncidentStatusIcon className={`size-5 !p-0 ${colorClass}`} aria-hidden="true" />
           );
         }
         return (
-          <Icon icon={FireIcon} size="sm" className="text-gray-600 !p-0" />
+          <FireIcon className="size-5 text-gray-600 !p-0" aria-hidden="true" />
         );
       }
       return null;
@@ -185,7 +186,7 @@ export const FacetValue: React.FC<FacetValueProps> = ({
             {getValueIcon(label, facetKey)}
           </div>
         )}
-        <Text className="truncate">{humanizeLabel(label, facetKey)}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 truncate">{humanizeLabel(label, facetKey)}</p>
       </div>
 
       <div className="flex-shrink-0 w-8 text-right flex justify-end">
@@ -196,9 +197,9 @@ export const FacetValue: React.FC<FacetValueProps> = ({
           {isExclusivelySelected() ? "All" : "Only"}
         </button>
         {count > 0 && (
-          <Text className="text-xs text-gray-500 group-hover:hidden">
+          <p className="text-xs text-gray-500 group-hover:hidden">
             {count}
-          </Text>
+          </p>
         )}
       </div>
     </div>

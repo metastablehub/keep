@@ -1,7 +1,7 @@
 import React from "react";
 import CreatableSelect from "react-select/creatable";
 import { components, Props as SelectProps, GroupBase, StylesConfig } from "react-select";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 
 type OptionType = { value: string; label: string };
 
@@ -59,14 +59,14 @@ type CustomSelectProps = SelectProps<OptionType, true, GroupBase<OptionType>> & 
 const customComponents: CustomSelectProps['components'] = {
   Option: ({ children, ...props }) => (
     <components.Option {...props}>
-      <Badge color="orange" size="sm">
+      <Badge variant="warning" size="sm">
         {children}
       </Badge>
     </components.Option>
   ),
   MultiValue: ({ children, ...props }) => (
     <components.MultiValue {...props}>
-      <Badge color="orange" size="sm">
+      <Badge variant="warning" size="sm">
         {children}
       </Badge>
     </components.MultiValue>

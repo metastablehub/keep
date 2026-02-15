@@ -1,4 +1,4 @@
-import { Button, Title, Subtitle, Switch } from "@tremor/react";
+import { Button, Switch } from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
 import { useState, useEffect } from "react";
 import { AlertDto, Status } from "@/entities/alerts/model";
@@ -144,14 +144,12 @@ export function AlertChangeStatusModal({
   if (!Array.isArray(alert)) {
     return (
       <Modal onClose={handleClose} isOpen={!!alert} className="!max-w-none !w-auto inline-block whitespace-nowrap overflow-visible">
-        <Title className="text-lg font-semibold">Change Alert Status</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Change Alert Status</h3>
         <div className="border-t border-gray-200 my-4" />
         <div className="flex mt-2.5 inline-flex items-center">
-          <Subtitle
-            className="flex items-center bold"
-          >
+          <p className="text-gray-500 dark:text-gray-400 flex items-center bold">
             New status:
-          </Subtitle>
+          </p>
           <Select
             options={statusOptions}
             value={statusOptions.find(
@@ -173,13 +171,13 @@ export function AlertChangeStatusModal({
             className="ml-4"
             size="xs"
             onClick={() => setDisposeOnNewAlert(!disposeOnNewAlert)}
-            tooltip={disposeOnNewAlert ? "Dispose the status when a new alert comes in." : "Keep the status when a new alert comes in."}
+            title={disposeOnNewAlert ? "Dispose the status when a new alert comes in." : "Keep the status when a new alert comes in."}
           >
             {disposeOnNewAlert ? "Disposing on new alerts" : "Keeping on new alerts"}
           </Button>
         </div>
         <div className="mt-4">
-          <Subtitle >Add Note</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400" >Add Note</p>
           <div className="mt-4 border border-gray-200 rounded-lg overflow-hidden">
             <ReactQuill
               value={noteContent}
@@ -190,10 +188,10 @@ export function AlertChangeStatusModal({
           </div>
         </div>
         <div className="flex justify-end mt-4 gap-2">
-          <Button onClick={handleClose} color="orange" variant="secondary">
+          <Button onClick={handleClose}  variant="secondary">
             Cancel
           </Button>
-          <Button onClick={handleChangeStatus} color="orange">
+          <Button onClick={handleChangeStatus} >
             Change Status
           </Button>
         </div>
@@ -202,14 +200,12 @@ export function AlertChangeStatusModal({
   } else {
     return (
       <Modal onClose={handleClose} isOpen={!!alert} className="!max-w-none !w-auto inline-block whitespace-nowrap overflow-visible">
-        <Title className="text-lg font-semibold">Change Alerts Status - Alert(s) selected: {Array.isArray(alert) ? alert.length : 1}</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Change Alerts Status - Alert(s) selected: {Array.isArray(alert) ? alert.length : 1}</h3>
         <div className="border-t border-gray-200 my-4" />
         <div className="flex mt-2.5 inline-flex items-center">
-          <Subtitle
-            className="flex items-center bold"
-          >
+          <p className="text-gray-500 dark:text-gray-400 flex items-center bold">
             New status:
-          </Subtitle>
+          </p>
           <Select
             options={statusOptions}
             value={statusOptions.find(
@@ -231,13 +227,13 @@ export function AlertChangeStatusModal({
             className="ml-4"
             size="xs"
             onClick={() => setDisposeOnNewAlert(!disposeOnNewAlert)}
-            tooltip={disposeOnNewAlert ? "Dispose the status when a new alert comes in." : "Keep the status when a new alert comes in."}
+            title={disposeOnNewAlert ? "Dispose the status when a new alert comes in." : "Keep the status when a new alert comes in."}
           >
             {disposeOnNewAlert ? "Disposing on new alerts" : "Keeping on new alerts"}
           </Button>
         </div>
         <div className="mt-4">
-          <Subtitle >Add Note</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400" >Add Note</p>
           <div className="mt-4 border border-gray-200 rounded-lg overflow-hidden">
             <ReactQuill
               value={noteContent}

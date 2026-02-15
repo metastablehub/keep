@@ -1,13 +1,17 @@
-import { Badge, BadgeProps } from "@tremor/react";
+import { Badge, type BadgeProps } from "@/components/tremor-raw";
 import { IncidentDto } from "@/entities/incidents/model";
 
-import {
-  ExclamationCircleIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
-} from "@heroicons/react/20/solid";
 import { capitalize } from "@/utils/helpers";
-import {getIncidentSeverityIconAndColor} from "@/entities/incidents/lib/utils";
+import { getIncidentSeverityIconAndColor } from "@/entities/incidents/lib/utils";
+
+const colorToVariant: Record<string, BadgeProps["variant"]> = {
+  orange: "warning",
+  red: "error",
+  green: "success",
+  gray: "neutral",
+  blue: "default",
+  yellow: "warning",
+};
 
 interface Props {
   severity: IncidentDto["severity"];
@@ -15,10 +19,12 @@ interface Props {
 }
 
 export function IncidentSeverityBadge({ severity, size = "xs" }: Props) {
-  const {icon, color} = getIncidentSeverityIconAndColor(severity);
+  const { icon: Icon, color } = getIncidentSeverityIconAndColor(severity);
+  const variant = colorToVariant[color] ?? "default";
 
   return (
-    <Badge color={color} className="capitalize" size={size} icon={icon}>
+    <Badge variant={variant} className="capitalize" size={size}>
+      <Icon className="size-4" />
       {capitalize(severity)}
     </Badge>
   );

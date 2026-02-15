@@ -1,5 +1,4 @@
 import { PageSubtitle, PageTitle } from "@/shared/ui";
-import { Card } from "@tremor/react";
 
 export default function Layout({ children }: { children: any }) {
   return (

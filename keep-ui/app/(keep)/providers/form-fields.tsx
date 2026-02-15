@@ -8,21 +8,20 @@ import {
   ProviderInputErrors,
 } from "@/shared/api/providers";
 import {
-  Title,
-  Text,
   Button,
-  Icon,
-  TextInput,
-  Select,
-  SelectItem,
   Card,
-  Tab,
-  TabList,
-  TabGroup,
-  TabPanel,
-  TabPanels,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Switch,
-} from "@tremor/react";
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import {
   QuestionMarkCircleIcon,
   ArrowDownOnSquareIcon,
@@ -89,7 +88,7 @@ export function GroupFields({
     // If no subgroups, render fields directly
     return (
       <Card className="mt-4">
-        <Title className="capitalize"> {groupName} </Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 capitalize"> {groupName} </h3>
         {Object.entries(fields).map(([field, config]) => (
           <div className="mt-2.5" key={field}>
             <FormField
@@ -108,18 +107,17 @@ export function GroupFields({
 
   return (
     <Card className="mt-4">
-      <Title className="capitalize">{groupName}</Title>
-      <TabGroup className="mt-2">
-        <TabList>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 capitalize">{groupName}</h3>
+      <Tabs defaultValue={Object.keys(subGroups)[0]} className="mt-2">
+        <TabsList>
           {Object.keys(subGroups).map((name) => (
-            <Tab key={name} className="capitalize">
+            <TabsTrigger key={name} value={name} className="capitalize">
               {name}
-            </Tab>
+            </TabsTrigger>
           ))}
-        </TabList>
-        <TabPanels>
-          {Object.entries(subGroups).map(([name, subGroup]) => (
-            <TabPanel key={name}>
+        </TabsList>
+        {Object.entries(subGroups).map(([name, subGroup]) => (
+          <TabsContent key={name} value={name}>
               {Object.entries(subGroup).map(([field, config]) => (
                 <div className="mt-2.5" key={field}>
                   <FormField
@@ -132,10 +130,9 @@ export function GroupFields({
                   />
                 </div>
               ))}
-            </TabPanel>
-          ))}
-        </TabPanels>
-      </TabGroup>
+          </TabsContent>
+        ))}
+      </Tabs>
     </Card>
   );
 }
@@ -307,19 +304,22 @@ export function SelectField({
       <FieldLabel id={id} config={config} />
       <Select
         name={id}
-        value={value?.toString() ?? config.default?.toString()}
+        value={value?.toString() ?? config.default?.toString() ?? ""}
         onValueChange={onChange}
-        placeholder={config.placeholder || `Select ${id}`}
-        error={Boolean(error)}
-        errorMessage={error}
         disabled={disabled}
       >
-        {config.options?.map((option) => (
-          <SelectItem key={option} value={option.toString()}>
-            {option}
-          </SelectItem>
-        ))}
+        <SelectTrigger hasError={Boolean(error)}>
+          <SelectValue placeholder={config.placeholder || `Select ${id}`} />
+        </SelectTrigger>
+        <SelectContent>
+          {config.options?.map((option) => (
+            <SelectItem key={option} value={option.toString()}>
+              {option}
+            </SelectItem>
+          ))}
+        </SelectContent>
       </Select>
+      {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </>
   );
 }
@@ -357,12 +357,11 @@ export function FileField({
       <FieldLabel id={id} config={config} />
       <Button
         type="button"
-        color="orange"
         size="md"
-        icon={ArrowDownOnSquareIcon}
         disabled={disabled}
         onClick={handleClick}
       >
+        <ArrowDownOnSquareIcon className="size-5 mr-2" aria-hidden="true" />
         {selected ? `File Chosen: ${selected}` : `Upload a ${id}`}
       </Button>
       <input
@@ -413,13 +412,12 @@ export function KVForm({
         <Button
           type="button"
           className="ml-2"
-          icon={PlusIcon}
           variant="secondary"
-          color="orange"
           size="xs"
           onClick={handleAdd}
           disabled={disabled}
         >
+          <PlusIcon className="size-4 mr-1" />
           Add Entry
         </Button>
       </div>
@@ -468,12 +466,12 @@ export const KVInput = ({
           />
           <Button
             type="button"
-            icon={TrashIcon}
             variant="secondary"
-            color="orange"
             size="xs"
             onClick={() => removeEntry(index)}
-          />
+          >
+            <TrashIcon className="size-4" />
+          </Button>
         </div>
       ))}
     </div>
@@ -498,7 +496,7 @@ export function SwitchInput({
   return (
     <div className="flex justify-between">
       <FieldLabel id={id} config={config} />
-      <Switch checked={value} disabled={disabled} onChange={onChange} />
+      <Switch checked={value} disabled={disabled} onCheckedChange={onChange} />
     </div>
   );
 }
@@ -512,17 +510,14 @@ export function FieldLabel({
 }) {
   return (
     <label htmlFor={id} className="flex items-center mb-1">
-      <Text className="capitalize">
+      <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">
         {config.description}
         {config.required === true && <span className="text-red-400">*</span>}
-      </Text>
+      </p>
       {config.hint && (
-        <Icon
-          icon={QuestionMarkCircleIcon}
-          variant="simple"
-          color="gray"
-          size="sm"
-          tooltip={`${config.hint}`}
+        <QuestionMarkCircleIcon
+          className="size-5 text-gray-500"
+          title={config.hint}
         />
       )}
     </label>

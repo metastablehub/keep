@@ -5,7 +5,7 @@ import {
   FunnelIcon,
   QuestionMarkCircleIcon,
 } from "@heroicons/react/24/outline";
-import { Text, Subtitle, Icon, Switch } from "@tremor/react";
+import { Switch } from "@/components/tremor-raw";
 import { EditorLayout } from "./StepEditor";
 import { capitalize } from "@/utils/helpers";
 import { getHumanReadableInterval } from "@/entities/workflows/lib/getHumanReadableInterval";
@@ -109,23 +109,19 @@ export function TriggerEditor() {
         return (
           <>
             {error && (
-              <Text className="text-red-500 mb-1.5">
+              <p className="text-sm text-gray-500 dark:text-gray-500 text-red-500 mb-1.5">
                 {Array.isArray(error) ? error[0] : error}
-              </Text>
+              </p>
             )}
             <div>
               <div className="flex  items-center">
-                <Subtitle>CEL Expression</Subtitle>
-                <Icon
-                  icon={QuestionMarkCircleIcon}
-                  variant="simple"
-                  color="gray"
-                  className="cursor-pointer"
-                  size="sm"
+                <p className="text-gray-500 dark:text-gray-400">CEL Expression</p>
+                <QuestionMarkCircleIcon
+                  className="size-5 cursor-pointer text-gray-500"
                   onClick={() => {
                     window.open(`${docsUrl}/overview/cel`, "_blank");
                   }}
-                  tooltip="Read more about CEL expressions"
+                  title="Read more about CEL expressions"
                 />
               </div>
               <div className="flex items-center mt-1 relative">
@@ -148,18 +144,17 @@ export function TriggerEditor() {
               </div>
             </div>
             <div>
-              <Subtitle className="mt-2.5">Alert filter (deprecated)</Subtitle>
-              <Text className="text-sm text-gray-500">
+              <p className="text-gray-500 dark:text-gray-400 mt-2.5">Alert filter (deprecated)</p>
+              <p className="text-sm text-gray-500 dark:text-gray-500">
                 Please convert your alert filters to CEL expressions to ensure
                 stability and performance.
-              </Text>
+              </p>
               <div className="w-1/2">
                 <Button
                   onClick={addFilter}
                   size="xs"
                   className="ml-1 mt-1"
-                  variant="light"
-                  color="gray"
+                  variant="ghost"
                   icon={FunnelIcon}
                 >
                   Add Filter
@@ -168,7 +163,7 @@ export function TriggerEditor() {
               {properties.alert.filters &&
                 Object.keys(properties.alert.filters ?? {}).map((filter) => (
                   <div key={filter}>
-                    <Subtitle className="mt-2.5">{filter}</Subtitle>
+                    <p className="text-gray-500 dark:text-gray-400 mt-2.5">{filter}</p>
                     <div className="flex items-center mt-1">
                       <TextInput
                         key={filter}
@@ -181,11 +176,9 @@ export function TriggerEditor() {
                           ("" as string)
                         }
                       />
-                      <Icon
-                        icon={BackspaceIcon}
-                        className="cursor-pointer"
-                        color="red"
-                        tooltip={`Remove ${filter} filter`}
+                      <BackspaceIcon
+                        className="size-5 cursor-pointer text-red-500"
+                        title={`Remove ${filter} filter`}
                         onClick={() => deleteFilter(filter)}
                       />
                     </div>
@@ -198,13 +191,13 @@ export function TriggerEditor() {
       case "incident":
         return (
           <>
-            <Subtitle className="mt-2.5">Incident events</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400 mt-2.5">Incident events</p>
             {Array("created", "updated", "deleted").map((event) => (
               <div key={`incident-${event}`} className="flex">
                 <Switch
                   id={event}
                   checked={properties.incident.events?.indexOf(event) > -1}
-                  onChange={() => {
+                  onCheckedChange={() => {
                     let events = properties.incident.events || [];
                     if (events.indexOf(event) > -1) {
                       events = (events as string[]).filter((e) => e !== event);
@@ -224,7 +217,7 @@ export function TriggerEditor() {
                   htmlFor={`incident-${event}`}
                   className="text-sm text-gray-500"
                 >
-                  <Text>{event}</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">{event}</p>
                 </label>
               </div>
             ))}
@@ -235,7 +228,7 @@ export function TriggerEditor() {
         const value = properties[selectedTriggerKey];
         return (
           <>
-            <Subtitle className="mt-2.5">Interval (in seconds)</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400 mt-2.5">Interval (in seconds)</p>
             <TextInput
               placeholder={`Set the ${selectedTriggerKey}`}
               onChange={(e: any) =>
@@ -246,9 +239,9 @@ export function TriggerEditor() {
               errorMessage={error?.[0]}
             />
             {value && (
-              <Text className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-500">
                 Workflow will run every {getHumanReadableInterval(value)}
-              </Text>
+              </p>
             )}
           </>
         );
@@ -261,9 +254,9 @@ export function TriggerEditor() {
 
   return (
     <EditorLayout>
-      <Subtitle className="font-medium flex items-baseline justify-between">
+      <p className="text-gray-500 dark:text-gray-400 font-medium flex items-baseline justify-between">
         {capitalize(selectedTriggerKey)} Trigger
-      </Subtitle>
+      </p>
       <div className="flex flex-col gap-2">{renderTriggerContent()}</div>
     </EditorLayout>
   );

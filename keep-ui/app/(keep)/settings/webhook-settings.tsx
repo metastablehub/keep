@@ -5,15 +5,12 @@ import { PlayIcon, ClipboardDocumentIcon } from "@heroicons/react/24/outline";
 import {
   Button,
   Card,
-  Subtitle,
-  TabGroup,
-  TabList,
-  Tab,
-  Title,
-  TabPanels,
-  TabPanel,
   Callout,
-} from "@tremor/react";
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/tremor-raw";
 import Loading from "@/app/(keep)/loading";
 import { useRouter } from "next/navigation";
 import useSWR from "swr";
@@ -56,7 +53,7 @@ export default function WebhookSettings({ selectedTab }: Props) {
         className="mt-4"
         title="Error"
         icon={ExclamationCircleIcon}
-        color="rose"
+        variant="error"
       >
         Failed to load webhook settings.
         <br></br>
@@ -195,12 +192,13 @@ req.end();
       <Card>
         <div className="flex divide-x">
           <div className="flex-1 basis-4/12 pr-2 flex flex-col gap-y-2">
-            <Title>URL: {data.webhookApi}</Title>
-            <Subtitle>API Key: {data.apiKey}</Subtitle>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+              URL: {data.webhookApi}
+            </h3>
+            <p className="text-gray-500 dark:text-gray-400">API Key: {data.apiKey}</p>
             <div>
               <Button
                 icon={PlayIcon}
-                color="orange"
                 onClick={tryNow}
                 id="tooltip-select-0"
               >
@@ -208,30 +206,30 @@ req.end();
               </Button>
             </div>
           </div>
-          <TabGroup
+          <Tabs
+            value={String(codeTabIndex)}
+            onValueChange={(v) => setCodeTabIndex(Number(v))}
             className="flex-1 basis-8/12 min-w-0 pl-2"
-            index={codeTabIndex}
-            onIndexChange={setCodeTabIndex}
           >
             <div className="flex justify-between items-center">
-              {/* ml-6 to match the editor left padding */}
-              <TabList variant="solid" className="ml-6">
-                {languages.map(({ title }) => (
-                  <Tab key={title}>{title}</Tab>
+              <TabsList className="ml-6">
+                {languages.map(({ title }, i) => (
+                  <TabsTrigger key={title} value={String(i)}>
+                    {title}
+                  </TabsTrigger>
                 ))}
-              </TabList>
+              </TabsList>
               <Button
                 icon={ClipboardDocumentIcon}
                 size="xs"
-                color="orange"
                 onClick={onCopyCode}
               >
                 Copy code
               </Button>
             </div>
-            <TabPanels>
-              {languages.map(({ title, language, code }) => (
-                <TabPanel key={title}>
+            <div className="mt-2">
+              {languages.map(({ title, language, code }, i) => (
+                <TabsContent key={title} value={String(i)} className="mt-0">
                   <div className="h-[calc(100vh-20rem)]">
                     <MonacoEditor
                       value={code}
@@ -248,10 +246,10 @@ req.end();
                       }}
                     />
                   </div>
-                </TabPanel>
+                </TabsContent>
               ))}
-            </TabPanels>
-          </TabGroup>
+            </div>
+          </Tabs>
         </div>
       </Card>
     </div>

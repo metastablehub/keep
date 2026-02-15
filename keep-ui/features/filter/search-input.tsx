@@ -28,7 +28,7 @@ export const SearchInput = ({
       className={className}
       placeholder={placeholder}
       value={inputValue}
-      onValueChange={setInputValue}
+      onChange={(e) => setInputValue(e.target.value)}
     />
   );
 };

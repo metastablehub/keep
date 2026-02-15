@@ -2,7 +2,7 @@ import {
   LogEntry,
   WorkflowExecutionDetail,
 } from "@/shared/api/workflow-executions";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import clsx from "clsx";
 import { useEffect, useMemo, useState } from "react";
 import { getLogLineStatus } from "../lib/logs-utils";

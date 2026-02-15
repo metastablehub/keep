@@ -1,4 +1,9 @@
-import { Accordion, AccordionBody, AccordionHeader } from "@tremor/react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/tremor-raw";
 import { AlertDto, AlertKnownKeys } from "@/entities/alerts/model";
 
 const getExtraPayloadNoKnownKeys = (alert: AlertDto) => {
@@ -23,10 +28,6 @@ export default function AlertExtraPayload({
   isToggled = false,
   setIsToggled,
 }: Props) {
-  const onAccordionToggle = () => {
-    setIsToggled(!isToggled);
-  };
-
   const { extraPayload, extraPayloadLength } =
     getExtraPayloadNoKnownKeys(alert);
 
@@ -35,15 +36,22 @@ export default function AlertExtraPayload({
   }
 
   return (
-    <Accordion defaultOpen={isToggled}>
-      <AccordionHeader onClick={onAccordionToggle} className="p-1">
-        Extra Payload
-      </AccordionHeader>
-      <AccordionBody>
-        <pre className="overflow-auto">
-          {JSON.stringify(extraPayload, null, 2)}
-        </pre>
-      </AccordionBody>
+    <Accordion
+      type="single"
+      collapsible
+      value={isToggled ? "extra-payload" : ""}
+      onValueChange={(v) => setIsToggled(v === "extra-payload")}
+    >
+      <AccordionItem value="extra-payload">
+        <AccordionTrigger className="p-1">
+          Extra Payload
+        </AccordionTrigger>
+        <AccordionContent>
+          <pre className="overflow-auto">
+            {JSON.stringify(extraPayload, null, 2)}
+          </pre>
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   );
 }

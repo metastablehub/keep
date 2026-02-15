@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import clsx from "clsx";
-import { Card, Table } from "@tremor/react";
+import { Card, Table } from "@/components/tremor-raw";
 import {
   useAlertTableTheme,
   type AlertDto,

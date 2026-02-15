@@ -1,7 +1,7 @@
 import { Button, TextInput } from "@/components/ui";
 import { useApi } from "@/shared/lib/hooks/useApi";
 import { JsonCard, MonacoEditor } from "@/shared/ui";
-import { Callout, Text } from "@tremor/react";
+import { Callout } from "@/components/tremor-raw";
 import { useMemo, useState } from "react";
 import { EditorLayout } from "./StepEditor";
 import { SparklesIcon } from "@heroicons/react/24/outline";
@@ -37,7 +37,6 @@ const WFDebugWithAI = ({
   return (
     <Button
       variant="secondary"
-      color="orange"
       size="xs"
       icon={SparklesIcon}
       onClick={() => {
@@ -186,11 +185,11 @@ export function TestRunStepForm({
       <EditorLayout className="flex-1 flex flex-col gap-5">
         {Object.values(variables).length > 0 && (
           <section>
-            <Text className="font-bold mb-2">Override variables</Text>
-            <Text className="mb-2">
+            <p className="text-sm text-gray-500 dark:text-gray-500 font-bold mb-2">Override variables</p>
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
               Your parameters use the following variables. You can override
               them, it only applies to this test run.
-            </Text>
+            </p>
             <ul className="flex flex-col gap-2">
               {Object.entries(variables).map(([varName, value]) => (
                 <li key={varName} className="flex flex-col gap-1">
@@ -210,11 +209,11 @@ export function TestRunStepForm({
           </section>
         )}
         <section>
-          <Text className="font-bold mb-2">Provider and parameters</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 font-bold mb-2">Provider and parameters</p>
           {Object.values(variablesOverride).some((value) => value) && (
-            <Text className="mb-2">
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
               The parameters after the variables are overridden.
-            </Text>
+            </p>
           )}
           <div>
             <JsonCard title="Provider configuration" json={providerInfo} />
@@ -222,10 +221,10 @@ export function TestRunStepForm({
           </div>
         </section>
         <section>
-          <Text className="font-bold mb-2">Result</Text>
-          <Text className="mb-2">
+          <p className="text-sm text-gray-500 dark:text-gray-500 font-bold mb-2">Result</p>
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
             The result of the test run will be displayed here.
-          </Text>
+          </p>
           {result && (
             <pre
               className="bg-gray-100 rounded-md overflow-hidden text-xs my-2"
@@ -276,7 +275,7 @@ export function TestRunStepForm({
                 }
               }}
             >
-              <Callout title={key} color="red">
+              <Callout title={key} variant="error">
                 {error}
               </Callout>
               <WFDebugWithAIButton
@@ -292,7 +291,6 @@ export function TestRunStepForm({
         <Button
           variant="primary"
           className="w-full"
-          color="orange"
           disabled={isLoading || isDisabled}
           data-testid="wf-editor-step-test-run-button"
         >

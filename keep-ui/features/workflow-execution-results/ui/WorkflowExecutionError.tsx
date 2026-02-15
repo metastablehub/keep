@@ -6,7 +6,7 @@ import { showErrorToast } from "@/shared/ui";
 import { showSuccessToast } from "@/shared/ui";
 import { useConfig } from "@/utils/hooks/useConfig";
 import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
-import { Button, Callout } from "@tremor/react";
+import { Button, Callout } from "@/components/tremor-raw";
 
 export function WorkflowExecutionError({
   error,
@@ -56,7 +56,7 @@ export function WorkflowExecutionError({
     <Callout
       title="Error during workflow execution"
       icon={ExclamationCircleIcon}
-      color="rose"
+      variant="error"
       className="shrink-0"
     >
       <div className="flex justify-between items-center">
@@ -64,7 +64,7 @@ export function WorkflowExecutionError({
           {error?.split("\n").map((line, index) => <p key={index}>{line}</p>)}
         </div>
         {eventId && eventType && (
-          <Button color="rose" onClick={copyToClipboard}>
+          <Button variant="destructive" onClick={copyToClipboard}>
             Copy CURL replay
           </Button>
         )}

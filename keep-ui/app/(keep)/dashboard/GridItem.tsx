@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import MenuButton from "./MenuButton";
 import { WidgetData } from "./types";
 import PresetGridItem from "./widget-types/preset/preset-grid-item";

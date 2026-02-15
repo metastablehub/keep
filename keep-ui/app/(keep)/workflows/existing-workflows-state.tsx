@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { ArrowUpOnSquareStackIcon } from "@heroicons/react/24/outline";
 import {
   EmptyStateCard,
@@ -199,7 +199,6 @@ export function ExistingWorkflowsState({
               icon={FunnelIcon}
             >
               <Button
-                color="orange"
                 variant="secondary"
                 onClick={() => setClearFiltersToken(uuidV4())}
               >
@@ -222,7 +221,6 @@ export function ExistingWorkflowsState({
               icon={MagnifyingGlassIcon}
             >
               <Button
-                color="orange"
                 variant="secondary"
                 onClick={() => setSearchedValue(null)}
               >
@@ -268,7 +266,6 @@ export function ExistingWorkflowsState({
             </div>
             <div className="flex gap-2">
               <Button
-                color="orange"
                 size="md"
                 variant="secondary"
                 onClick={() => {
@@ -280,7 +277,6 @@ export function ExistingWorkflowsState({
                 Upload Workflows
               </Button>
               <Button
-                color="orange"
                 size="md"
                 variant="primary"
                 onClick={() => setIsCreateWorkflowModalOpen(true)}

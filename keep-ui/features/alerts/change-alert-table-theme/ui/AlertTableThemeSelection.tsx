@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import {
   Button,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanels,
-  TabPanel,
-} from "@tremor/react";
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/tremor-raw";
 import clsx from "clsx";
 import { useAlertTableTheme } from "@/entities/alerts/model";
 
@@ -69,15 +68,14 @@ export const AlertTableThemeSelection = ({
       <div className="flex-1 overflow-hidden flex flex-col">
         <span className="text-gray-400 text-sm mb-2">Set theme colors</span>
         <div className="flex-1 overflow-y-auto">
-          <TabGroup onIndexChange={handleTabChange}>
-            <TabList data-testid="theme-tab-list">
-              <Tab>Transparent</Tab>
-              <Tab>Keep</Tab>
-              <Tab>Basic</Tab>
-            </TabList>
-            <TabPanels>
-              {Object.keys(predefinedThemes).map((themeName) => (
-                <TabPanel key={themeName}>
+          <Tabs value={String(Object.keys(predefinedThemes).indexOf(selectedTab))} onValueChange={(v) => handleTabChange(Number(v) as 0 | 1 | 2)}>
+            <TabsList data-testid="theme-tab-list">
+              <TabsTrigger value="0">Transparent</TabsTrigger>
+              <TabsTrigger value="1">Keep</TabsTrigger>
+              <TabsTrigger value="2">Basic</TabsTrigger>
+            </TabsList>
+            {Object.keys(predefinedThemes).map((themeName, index) => (
+                <TabsContent key={themeName} value={String(index)}>
                   {Object.entries(
                     predefinedThemes[themeName as keyof typeof predefinedThemes]
                   ).map(([severity, colorClassName]) => (
@@ -94,16 +92,14 @@ export const AlertTableThemeSelection = ({
                       ></div>
                     </div>
                   ))}
-                </TabPanel>
+                </TabsContent>
               ))}
-            </TabPanels>
-          </TabGroup>
+            </Tabs>
         </div>
       </div>
       <Button
         data-testid="apply-theme-button"
         className="mt-4"
-        color="orange"
         onClick={onApplyTheme}
       >
         Apply theme

@@ -1,5 +1,6 @@
 import GenericPopover from "@/components/popover/GenericPopover";
-import { Textarea, Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { Textarea } from "@/components/ui/Textarea";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useRef, useState, useEffect, ChangeEvent } from "react";
 import { GoPlusCircle } from "react-icons/go";
@@ -211,7 +212,6 @@ export const TableFilters: React.FC<TableFiltersProps> = ({ workflowId }) => {
         />
       </div>
       <Button
-        color="orange"
         variant="secondary"
         onClick={() => {
           filterRef.current = { trigger: [], status: [], execution_id: "" };

@@ -3,7 +3,8 @@ import { useParams } from "next/navigation";
 import { ChangeEvent, useEffect, useState } from "react";
 import GridLayout from "../GridLayout";
 import WidgetModal from "../WidgetModal";
-import { Button, Card, Icon, Subtitle, TextInput } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import {
   GenericsMetrics,
   LayoutItem,
@@ -171,16 +172,13 @@ const DashboardPage = () => {
               className="border-orange-500 focus:border-orange-600 focus:ring-orange-600"
             />
           ) : (
-            <Subtitle color="orange" className="mr-2">
+            <p className="text-gray-500 dark:text-gray-400 mr-2">
               {dashboardName}
-            </Subtitle>
+            </p>
           )}
-          <Icon
-            size="xs"
-            icon={FiEdit2}
+          <FiEdit2
+            className="size-4 cursor-pointer absolute right-0 top-0 transform -translate-y-1/2 translate-x-1/2 text-sm text-orange-500"
             onClick={toggleEditingName}
-            className="cursor-pointer absolute right-0 top-0 transform -translate-y-1/2 translate-x-1/2 text-sm"
-            color="orange"
           />
         </div>
         <div className="flex gap-1 items-end">
@@ -188,12 +186,11 @@ const DashboardPage = () => {
           <div className="flex">
             <Button
               icon={FiSave}
-              color="orange"
               size="sm"
               onClick={handleSaveDashboard}
-              tooltip="Save current dashboard"
+              title="Save current dashboard"
             />
-            <Button color="orange" onClick={openModal} className="ml-2">
+            <Button onClick={openModal} className="ml-2">
               Add Widget
             </Button>
           </div>

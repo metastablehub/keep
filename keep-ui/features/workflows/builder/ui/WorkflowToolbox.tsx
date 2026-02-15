@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Disclosure } from "@headlessui/react";
-import { Subtitle } from "@tremor/react";
 import { IoChevronUp } from "react-icons/io5";
 import { useWorkflowStore } from "@/entities/workflows";
 import clsx from "clsx";
@@ -94,9 +93,9 @@ const GroupedMenu = ({
         return (
           <>
             <Disclosure.Button className="w-full flex justify-between items-center p-2">
-              <Subtitle className="text-xs ml-2 text-gray-900 font-medium uppercase">
+              <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
                 {name}
-              </Subtitle>
+              </p>
               <IoChevronUp
                 className={clsx({ "rotate-180": open }, "mr-2 text-slate-400")}
               />
@@ -132,7 +131,7 @@ const GroupedMenu = ({
                           height={32}
                         />
                       )}
-                      <Subtitle className="truncate">{step.name}</Subtitle>
+                      <p className="text-gray-500 dark:text-gray-400 truncate">{step.name}</p>
                     </li>
                   ))}
               </Disclosure.Panel>
@@ -228,9 +227,9 @@ export const WorkflowToolbox = ({ isDraggable }: { isDraggable?: boolean }) => {
       <div className="relative h-full flex flex-col px-2">
         {/* Sticky header */}
         <div className="sticky top-0 left-0 z-10 bg-white">
-          <Subtitle className="font-medium p-2">
+          <p className="text-gray-500 dark:text-gray-400 font-medium p-2">
             Add {showOnlyTriggers ? "trigger" : "step"}
-          </Subtitle>
+          </p>
           <div className="flex items-center justify-between p-2 pt-0 bg-white">
             <TextInput
               type="text"

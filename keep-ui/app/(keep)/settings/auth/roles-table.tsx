@@ -6,10 +6,9 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-  Text,
   Badge,
   Button,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { Role } from "@/app/(keep)/settings/models";
 
@@ -52,14 +51,14 @@ export function RolesTable({
             >
               <TableCell className="w-4/24">
                 <div className="flex items-center justify-between">
-                  <Text className="truncate">{role.name}</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500 truncate">{role.name}</p>
                   <div className="flex items-center">
                     {role.predefined ? (
-                      <Badge color="orange" className="ml-2 w-24 text-center">
+                      <Badge className="ml-2 w-24 text-center">
                         Predefined
                       </Badge>
                     ) : (
-                      <Badge color="orange" className="ml-2 w-24 text-center">
+                      <Badge className="ml-2 w-24 text-center">
                         Custom
                       </Badge>
                     )}
@@ -67,17 +66,17 @@ export function RolesTable({
                 </div>
               </TableCell>
               <TableCell className="w-4/24">
-                <Text>{role.description}</Text>
+                <p className="text-sm text-gray-500 dark:text-gray-500">{role.description}</p>
               </TableCell>
               <TableCell className="w-15/24">
                 <div className="flex flex-wrap gap-1">
                   {role.scopes.slice(0, 4).map((scope, index) => (
-                    <Badge key={index} color="orange" className="text-xs">
+                    <Badge key={index} className="text-xs">
                       {scope}
                     </Badge>
                   ))}
                   {role.scopes.length > 4 && (
-                    <Badge color="orange" className="text-xs">
+                    <Badge className="text-xs">
                       +{role.scopes.length - 4} more
                     </Badge>
                   )}
@@ -88,7 +87,6 @@ export function RolesTable({
                   <Button
                     icon={TrashIcon}
                     variant="light"
-                    color="orange"
                     className="opacity-0 group-hover:opacity-100 transition-opacity"
                     onClick={(e) => onDeleteRole(role.id, e)}
                   />

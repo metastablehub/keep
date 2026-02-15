@@ -1,13 +1,13 @@
 "use client";
 
 import { ApplicationCard } from "./application-card";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/tremor-raw";
 import { useCallback, useState } from "react";
 import {
   useTopologyApplications,
   TopologyApplication,
 } from "@/app/(keep)/topology/model";
-import { Card, Subtitle, Title } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import {
   TopologySearchContext,
   useTopologySearchContext,
@@ -96,7 +96,6 @@ export function ApplicationsList({
         >
           <Button
             variant="primary"
-            color="orange"
             onClick={() => {
               setModalState({
                 isOpen: true,
@@ -120,16 +119,17 @@ export function ApplicationsList({
         <>
           <div className="flex w-full items-center justify-between mb-4">
             <div>
-              <Title>Applications</Title>
-              <Subtitle>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Applications
+              </h3>
+              <p className="text-gray-500 dark:text-gray-400">
                 Group services that work together into applications for easier
                 management and monitoring
-              </Subtitle>
+              </p>
             </div>
             <div>
               <Button
                 variant="primary"
-                color="orange"
                 onClick={() => {
                   setModalState({ ...initialModalState, isOpen: true });
                 }}
@@ -148,7 +148,7 @@ export function ApplicationsList({
                   <div className="flex gap-4">
                     <Button
                       variant="light"
-                      color="orange"
+                      color="blue"
                       onClick={() => {
                         setSelectedApplicationIds([application.id]);
                         setSelectedObjectId(application.id);
@@ -158,7 +158,7 @@ export function ApplicationsList({
                     </Button>
                     <Button
                       variant="secondary"
-                      color="orange"
+                      color="blue"
                       onClick={() => handleEditApplication(application)}
                     >
                       Edit

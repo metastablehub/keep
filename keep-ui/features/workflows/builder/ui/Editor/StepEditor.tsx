@@ -1,17 +1,17 @@
 import {
   Button,
   Callout,
-  NumberInput,
+  Input,
   Select,
+  SelectContent,
   SelectItem,
-  Subtitle,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanel,
-  TabPanels,
-  Text,
-} from "@tremor/react";
+  SelectTrigger,
+  SelectValue,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/tremor-raw";
 import { KeyIcon } from "@heroicons/react/20/solid";
 import { Provider } from "@/shared/api/providers";
 import { PencilIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
@@ -89,11 +89,10 @@ function KeyValueListField({
             }}
           />
           <Button
-            variant="light"
-            color="gray"
+            variant="ghost"
             icon={TrashIcon}
             className="cursor-pointer hover:text-red-500"
-            tooltip={`Remove ${item.key}`}
+            title={`Remove ${item.key}`}
             onClick={() => {
               const updatedKeyValueList = [...keyValueList];
               updatedKeyValueList.splice(index, 1);
@@ -110,8 +109,7 @@ function KeyValueListField({
         }}
         size="xs"
         className="ml-1 mt-1"
-        variant="light"
-        color="gray"
+        variant="ghost"
         icon={PlusIcon}
       >
         Add key-value pair
@@ -171,18 +169,15 @@ function InstallProviderButton({
         disabled={providerObject.installed}
         className="w-full text-black"
         variant="secondary"
-        color="neutral"
         size="sm"
-        icon={() => (
-          <DynamicImageProviderIcon
-            className="mr-1"
-            src={`/icons/${providerObject.type}-icon.png`}
-            width={24}
-            height={24}
-            alt={providerObject.type}
-          />
-        )}
       >
+        <DynamicImageProviderIcon
+          className="mr-1"
+          src={`/icons/${providerObject.type}-icon.png`}
+          width={24}
+          height={24}
+          alt={providerObject.type}
+        />
         Install {""}
         <span className="text-sm capitalize">
           {providerObject.display_name}
@@ -297,32 +292,23 @@ function KeepSetupProviderEditor({
   return (
     <section>
       <div className="mb-2">
-        <Text className="font-bold">Select provider</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">Select provider</p>
         {isGeneralError && (
-          <Text className="text-red-500">{providerError}</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 text-red-500">{providerError}</p>
         )}
       </div>
       <Select
-        className="mb-1.5"
-        placeholder="Select provider"
         value={selectValue}
-        icon={getSelectIcon}
         onValueChange={handleSelectChange}
-        error={isSelectError}
-        errorMessage={inputError}
       >
+        <SelectTrigger className="mb-1.5" hasError={isSelectError}>
+          <SelectValue placeholder="Select provider" />
+        </SelectTrigger>
+        <SelectContent>
         {installedProviderByType?.map((provider) => {
           const providerName = provider.details?.name ?? provider.id;
           return (
             <SelectItem
-              icon={() => (
-                <DynamicImageProviderIcon
-                  providerType={providerType!}
-                  width="24"
-                  height="24"
-                  className="mr-1.5"
-                />
-              )}
               key={providerName}
               value={providerName}
             >
@@ -330,29 +316,27 @@ function KeepSetupProviderEditor({
             </SelectItem>
           );
         })}
-        <SelectItem
-          icon={() => <PencilIcon className="mx-0.5 size-5 mr-1.5" />}
-          value="enter-manually"
-        >
+        <SelectItem value="enter-manually">
           Manual provider name
         </SelectItem>
         {providerType && (
-          <SelectItem
-            icon={() => <PlusIcon className="mx-0.5 size-5 mr-1.5" />}
-            value="add-new"
-          >
+          <SelectItem value="add-new">
             Add {providerObject?.display_name ?? providerType} provider
           </SelectItem>
         )}
+        </SelectContent>
       </Select>
+      {isSelectError && inputError && (
+        <p className="mt-1 text-sm text-red-500">{inputError}</p>
+      )}
       {/* TODO: replace with select with "create new" option */}
       {/* <p className="text-sm text-gray-500 text-center mb-1.5">or</p> */}
       {selectValue === "enter-manually" && (
         <>
-          <Text className="mb-1.5">Enter provider name manually</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 mb-1.5">Enter provider name manually</p>
           <TextInput
             placeholder="Enter provider name"
-            onChange={(e: any) => updateProperty("config", e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateProperty("config", e.target.value)}
             className="mb-2.5"
             value={providerConfig || ""}
             error={!!inputError}
@@ -405,17 +389,17 @@ function KeepStepEditor({
     <div className="flex flex-col gap-2">
       <section className="flex flex-col gap-2">
         <div>
-          <Text className="font-bold">Provider parameters</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">Provider parameters</p>
           {parametersError && (
             <Callout
-              color="rose"
+              variant="error"
               className="text-sm my-1"
               title={parametersError}
             />
           )}
           {variableError && (
             <Callout
-              color="red"
+              variant="error"
               className="text-sm my-1"
               title={variableError.split("-")[0]}
             >
@@ -444,19 +428,19 @@ function KeepStepEditor({
           })}
         </div>
         <div className="flex flex-col gap-2">
-          <Text className="font-bold">Step parameters</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">Step parameters</p>
           <div>
-            <Text className="mb-1.5">If Condition</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-1.5">If Condition</p>
             <TextInput
               id="if"
               placeholder="If Condition"
-              onValueChange={(value) => updateProperty("if", value)}
+              onChange={(e) => updateProperty("if", e.target.value)}
               className="mb-2.5"
               value={properties?.if || ("" as string)}
             />
           </div>
           <div>
-            <Text className="capitalize mb-1.5">Variables</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1.5">Variables</p>
             <KeyValueListField
               keyValueList={Object.entries(properties.vars ?? {}).map(
                 ([key, value]) => ({
@@ -477,11 +461,11 @@ function KeepStepEditor({
           </div>
           {properties.with?.enrich_alert && (
             <div>
-              <Text>Enrich Alert</Text>
-              <Text className="text-sm text-gray-500 mb-2">
+              <p className="text-sm text-gray-500 dark:text-gray-500">Enrich Alert</p>
+              <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
                 Enrich alert with the following key-value pairs. Only works if
                 alert trigger is enabled.
-              </Text>
+              </p>
               <KeyValueListField
                 keyValueList={properties.with.enrich_alert}
                 onChange={(newList) => {
@@ -495,11 +479,11 @@ function KeepStepEditor({
           )}
           {properties.with?.enrich_incident && (
             <div>
-              <Text>Enrich Incident</Text>
-              <Text className="text-sm text-gray-500 mb-2">
+              <p className="text-sm text-gray-500 dark:text-gray-500">Enrich Incident</p>
+              <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
                 Enrich incident with the following key-value pairs. Only works
                 if incident trigger is enabled.
-              </Text>
+              </p>
               <KeyValueListField
                 keyValueList={properties.with.enrich_incident}
                 onChange={(newList) => {
@@ -531,12 +515,13 @@ function KeepThresholdConditionEditor({
   const errorMessage = error?.[0];
   return (
     <>
-      {errorMessage && <Text className="text-red-500">{errorMessage}</Text>}
-      <Text>Value</Text>
+      {errorMessage && <p className="text-sm text-gray-500 dark:text-gray-500 text-red-500">{errorMessage}</p>}
+      <p className="text-sm text-gray-500 dark:text-gray-500">Value</p>
       {typeof currentValueValue === "number" ? (
-        <NumberInput
+        <Input
+          type="number"
           placeholder="Value"
-          onChange={(e: any) => updateProperty("value", e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateProperty("value", e.target.value)}
           className="mb-2.5"
           value={currentValueValue}
         />
@@ -548,11 +533,12 @@ function KeepThresholdConditionEditor({
           value={currentValueValue}
         />
       )}
-      <Text>Compare to</Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">Compare to</p>
       {typeof currentCompareToValue === "number" ? (
-        <NumberInput
+        <Input
+          type="number"
           placeholder="Compare with"
-          onChange={(e: any) => updateProperty("compare_to", e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateProperty("compare_to", e.target.value)}
           className="mb-2.5"
           value={currentCompareToValue}
         />
@@ -581,7 +567,7 @@ function KeepAssertConditionEditor({
   const errorMessage = error?.[0];
   return (
     <>
-      <Text>Assert</Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">Assert</p>
       <TextInput
         placeholder="E.g. 200 == 200"
         onChange={(e: any) => updateProperty("assert", e.target.value)}
@@ -607,7 +593,7 @@ function KeepForeachEditor({
   const errorMessage = error?.[0];
   return (
     <>
-      <Text>Foreach Value</Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">Foreach Value</p>
       <TextInput
         placeholder="Value"
         onChange={(e: any) => updateProperty("value", e.target.value)}
@@ -923,19 +909,18 @@ function ActionOrStepEditor({
   };
 
   return (
-    <TabGroup
-      index={tabIndex}
-      onIndexChange={handleTabChange}
+    <Tabs
+      value={String(tabIndex)}
+      onValueChange={(v) => handleTabChange(Number(v))}
       className="flex-1 flex flex-col"
     >
       <div className="pt-2.5 px-4">
-        <Subtitle className="font-medium capitalize">
+        <p className="text-gray-500 dark:text-gray-400 font-medium capitalize">
           {providerType} {formData.type.split("-")[0]}
-        </Subtitle>
-        <Text className="mt-1">Unique Identifier</Text>
+        </p>
+        <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Unique Identifier</p>
         <TextInput
           className="mb-2.5"
-          icon={KeyIcon}
           name="name"
           value={formData.name || ""}
           onChange={handleInputChange}
@@ -943,21 +928,21 @@ function ActionOrStepEditor({
           data-testid="wf-editor-step-name-input"
         />
       </div>
-      <TabList className="px-4">
-        <Tab value="select">
+      <TabsList className="px-4">
+        <TabsTrigger value="0">
           <div className="flex items-center gap-1">
             Setup {getStepIcon(setupStatus())}
           </div>
-        </Tab>
-        <Tab value="configure">
+        </TabsTrigger>
+        <TabsTrigger value="1">
           <div className="flex items-center gap-1">
             Configure {getStepIcon(configureStatus())}
           </div>
-        </Tab>
-        <Tab value="test">Test</Tab>
-      </TabList>
-      <TabPanels className="flex-1 flex flex-col">
-        <TabPanel className="flex-1">
+        </TabsTrigger>
+        <TabsTrigger value="2">Test</TabsTrigger>
+      </TabsList>
+      <div className="flex-1 flex flex-col">
+        <TabsContent value="0" className="flex-1">
           <div className="h-full flex flex-col">
             <EditorLayout className="flex-1">
               {type && formData.properties ? (
@@ -972,7 +957,6 @@ function ActionOrStepEditor({
             <div className="sticky flex justify-end bottom-0 px-4 py-2.5 bg-white border-t border-gray-200">
               <Button
                 variant="primary"
-                color="orange"
                 className="w-full disabled:opacity-70"
                 onClick={() => {
                   handleSubmit();
@@ -985,8 +969,8 @@ function ActionOrStepEditor({
               </Button>
             </div>
           </div>
-        </TabPanel>
-        <TabPanel className="flex-1">
+        </TabsContent>
+        <TabsContent value="1" className="flex-1">
           <div className="h-full flex flex-col">
             <EditorLayout className="flex-1">
               {type && formData.properties ? (
@@ -1003,7 +987,6 @@ function ActionOrStepEditor({
             <div className="sticky flex justify-end bottom-0 px-4 py-2.5 bg-white border-t border-gray-200">
               <Button
                 variant="primary"
-                color="orange"
                 className="w-full disabled:opacity-70"
                 onClick={() => {
                   handleSubmit();
@@ -1016,8 +999,8 @@ function ActionOrStepEditor({
               </Button>
             </div>
           </div>
-        </TabPanel>
-        <TabPanel className="flex-1">
+        </TabsContent>
+        <TabsContent value="2" className="flex-1">
           <TestRunStepForm
             providerInfo={{
               provider_id: providerId || providerConfig || "",
@@ -1026,8 +1009,8 @@ function ActionOrStepEditor({
             method={method}
             methodParams={methodParams}
           />
-        </TabPanel>
-      </TabPanels>
-    </TabGroup>
+        </TabsContent>
+      </div>
+    </Tabs>
   );
 }

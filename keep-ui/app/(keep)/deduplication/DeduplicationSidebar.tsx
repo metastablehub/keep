@@ -2,16 +2,13 @@ import { useEffect, useState, useMemo } from "react";
 import { Dialog } from "@headlessui/react";
 import { useForm, Controller, SubmitHandler } from "react-hook-form";
 import {
-  Text,
   Button,
-  TextInput,
   Callout,
   Badge,
   Switch,
-  Icon,
-  Title,
   Card,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { IoMdClose } from "react-icons/io";
 import { DeduplicationRule } from "@/app/(keep)/deduplication/models";
 import { useDeduplicationFields } from "utils/hooks/useDeduplicationRules";
@@ -193,12 +190,12 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
     <SidePanel isOpen={isOpen} onClose={handleToggle}>
       <div className="flex justify-between mb-4">
         <div>
-          <Dialog.Title className="font-bold" as={Title}>
+          <Dialog.Title className="font-bold text-lg text-gray-900 dark:text-gray-50">
             {selectedDeduplicationRule
               ? `Edit ${selectedDeduplicationRule.name}`
               : "Add deduplication rule"}
             {selectedDeduplicationRule?.default && (
-              <Badge className="ml-2" color="orange">
+              <Badge className="ml-2" color="blue">
                 Default Rule
               </Badge>
             )}
@@ -217,7 +214,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
             className="mb-4 py-8"
             title="Editing a Default Rule"
             icon={ExclamationTriangleIcon}
-            color="orange"
+            color="blue"
           >
             Editing a default deduplication rule requires advanced knowledge.
             Default rules are carefully designed to provide optimal
@@ -245,12 +242,12 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
             className="mb-4 py-8"
             title="Editing a Provisioned Rule"
             icon={ExclamationTriangleIcon}
-            color="orange"
+            color="blue"
           >
-            <Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500">
               Editing a provisioned deduplication rule is not allowed. Please
               contact your system administrator for more information.
-            </Text>
+            </p>
           </Callout>
         </div>
       )}
@@ -263,9 +260,9 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
           <Card>
             <div className="space-y-4">
               <div>
-                <Text className="block text-sm font-medium text-gray-700 mb-2">
+                <p className="text-sm text-gray-500 dark:text-gray-500 block text-sm font-medium text-gray-700 mb-2">
                   Rule name
-                </Text>
+                </p>
                 <Controller
                   name="name"
                   control={control}
@@ -281,9 +278,9 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                 />
               </div>
               <div>
-                <Text className="block text-sm font-medium text-gray-700 mb-2">
+                <p className="text-sm text-gray-500 dark:text-gray-500 block text-sm font-medium text-gray-700 mb-2">
                   Description
-                </Text>
+                </p>
                 <Controller
                   name="description"
                   control={control}
@@ -303,8 +300,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                   Provider
                   <span className="ml-1 relative inline-flex items-center">
                     <span className="group relative flex items-center">
-                      <Icon
-                        icon={InformationCircleIcon}
+                      <InformationCircleIcon
                         className="w-[1em] h-[1em] text-gray-500"
                       />
                       <span className="absolute bottom-full left-full p-2 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-80 text-center pointer-events-none group-hover:pointer-events-auto">
@@ -379,8 +375,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                   Fields to use for fingerprint
                   <span className="ml-1 relative inline-flex items-center">
                     <span className="group relative flex items-center">
-                      <Icon
-                        icon={InformationCircleIcon}
+                      <InformationCircleIcon
                         className="w-[1em] h-[1em] text-gray-500"
                       />
                       <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 p-2 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-80 text-center pointer-events-none group-hover:pointer-events-auto">
@@ -443,16 +438,15 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                       <Switch
                         disabled={!!selectedDeduplicationRule?.is_provisioned}
                         checked={field.value}
-                        onChange={field.onChange}
+                        onCheckedChange={field.onChange}
                       />
                     )}
                   />
-                  <Text className="text-sm font-medium text-gray-700 flex items-center">
+                  <p className="text-sm text-gray-500 dark:text-gray-500 font-medium text-gray-700 flex items-center">
                     Full deduplication
                     <span className="ml-1 relative inline-flex items-center">
                       <span className="group relative flex items-center">
-                        <Icon
-                          icon={InformationCircleIcon}
+                        <InformationCircleIcon
                           className="w-[1em] h-[1em] text-gray-500"
                         />
                         <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 p-2 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-80 text-center pointer-events-none group-hover:pointer-events-auto">
@@ -467,15 +461,15 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                         </span>
                       </span>
                     </span>
-                  </Text>
+                  </p>
                 </div>
               </div>
 
               {fullDeduplication && (
                 <div>
-                  <Text className="block text-sm font-medium text-gray-700 mb-2">
+                  <p className="text-sm text-gray-500 dark:text-gray-500 block text-sm font-medium text-gray-700 mb-2">
                     Ignore fields
-                  </Text>
+                  </p>
                   <Controller
                     name="ignore_fields"
                     control={control}
@@ -516,7 +510,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
             <Callout
               className="mt-4"
               title="Error while saving rule"
-              color="rose"
+              variant="error"
             >
               {errors.root.serverError.message}
             </Callout>
@@ -524,7 +518,6 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <Button
-            color="orange"
             variant="secondary"
             onClick={handleToggle}
             type="button"
@@ -533,7 +526,6 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
             Cancel
           </Button>
           <Button
-            color="orange"
             type="submit"
             disabled={isSubmitting || selectedDeduplicationRule?.is_provisioned}
           >

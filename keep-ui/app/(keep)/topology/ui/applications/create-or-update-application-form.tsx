@@ -1,11 +1,10 @@
-import { Callout } from "@tremor/react";
-import { TextInput, Textarea, Button } from "@/components/ui";
+import { Callout } from "@/components/tremor-raw";
+import { Button, TextInput, Textarea } from "@/components/ui";
 import { useCallback, useState } from "react";
 import {
   TopologyApplication,
   TopologyServiceMinimal,
 } from "@/app/(keep)/topology/model";
-import { Icon } from "@tremor/react";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { TopologySearchAutocomplete } from "../TopologySearchAutocomplete";
 
@@ -132,7 +131,7 @@ export function CreateOrUpdateApplicationForm({
 
   return (
     <form
-      className="flex flex-col gap-4 text-tremor-content-emphasis"
+      className="flex flex-col gap-4 text-gray-900 dark:text-gray-50"
       onSubmit={handleSubmit}
     >
       <p className="">Group services into an application</p>
@@ -180,7 +179,7 @@ export function CreateOrUpdateApplicationForm({
             <p className="text-red-500 text-sm mt-1">{errors.services}</p>
           )}
         </div>
-        <div className="flex flex-col border border-gray-200 rounded-tremor-default">
+        <div className="flex flex-col border border-gray-200 rounded-lg">
           {selectedServices.length > 0 && (
             <ul className="flex flex-wrap gap-2 max-h-60 overflow-auto p-2">
               {selectedServices.map((service) => (
@@ -200,9 +199,8 @@ export function CreateOrUpdateApplicationForm({
                       );
                     }}
                   >
-                    <Icon
-                      icon={XMarkIcon}
-                      className="text-gray-400 group-hover:text-gray-500"
+                    <XMarkIcon
+                      className="size-5 text-gray-400 group-hover:text-gray-500"
                     />
                   </Button>
                 </li>
@@ -220,14 +218,13 @@ export function CreateOrUpdateApplicationForm({
         </div>
       </div>
       {error && (
-        <Callout title="Error" color="red">
+        <Callout title="Error" variant="error">
           {error.message}
         </Callout>
       )}
       <div className="flex justify-between gap-2">
         {onDelete && (
           <Button
-            color="red"
             size="xs"
             variant="destructive"
             onClick={onDelete}
@@ -237,7 +234,6 @@ export function CreateOrUpdateApplicationForm({
         )}
         <div className="flex flex-1 justify-end gap-2">
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             onClick={onCancel}
@@ -245,7 +241,6 @@ export function CreateOrUpdateApplicationForm({
             Cancel
           </Button>
           <Button
-            color="orange"
             size="xs"
             variant="primary"
             type="submit"

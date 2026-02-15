@@ -1,15 +1,20 @@
-import { Title } from "@tremor/react";
-import clsx from "clsx";
-export const PageTitle = ({
-  children,
-  className,
-}: {
+import React from "react";
+import { cx } from "@/shared/lib/utils";
+
+interface PageTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   children: React.ReactNode;
-  className?: string;
-}) => {
+}
+
+export function PageTitle({ children, className, ...props }: PageTitleProps) {
   return (
-    <Title className={clsx("text-xl line-clamp-2 font-semibold", className)}>
+    <h2
+      className={cx(
+        "text-xl line-clamp-2 font-semibold text-gray-900 dark:text-gray-50",
+        className
+      )}
+      {...props}
+    >
       {children}
-    </Title>
+    </h2>
   );
-};
+}

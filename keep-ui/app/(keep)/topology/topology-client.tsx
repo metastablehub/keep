@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Icon,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanel,
-  TabPanels,
-} from "@tremor/react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tremor-raw";
 import { TopologyMap } from "./ui/map";
 import { ApplicationsList } from "./ui/applications/applications-list";
 import React, { useContext, useEffect, useState } from "react";
@@ -49,39 +42,39 @@ export function TopologyPageClient({
   }, [selectedObjectId]);
 
   return (
-    <TabGroup
+    <Tabs
       id="topology-tabs"
       className="flex flex-col"
-      index={tabIndex}
-      onIndexChange={setTabIndex}
+      value={String(tabIndex)}
+      onValueChange={(v) => setTabIndex(Number(v))}
     >
-      <TabList className="mb-2">
-        <Tab
-          className="items-center"
-        >
+      <TabsList className="mb-2">
+        <TabsTrigger value="0" className="items-center">
           Topology Map
-        </Tab>
-        <Tab className="items-center">Applications</Tab>
-        <Tab
-          className="items-center"
-          icon={ArrowPathIcon}
+        </TabsTrigger>
+        <TabsTrigger value="1" className="items-center">
+          Applications
+        </TabsTrigger>
+        <TabsTrigger
+          value="2"
+          className="items-center flex gap-2"
           onClick={handlePullTopology}
         >
-          Pull from providers</Tab>
-      </TabList>
-      <TabPanels className="flex-1 flex flex-col">
-        <TabPanel className="h-[calc(100vh-10rem)]">
+          <ArrowPathIcon className="size-5" />
+          Pull from providers
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="0" className="flex-1 flex flex-col mt-0 h-[calc(100vh-10rem)]">
           <TopologyMap
             standalone
             topologyApplications={applications}
             topologyServices={topologyServices}
             isVisible={tabIndex === 0}
           />
-        </TabPanel>
-        <TabPanel className="flex-1">
+        </TabsContent>
+        <TabsContent value="1" className="flex-1 mt-0">
           <ApplicationsList applications={applications} />
-        </TabPanel>
-      </TabPanels>
-    </TabGroup>
+        </TabsContent>
+      </Tabs>
   );
 }

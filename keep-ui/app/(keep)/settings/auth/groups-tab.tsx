@@ -1,6 +1,4 @@
 import {
-  Title,
-  Subtitle,
   Card,
   Table,
   TableBody,
@@ -8,11 +6,10 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-  Text,
   Button,
   Badge,
-  TextInput,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import Loading from "@/app/(keep)/loading";
 import { useGroups } from "utils/hooks/useGroups";
 import { useUsers } from "@/entities/users/model/useUsers";
@@ -104,12 +101,11 @@ export default function GroupsTab() {
     <div className="h-full flex flex-col">
       <div className="flex justify-between mb-4">
         <div className="flex flex-col">
-          <Title>Groups Management</Title>
-          <Subtitle>Manage user groups</Subtitle>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Groups Management</h3>
+          <p className="text-gray-500 dark:text-gray-400">Manage user groups</p>
         </div>
         <div className="flex space-x-2">
           <Button
-            color="orange"
             size="md"
             onClick={handleAddGroupClick}
             icon={MdGroupAdd}
@@ -146,12 +142,12 @@ export default function GroupsTab() {
                   <TableCell className="w-4/12">
                     <div className="flex flex-wrap gap-1">
                       {group.members.slice(0, 4).map((member, index) => (
-                        <Badge key={index} color="orange" className="text-xs">
+                        <Badge key={index} className="text-xs">
                           {member}
                         </Badge>
                       ))}
                       {group.members.length > 4 && (
-                        <Badge color="orange" className="text-xs">
+                        <Badge className="text-xs">
                           +{group.members.length - 4} more
                         </Badge>
                       )}
@@ -160,12 +156,12 @@ export default function GroupsTab() {
                   <TableCell className="w-4/12">
                     <div className="flex flex-wrap gap-1">
                       {group.roles.slice(0, 4).map((role, index) => (
-                        <Badge key={index} color="orange" className="text-xs">
+                        <Badge key={index} className="text-xs">
                           {role}
                         </Badge>
                       ))}
                       {group.roles.length > 4 && (
-                        <Badge color="orange" className="text-xs">
+                        <Badge className="text-xs">
                           +{group.roles.length - 4} more
                         </Badge>
                       )}
@@ -175,7 +171,6 @@ export default function GroupsTab() {
                     <Button
                       icon={TrashIcon}
                       variant="light"
-                      color="orange"
                       className="opacity-0 group-hover:opacity-100 transition-opacity"
                       onClick={(e) => handleDeleteGroup(group.name, e)}
                     />

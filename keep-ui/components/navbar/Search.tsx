@@ -4,7 +4,6 @@ import { ElementRef, Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Icon, List, ListItem, Subtitle } from "@tremor/react";
 import {
   Combobox,
   ComboboxInput,
@@ -198,10 +197,10 @@ export const Search = ({ session }: SearchProps) => {
   const NoQueriesFoundResult = () => {
     if (query.length && queriedOptions.length === 0) {
       return (
-        <ListItem className="flex flex-col items-center justify-center cursor-default select-none px-4 py-2 text-gray-700 h-72">
-          <Icon color="orange" size="xl" icon={MdOutlineSearchOff} />
+        <li className="flex flex-col items-center justify-center cursor-default select-none px-4 py-2 text-gray-700 h-72 divide-y divide-gray-200 dark:divide-gray-800">
+          <MdOutlineSearchOff className="size-8 text-orange-500" />
           Nothing found.
-        </ListItem>
+        </li>
       );
     }
 
@@ -212,26 +211,27 @@ export const Search = ({ session }: SearchProps) => {
     if (query.length && queriedOptions.length) {
       return (
         <>
-          {queriedOptions.map((option) => (
-            <ComboboxOption
-              key={option.label}
-              as={Fragment}
-              value={option.navigate}
-            >
-              {({ active }) => (
-                <ListItem className="flex items-center justify-start space-x-3 cursor-default select-none p-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
-                  <Icon
-                    className={`py-2 px-0 ${
-                      active ? "bg-orange-400 text-white" : "text-gray-900"
-                    }`}
-                    icon={option.icon}
-                    color="orange"
-                  />
-                  <span className="text-left">{option.label}</span>
-                </ListItem>
-              )}
-            </ComboboxOption>
-          ))}
+          {queriedOptions.map((option) => {
+            const IconComponent = option.icon;
+            return (
+              <ComboboxOption
+                key={option.label}
+                as={Fragment}
+                value={option.navigate}
+              >
+                {({ active }) => (
+                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                    <IconComponent
+                      className={`size-5 py-2 px-0 ${
+                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      }`}
+                    />
+                    <span className="text-left">{option.label}</span>
+                  </li>
+                )}
+              </ComboboxOption>
+            );
+          })}
         </>
       );
     }
@@ -245,58 +245,60 @@ export const Search = ({ session }: SearchProps) => {
     }
 
     return (
-      <ListItem className="flex flex-col">
-        <List>
-          <ListItem className="pl-2">
-            <Subtitle>Navigate</Subtitle>
-          </ListItem>
-          {NAVIGATION_OPTIONS.map((option) => (
-            <ComboboxOption
-              key={option.label}
-              as={Fragment}
-              value={option.navigate}
-            >
-              {({ active }) => (
-                <ListItem className="flex items-center justify-start space-x-3 cursor-default select-none p-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
-                  <Icon
-                    className={`py-2 px-0 ${
-                      active ? "bg-orange-400 text-white" : "text-gray-900"
-                    }`}
-                    icon={option.icon}
-                    color="orange"
-                  />
-                  <span className="text-left">{option.label}</span>
-                </ListItem>
-              )}
-            </ComboboxOption>
-          ))}
-        </List>
-        <List>
-          <ListItem className="pl-2">
-            <Subtitle>External Sources</Subtitle>
-          </ListItem>
-          {EXTERNAL_OPTIONS.map((option) => (
-            <ComboboxOption
-              key={option.label}
-              as={Fragment}
-              value={option.navigate}
-            >
-              {({ active }) => (
-                <ListItem className="flex items-center justify-start space-x-3 cursor-default select-none p-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
-                  <Icon
-                    className={`py-2 px-0 ${
-                      active ? "bg-orange-400 text-white" : "text-gray-900"
-                    }`}
-                    icon={option.icon}
-                    color="orange"
-                  />
-                  <span className="text-left">{option.label}</span>
-                </ListItem>
-              )}
-            </ComboboxOption>
-          ))}
-        </List>
-      </ListItem>
+      <li className="flex flex-col py-2">
+        <ul className="divide-y divide-gray-200 dark:divide-gray-800">
+          <li className="pl-2 py-2">
+            <p className="text-gray-500 dark:text-gray-400">Navigate</p>
+          </li>
+          {NAVIGATION_OPTIONS.map((option) => {
+            const IconComponent = option.icon;
+            return (
+              <ComboboxOption
+                key={option.label}
+                as={Fragment}
+                value={option.navigate}
+              >
+                {({ active }) => (
+                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                    <IconComponent
+                      className={`size-5 py-2 px-0 ${
+                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      }`}
+                    />
+                    <span className="text-left">{option.label}</span>
+                  </li>
+                )}
+              </ComboboxOption>
+            );
+          })}
+        </ul>
+        <ul className="divide-y divide-gray-200 dark:divide-gray-800">
+          <li className="pl-2 py-2">
+            <p className="text-gray-500 dark:text-gray-400">External Sources</p>
+          </li>
+          {EXTERNAL_OPTIONS.map((option) => {
+            const IconComponent = option.icon;
+            return (
+              <ComboboxOption
+                key={option.label}
+                as={Fragment}
+                value={option.navigate}
+              >
+                {({ active }) => (
+                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                    <IconComponent
+                      className={`size-5 py-2 px-0 ${
+                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      }`}
+                    />
+                    <span className="text-left">{option.label}</span>
+                  </li>
+                )}
+              </ComboboxOption>
+            );
+          })}
+        </ul>
+      </li>
     );
   };
 
@@ -416,9 +418,9 @@ export const Search = ({ session }: SearchProps) => {
               )}
 
               <ComboboxInput
-                className="z-20 tremor-TextInput-root relative flex items-center w-full outline-none rounded-tremor-default transition duration-100 border shadow-tremor-input dark:shadow-dark-tremor-input bg-tremor-background dark:bg-dark-tremor-background hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted text-tremor-content dark:text-dark-tremor-content border-tremor-border dark:border-dark-tremor-border tremor-TextInput-input bg-transparent focus:outline-none focus:ring-0 text-tremor-default py-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none pr-3 pl-3 placeholder:text-tremor-content dark:placeholder:text-dark-tremor-content"
+                className="z-20 tremor-TextInput-root relative flex items-center w-full outline-none rounded-lg transition duration-100 border shadow-sm dark:shadow-sm bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800 tremor-TextInput-input bg-transparent focus:outline-none focus:ring-0 text-sm py-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none pr-3 pl-3 placeholder:text-gray-700 dark:placeholder:text-gray-300"
                 placeholder={placeholderText}
-                color="orange"
+                color="blue"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 ref={comboboxInputRef}
@@ -432,8 +434,8 @@ export const Search = ({ session }: SearchProps) => {
                 leaveTo="opacity-0"
               >
                 <ComboboxOptions
-                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none z-20 w-96"
-                  as={List}
+                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none z-20 w-96 divide-y divide-gray-200 dark:divide-gray-800"
+                  as="ul"
                 >
                   <NoQueriesFoundResult />
                   <FilteredResults />

@@ -1,13 +1,9 @@
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import {
-  Text,
-  Button,
-  TextInput,
-  MultiSelect,
-  MultiSelectItem,
-  Callout,
-} from "@tremor/react";
+// TODO: MultiSelect, MultiSelectItem - migrate when replacement available
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
+import { Button, Callout } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { IoMdClose } from "react-icons/io";
 import {
   useForm,
@@ -139,7 +135,7 @@ const GroupsSidebar = ({
         >
           <Dialog.Panel className="fixed right-0 inset-y-0 w-3/4 bg-white z-30 p-6 overflow-auto flex flex-col">
             <div className="flex justify-between mb-4">
-              <Dialog.Title className="text-3xl font-bold" as={Text}>
+              <Dialog.Title className="text-3xl font-bold text-gray-900 dark:text-gray-50">
                 {isNewGroup ? "Create Group" : "Group Details"}
               </Dialog.Title>
               <Button onClick={handleClose} variant="light">
@@ -221,14 +217,13 @@ const GroupsSidebar = ({
                 <Callout
                   className="mt-4"
                   title="Error while saving group"
-                  color="rose"
+                  variant="error"
                 >
                   {errors.root.serverError.message}
                 </Callout>
               )}
               <div className="mt-6 flex justify-end gap-2">
                 <Button
-                  color="orange"
                   variant="secondary"
                   onClick={(e) => {
                     e.preventDefault();
@@ -239,7 +234,6 @@ const GroupsSidebar = ({
                   Cancel
                 </Button>
                 <Button
-                  color="orange"
                   type="submit"
                   disabled={isSubmitting || (isNewGroup ? false : !isDirty)}
                 >

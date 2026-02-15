@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import { getIncidentWithErrorHandling } from "../getIncidentWithErrorHandling";
 import { IncidentActivity } from "./incident-activity";
 import { getIncidentName } from "@/entities/incidents/lib/utils";

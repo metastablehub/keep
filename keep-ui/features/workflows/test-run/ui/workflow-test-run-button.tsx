@@ -6,7 +6,8 @@ import Modal from "@/components/ui/Modal";
 import { getYamlWorkflowDefinition } from "@/entities/workflows/lib/parser";
 import { extractWorkflowYamlDependencies } from "@/entities/workflows/lib/extractWorkflowYamlDependencies";
 import { getBodyFromStringOrDefinitionOrObject } from "@/entities/workflows/lib/yaml-utils";
-import { Button, ButtonProps, Callout, Title } from "@tremor/react";
+import { Button, type ButtonProps } from "@/components/tremor-raw";
+import { Callout } from "@/components/tremor-raw";
 import { ExclamationCircleIcon, PlayIcon } from "@heroicons/react/24/outline";
 import { WorkflowExecutionResults } from "@/features/workflow-execution-results";
 import { WorkflowAlertIncidentDependenciesForm } from "@/entities/workflows/ui/WorkflowAlertIncidentDependenciesForm";
@@ -190,7 +191,7 @@ export function WorkflowTestRunButton({
     if (error !== null) {
       return (
         <div className="flex justify-center">
-          <Callout title="Error" icon={ExclamationCircleIcon} color="rose">
+          <Callout title="Error" icon={ExclamationCircleIcon} variant="error">
             {error.message}
           </Callout>
         </div>
@@ -201,7 +202,7 @@ export function WorkflowTestRunButton({
         <div className="flex flex-col gap-4" data-testid="wf-test-run-results">
           <div className="flex justify-between items-center">
             <div>
-              <Title>Workflow Execution Results</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Workflow Execution Results</h3>
             </div>
             <div></div>
           </div>
@@ -218,7 +219,7 @@ export function WorkflowTestRunButton({
     if (dependencies) {
       if (dependencies.alert.length > 0 && dependencies.incident.length > 0) {
         return (
-          <Callout title="Error" icon={ExclamationCircleIcon} color="rose">
+          <Callout title="Error" icon={ExclamationCircleIcon} variant="error">
             Alert and incident dependencies cannot be used together
           </Callout>
         );
@@ -293,7 +294,6 @@ export function WorkflowTestRunButton({
       <Tooltip content={testRunDescription}>
         <Button
           variant="primary"
-          color="orange"
           size="md"
           className="min-w-28 disabled:opacity-70"
           icon={PlayIcon}

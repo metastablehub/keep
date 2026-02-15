@@ -1,11 +1,7 @@
-import {
-  Badge,
-  Icon,
-  SparkAreaChart,
-  Subtitle,
-  Text,
-  Title,
-} from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
+/* TODO: SparkAreaChart - migrate to custom or keep */
+import { SparkAreaChart } from "@tremor/react";
+import React from "react";
 import { Provider, TProviderLabels } from "@/shared/api/providers";
 import {
   BellAlertIcon,
@@ -119,7 +115,8 @@ export default function ProviderTile({ provider, onClick }: Props) {
       <div className="labels flex flex-wrap gap-1">
         {provider.tags.map((tag) => {
           return (
-            <Badge key={tag} icon={getIconForTag(tag)} size="xs" color="slate">
+            <Badge key={tag} size="xs" variant="neutral" className="inline-flex items-center gap-1">
+              {React.createElement(getIconForTag(tag), { className: "size-4" })}
               <p>{tag}</p>
             </Badge>
           );
@@ -180,29 +177,23 @@ export default function ProviderTile({ provider, onClick }: Props) {
         {(provider.can_setup_webhook || provider.supports_webhook) &&
           !provider.installed &&
           !provider.linked && (
-            <Icon
-              icon={WebhookIcon}
-              className="absolute top-[-15px] right-[-15px] grayscale hover:grayscale-0 group-hover:grayscale-0"
-              color="green"
-              size="sm"
-              tooltip="Webhook available"
+            <WebhookIcon
+              className="absolute top-[-15px] right-[-15px] size-5 grayscale hover:grayscale-0 group-hover:grayscale-0 text-green-500"
+              title="Webhook available"
             />
           )}
         {provider.oauth2_url && !provider.installed && !provider.linked && (
-          <Icon
-            icon={OAuthIcon}
-            className={`absolute top-[-15px] ${
+          <OAuthIcon
+            className={`absolute top-[-15px] size-5 text-green-500 ${
               provider.can_setup_webhook || provider.supports_webhook
                 ? "right-[-0px]"
                 : "right-[-15px]"
             } grayscale hover:grayscale-0 group-hover:grayscale-0`}
-            color="green"
-            size="sm"
-            tooltip="OAuth2 available"
+            title="OAuth2 available"
           />
         )}
         {provider.installed ? (
-          <Text color={"green"} className="flex text-xs">
+          <p className="flex text-xs text-green-600 dark:text-green-500">
             {provider.provider_metadata &&
             provider.provider_metadata.version ? (
               <span>
@@ -211,46 +202,45 @@ export default function ProviderTile({ provider, onClick }: Props) {
             ) : (
               <span>Connected</span>
             )}
-          </Text>
+          </p>
         ) : null}
         {provider.linked ? (
-          <Text color={"green"} className="flex text-xs">
+          <p className="flex text-xs text-green-600 dark:text-green-500">
             Linked
-          </Text>
+          </p>
         ) : null}
         {provider.provisioned ? (
-          <Icon
-            icon={FaCode}
-            className="absolute top-[-15px] right-[-15px]"
-            color="orange"
-            size="sm"
-            tooltip="Provisioned"
+          <FaCode
+            className="absolute top-[-15px] right-[-15px] size-5 text-orange-500"
+            title="Provisioned"
           />
         ) : null}
         <div className="flex flex-col gap-2">
           <div>
-            <Title className="capitalize" title={provider.details?.name}>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 capitalize" title={provider.details?.name}>
               {provider.display_name}{" "}
               {provider.coming_soon && !provider.linked && (
                 <span className="text-sm">(Coming Soon)</span>
               )}
-            </Title>
+            </h3>
 
             {provider.details && provider.details.name && (
-              <Subtitle className="truncate">
+              <p className="truncate text-gray-500 dark:text-gray-400">
                 Name: {provider.details.name}
-              </Subtitle>
+              </p>
             )}
             {provider.last_alert_received ? (
-              <Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">
                 Last alert:{" "}
                 <TimeAgo date={provider.last_alert_received + "Z"} />
-              </Text>
+              </p>
             ) : (
               <p></p>
             )}
             {provider.linked && provider.id ? (
-              <Text className="truncate">Name: {provider.id}</Text>
+              <p className="truncate text-sm text-gray-500 dark:text-gray-500">
+                Name: {provider.id}
+              </p>
             ) : null}
             {renderChart()}
           </div>
@@ -273,11 +263,9 @@ export default function ProviderTile({ provider, onClick }: Props) {
           />
         </div>
         {provider.installed ? (
-          <Icon
-            icon={Cog6ToothIcon}
-            color="gray"
-            className="w-6 h-6 self-end place-self-end"
-            tooltip="Modify"
+          <Cog6ToothIcon
+            className="w-6 h-6 self-end place-self-end text-gray-500"
+            title="Modify"
           />
         ) : null}
       </div>

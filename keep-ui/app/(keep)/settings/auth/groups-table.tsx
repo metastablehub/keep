@@ -8,7 +8,7 @@ import {
   TableRow,
   Badge,
   Button,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { TrashIcon } from "@heroicons/react/24/outline";
 
 interface Group {
@@ -34,7 +34,7 @@ export function GroupsTable({
   return (
     <Table>
       <TableHead>
-        <TableRow className="border-b border-tremor-border dark:border-dark-tremor-border">
+        <TableRow className="border-b border-gray-200 dark:border-gray-800">
           <TableHeaderCell className="w-3/24">Group Name</TableHeaderCell>
           <TableHeaderCell className="w-5/12">Members</TableHeaderCell>
           <TableHeaderCell className="w-5/12">Roles</TableHeaderCell>
@@ -55,12 +55,12 @@ export function GroupsTable({
             <TableCell className="w-4/12">
               <div className="flex flex-wrap gap-1">
                 {group.members.slice(0, 4).map((member, index) => (
-                  <Badge key={index} color="orange" className="text-xs">
+                  <Badge key={index} className="text-xs">
                     {member}
                   </Badge>
                 ))}
                 {group.members.length > 4 && (
-                  <Badge color="orange" className="text-xs">
+                  <Badge className="text-xs">
                     +{group.members.length - 4} more
                   </Badge>
                 )}
@@ -69,12 +69,12 @@ export function GroupsTable({
             <TableCell className="w-4/12">
               <div className="flex flex-wrap gap-1">
                 {group.roles.slice(0, 4).map((role, index) => (
-                  <Badge key={index} color="orange" className="text-xs">
+                  <Badge key={index} className="text-xs">
                     {role}
                   </Badge>
                 ))}
                 {group.roles.length > 4 && (
-                  <Badge color="orange" className="text-xs">
+                  <Badge className="text-xs">
                     +{group.roles.length - 4} more
                   </Badge>
                 )}
@@ -85,7 +85,6 @@ export function GroupsTable({
                 <Button
                   icon={TrashIcon}
                   variant="light"
-                  color="orange"
                   className="opacity-0 group-hover:opacity-100 transition-opacity"
                   onClick={(e) => onDeleteGroup(group.name, e)}
                 />

@@ -12,7 +12,7 @@ import { GenericTable } from "@/components/table/GenericTable";
 import { EllipsisHorizontalIcon } from "@heroicons/react/20/solid";
 import TimeAgo, { Formatter, Suffix, Unit } from "react-timeago";
 import { formatDistanceToNowStrict } from "date-fns";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { useRouter } from "next/navigation";
 import {
   ArrowUpRightIcon,
@@ -126,7 +126,7 @@ export function WorkflowExecutionsTable({
               {workflowName} · Rev. {row.original.workflow_revision}
             </Link>
             {row.original.workflow_revision === currentRevision ? (
-              <Badge color="green" size="xs" className="ml-1">
+              <Badge variant="success" size="xs" className="ml-1">
                 Current
               </Badge>
             ) : null}
@@ -172,15 +172,17 @@ export function WorkflowExecutionsTable({
         if (type === "interval") {
           detailsContent = `Interval`;
         }
+        const TriggerIcon = getTriggerIcon(type);
         return (
           <>
             <Badge
-              color="gray"
-              tooltip={Object.entries(details)
+              variant="neutral"
+              title={Object.entries(details)
                 .map(([key, value]) => `${key}: ${value}`)
                 .join(", ")}
-              icon={getTriggerIcon(type)}
+              className="inline-flex items-center gap-1"
             >
+              <TriggerIcon />
               {detailsContent}
             </Badge>
           </>

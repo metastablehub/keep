@@ -1,5 +1,4 @@
 import { useSortable } from "@dnd-kit/sortable";
-import { Subtitle } from "@tremor/react";
 import { FiLayout } from "react-icons/fi";
 import { LinkWithIcon } from "components/LinkWithIcon"; // Ensure you import this correctly
 import { clsx } from "clsx";
@@ -37,9 +36,9 @@ export const DashboardLink = ({
       isDeletable={true}
       onDelete={() => deleteDashboard(dashboard.id)}
     >
-      <Subtitle
+      <p
         className={clsx(
-          "text-sm",
+          "text-gray-500 dark:text-gray-400 text-sm",
           {
             "text-orange-400": isActive,
             "pointer-events-none cursor-auto": isDragging,
@@ -48,7 +47,7 @@ export const DashboardLink = ({
         )}
       >
         {dashboard.dashboard_name}
-      </Subtitle>
+      </p>
     </LinkWithIcon>
   );
 };

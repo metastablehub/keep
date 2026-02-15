@@ -8,24 +8,20 @@ import {
 } from "@/shared/api/providers";
 import Image from "next/image";
 import {
-  Title,
-  Text,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Badge,
   Button,
   Callout,
-  Icon,
-  Subtitle,
-  Divider,
   Card,
-  Accordion,
-  AccordionHeader,
-  AccordionBody,
-  Badge,
-  Tab,
-  TabList,
-  TabGroup,
-  TabPanel,
-  TabPanels,
-} from "@tremor/react";
+  Divider,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/tremor-raw";
 import {
   ExclamationCircleIcon,
   ExclamationTriangleIcon,
@@ -470,11 +466,10 @@ const ProviderForm = ({
           <>
             <Button
               type="button"
-              color="orange"
               variant="secondary"
-              icon={ArrowTopRightOnSquareIcon}
               onClick={handleOauth}
             >
+              <ArrowTopRightOnSquareIcon className="size-5 mr-2" aria-hidden="true" />
               Install with OAuth2
             </Button>
             <Divider />
@@ -528,10 +523,11 @@ const ProviderForm = ({
       ))}
 
       {/* Render optional fields in a card */}
-      {Object.keys(optionalConfigs).length > 0 && (
-        <Accordion className="mt-4" defaultOpen={true}>
-          <AccordionHeader>Provider Optional Settings</AccordionHeader>
-          <AccordionBody>
+        {Object.keys(optionalConfigs).length > 0 && (
+        <Accordion type="single" collapsible defaultValue="optional" className="mt-4">
+          <AccordionItem value="optional">
+            <AccordionTrigger>Provider Optional Settings</AccordionTrigger>
+            <AccordionContent>
             <Card>
               {Object.entries(optionalConfigs).map(([field, config]) => (
                 <div className="mt-2.5" key={field}>
@@ -546,7 +542,8 @@ const ProviderForm = ({
                 </div>
               ))}
             </Card>
-          </AccordionBody>
+            </AccordionContent>
+          </AccordionItem>
         </Accordion>
       )}
 
@@ -556,7 +553,7 @@ const ProviderForm = ({
           !installedProvidersMode && (
             <div
               className={`${
-                isLocalhost ? "bg-gray-100 p-2 rounded-tremor-default" : ""
+                isLocalhost ? "bg-gray-100 p-2 rounded-lg" : ""
               }`}
             >
               <div className="flex items-center">
@@ -575,13 +572,10 @@ const ProviderForm = ({
                   disabled={isLocalhost || provider.webhook_required}
                 />
                 <label htmlFor="install_webhook" className="flex items-center">
-                  <Text className="capitalize">Install Webhook</Text>
-                  <Icon
-                    icon={QuestionMarkCircleIcon}
-                    variant="simple"
-                    color="gray"
-                    size="sm"
-                    tooltip={`Whether to install Keep as a webhook integration in ${provider.type}. This allows Keep to asynchronously receive alerts from ${provider.type}. Please note that this will install a new integration in ${provider.type} and slightly modify your monitors/notification policy to include Keep.`}
+                  <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Install Webhook</p>
+                  <QuestionMarkCircleIcon
+                    className="size-5 text-gray-500 ml-1"
+                    title={`Whether to install Keep as a webhook integration in ${provider.type}. This allows Keep to asynchronously receive alerts from ${provider.type}. Please note that this will install a new integration in ${provider.type} and slightly modify your monitors/notification policy to include Keep.`}
                   />
                 </label>
                 {provider.pulling_available && (
@@ -598,13 +592,10 @@ const ProviderForm = ({
                       htmlFor="pulling_enabled"
                       className="flex items-center"
                     >
-                      <Text className="capitalize">Pulling Enabled</Text>
-                      <Icon
-                        icon={QuestionMarkCircleIcon}
-                        variant="simple"
-                        color="gray"
-                        size="sm"
-                        tooltip={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                      <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
+                      <QuestionMarkCircleIcon
+                        className="size-5 text-gray-500 ml-1"
+                        title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
                       />
                     </label>
                   </>
@@ -616,7 +607,7 @@ const ProviderForm = ({
                     title=""
                     className="mt-4"
                     icon={ExclamationTriangleIcon}
-                    color="gray"
+                    variant="neutral"
                   >
                     <a
                       href={`${
@@ -643,7 +634,7 @@ const ProviderForm = ({
           provider.pulling_available && (
             <div
               className={`${
-                isLocalhost ? "bg-gray-100 p-2 rounded-tremor-default" : ""
+                isLocalhost ? "bg-gray-100 p-2 rounded-lg" : ""
               }`}
             >
               <div className="flex items-center">
@@ -656,13 +647,10 @@ const ProviderForm = ({
                   checked={Boolean(formValues["pulling_enabled"])}
                 />
                 <label htmlFor="pulling_enabled" className="flex items-center">
-                  <Text className="capitalize">Pulling Enabled</Text>
-                  <Icon
-                    icon={QuestionMarkCircleIcon}
-                    variant="simple"
-                    color="gray"
-                    size="sm"
-                    tooltip={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                  <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
+                  <QuestionMarkCircleIcon
+                    className="size-5 text-gray-500 ml-1"
+                    title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
                   />
                 </label>
               </div>
@@ -684,30 +672,26 @@ const ProviderForm = ({
                 checked={Boolean(formValues["pulling_enabled"])}
               />
               <label htmlFor="pulling_enabled" className="flex items-center">
-                <Text className="capitalize">Pulling Enabled</Text>
-                <Icon
-                  icon={QuestionMarkCircleIcon}
-                  variant="simple"
-                  color="gray"
-                  size="sm"
-                  tooltip={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
+                <QuestionMarkCircleIcon
+                  className="size-5 text-gray-500 ml-1"
+                  title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
                 />
               </label>
             </div>
             <Button
               type="button"
-              icon={GlobeAltIcon}
               onClick={callInstallWebhook}
               variant="secondary"
-              color="orange"
               className="mt-2.5"
               disabled={!installOrUpdateWebhookEnabled || provider.provisioned}
-              tooltip={
-                !installOrUpdateWebhookEnabled
-                  ? "Fix required webhook scopes and refresh scopes to enable"
-                  : "This uses server saved credentials. If needed, please use the `Update` button first"
-              }
+            title={
+              !installOrUpdateWebhookEnabled
+                ? "Fix required webhook scopes and refresh scopes to enable"
+                : "This uses server saved credentials. If needed, please use the `Update` button first"
+            }
             >
+              <GlobeAltIcon className="size-4 mr-2" aria-hidden="true" />
               Install/Update Webhook
             </Button>
           </>
@@ -726,16 +710,15 @@ const ProviderForm = ({
       <div className="flex-grow p-5">
         <div className="flex flex-row w-full">
           <div className="flex-grow flex gap-1">
-            <Title>Connect to {provider.display_name}</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Connect to {provider.display_name}</h3>
             {provider.provisioned && (
-              <Badge color="orange" className="ml-2">
+              <Badge variant="default" className="ml-2">
                 Provisioned
               </Badge>
             )}
           </div>
           <Button
             variant="light"
-            color="gray"
             className="aspect-square p-1 hover:bg-gray-100 hover:dark:bg-gray-400/10 rounded"
             onClick={(e) => {
               e.preventDefault();
@@ -746,9 +729,9 @@ const ProviderForm = ({
           </Button>
         </div>
         {installedProvidersMode && provider.id && (
-          <Subtitle>Id: {provider.id}</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Id: {provider.id}</p>
         )}
-        <Subtitle>
+        <p className="text-gray-500 dark:text-gray-400">
           Need help? Check out the{" "}
           <Link
             className="text-orange-600 underline"
@@ -767,12 +750,12 @@ const ProviderForm = ({
           >
             Slack Community
           </Link>
-        </Subtitle>
+        </p>
         {installedProvidersMode && provider.last_pull_time && (
-          <Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">
             Provider last pull time:{" "}
             <TimeAgo date={provider.last_pull_time + "Z"} />
-          </Subtitle>
+          </p>
         )}
 
         {provider.provisioned && (
@@ -780,18 +763,18 @@ const ProviderForm = ({
             <Callout
               title=""
               icon={ExclamationTriangleIcon}
-              color="orange"
+              variant="default"
               className="w-full"
             >
-              <Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">
                 Editing provisioned providers is not possible from UI.
-              </Text>
+              </p>
             </Callout>
           </div>
         )}
 
         {provider.provider_description && (
-          <Subtitle>{provider.provider_description}</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">{provider.provider_description}</p>
         )}
 
         {Object.keys(provider.config).length > 0 && (
@@ -804,18 +787,8 @@ const ProviderForm = ({
               className="mt-5 mb-9 mr-2.5"
             />
             <div className="flex flex-col">
-              <Icon
-                icon={ArrowLongLeftIcon}
-                size="xl"
-                color="orange"
-                className="py-0"
-              />
-              <Icon
-                icon={ArrowLongRightIcon}
-                size="xl"
-                color="orange"
-                className="py-0 pb-2.5"
-              />
+              <ArrowLongLeftIcon className="size-6 text-blue-500 py-0" aria-hidden="true" />
+              <ArrowLongRightIcon className="size-6 text-blue-500 py-0 pb-2.5" aria-hidden="true" />
             </div>
             <DynamicImageProviderIcon
               src={`/icons/${provider.type}-icon.png`}
@@ -841,29 +814,27 @@ const ProviderForm = ({
             title="Connection Problem"
             icon={ExclamationCircleIcon}
             className="my-5"
-            color="rose"
+            variant="error"
           >
             {formErrors}
           </Callout>
         )}
 
         {installedProvidersMode ? (
-          <TabGroup className="mt-4">
-            <TabList>
-              <Tab>Configuration</Tab>
-              <Tab>Logs</Tab>
-            </TabList>
-            <TabPanels>
-              <TabPanel>
+          <Tabs defaultValue="config" className="mt-4">
+            <TabsList>
+              <TabsTrigger value="config">Configuration</TabsTrigger>
+              <TabsTrigger value="logs">Logs</TabsTrigger>
+            </TabsList>
+            <TabsContent value="config">
                 <form className="mt-4">{renderFormContent()}</form>
-              </TabPanel>
-              <TabPanel className="h-full">
+            </TabsContent>
+            <TabsContent value="logs" className="h-full">
                 <div className="h-[600px]">
                   <ProviderLogs providerId={provider.id} />
                 </div>
-              </TabPanel>
-            </TabPanels>
-          </TabGroup>
+            </TabsContent>
+          </Tabs>
         ) : (
           <form className="mt-4">{renderFormContent()}</form>
         )}
@@ -873,12 +844,11 @@ const ProviderForm = ({
         {inInstalledMode ? (
           <Button
             onClick={deleteProvider}
-            color="red"
+            variant="destructive"
             className="mr-2.5"
             disabled={provider.provisioned}
-            variant="secondary"
-            icon={TrashIcon}
           >
+            <TrashIcon className="size-4 mr-2" aria-hidden="true" />
             Disconnect
           </Button>
         ) : (
@@ -887,7 +857,6 @@ const ProviderForm = ({
         <div className="flex items-center">
           <Button
             variant="secondary"
-            color="orange"
             onClick={closeModal}
             className="mr-2.5"
             disabled={isLoading}
@@ -896,23 +865,22 @@ const ProviderForm = ({
           </Button>
           {inInstalledMode && (
             <Button
-              loading={isLoading}
+              isLoading={isLoading}
               onClick={handleUpdateClick}
-              icon={UpdateIcon}
-              color="orange"
               disabled={provider.provisioned}
               variant="primary"
             >
+              <UpdateIcon className="size-4 mr-2" aria-hidden="true" />
               Update
             </Button>
           )}
           {!inInstalledMode && (
             <Button
-              loading={isLoading}
+              isLoading={isLoading}
               onClick={handleConnectClick}
-              color="orange"
-              icon={LightningBoltIcon}
+              variant="primary"
             >
+              <LightningBoltIcon className="size-4 mr-2" aria-hidden="true" />
               {isHealthCheck ? `Check health` : `Connect`}
             </Button>
           )}

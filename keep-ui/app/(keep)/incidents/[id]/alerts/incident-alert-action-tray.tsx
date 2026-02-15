@@ -1,6 +1,5 @@
 import { AlertDto } from "@/entities/alerts/model";
 import { EyeIcon, LinkIcon } from "@heroicons/react/24/outline";
-import { Icon } from "@tremor/react";
 import { IoExpandSharp } from "react-icons/io5";
 import { clsx } from "clsx";
 import { Button } from "@/components/ui";
@@ -27,7 +26,7 @@ export function IncidentAlertActionTray({
 
   const actionIconButtonClassName = clsx(
     "text-gray-500 leading-none p-2 prevent-row-click hover:bg-slate-200 [&>[role='tooltip']]:z-50",
-    rowStyle === "relaxed" ? "rounded-tremor-default" : "rounded-none"
+    rowStyle === "relaxed" ? "rounded-lg" : "rounded-none"
   );
 
   return (
@@ -47,15 +46,14 @@ export function IncidentAlertActionTray({
           }}
           variant="light"
           icon={() => (
-            <Icon
-              icon={IoExpandSharp}
+            <IoExpandSharp
               className={clsx(
                 "w-4 h-4 object-cover rounded",
                 expanded ? "text-orange-400" : "text-gray-500"
               )}
             />
           )}
-          tooltip={expanded ? "Collapse Row" : "Expand Row"}
+          title={expanded ? "Collapse Row" : "Expand Row"}
         />
         <Button
           className={actionIconButtonClassName}
@@ -65,9 +63,9 @@ export function IncidentAlertActionTray({
           }}
           variant="light"
           icon={() => (
-            <Icon icon={EyeIcon} className="w-4 h-4 text-gray-500" />
+            <EyeIcon className="w-4 h-4 text-gray-500" />
           )}
-          tooltip="View Alert Details"
+          title="View Alert Details"
         />
         {!isCandidate && (
           <Button
@@ -78,9 +76,9 @@ export function IncidentAlertActionTray({
             }}
             variant="light"
             icon={() => (
-              <Icon icon={LinkIcon} className="rotate-45 w-4 h-4 text-gray-500" />
+              <LinkIcon className="rotate-45 w-4 h-4 text-gray-500" />
             )}
-            tooltip="Unlink from incident"
+            title="Unlink from incident"
           />
         )}
       </div>

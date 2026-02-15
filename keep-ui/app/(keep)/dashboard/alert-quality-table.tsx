@@ -11,7 +11,7 @@ import { GenericTable } from "@/components/table/GenericTable";
 import { useAlertQualityMetrics } from "@/utils/hooks/useAlertQuality";
 import { useProviders } from "@/utils/hooks/useProviders";
 import { Provider, ProvidersResponse } from "@/shared/api/providers";
-import { TabGroup, TabList, Tab, Callout } from "@tremor/react";
+import { Tabs, TabsList, TabsTrigger, Callout } from "@/components/tremor-raw";
 import { GenericFilters } from "@/components/filters/GenericFilters";
 import { useSearchParams } from "next/navigation";
 import { AlertKnownKeys } from "@/entities/alerts/model";
@@ -44,18 +44,18 @@ const FilterTabs = ({
 }) => {
   return (
     <div className="max-w-lg space-y-12 pt-6">
-      <TabGroup
-        index={tab}
-        onIndexChange={(index: number) => {
-          setTab(index);
-        }}
+      <Tabs
+        value={String(tab)}
+        onValueChange={(v) => setTab(parseInt(v, 10))}
       >
-        <TabList variant="solid" color="black" className="bg-gray-300">
-          {tabs.map((tabItem) => (
-            <Tab key={tabItem.value}>{tabItem.name}</Tab>
+        <TabsList className="bg-gray-300">
+          {tabs.map((tabItem, idx) => (
+            <TabsTrigger key={tabItem.value} value={String(idx)}>
+              {tabItem.name}
+            </TabsTrigger>
           ))}
-        </TabList>
-      </TabGroup>
+        </TabsList>
+      </Tabs>
     </div>
   );
 };
@@ -349,7 +349,7 @@ const AlertQuality = ({
         className="mt-4"
         title="Error"
         icon={ExclamationCircleIcon}
-        color="rose"
+        variant="error"
       >
         Failed to load Alert Quality Metrics
       </Callout>

@@ -1,4 +1,4 @@
-import { Callout } from "@tremor/react";
+import { Callout } from "@/components/tremor-raw";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
@@ -79,7 +79,7 @@ export const WorkflowStatus = ({ className }: { className?: string }) => {
         className={clsx("rounded p-2 text-sm", className)}
         title="Workflow is valid"
         icon={CheckCircleIcon}
-        color="teal"
+        variant="success"
       >
         It can be deployed and run
       </Callout>
@@ -91,7 +91,7 @@ export const WorkflowStatus = ({ className }: { className?: string }) => {
         className={clsx("rounded p-2 text-sm", className)}
         title="Workflow has errors"
         icon={ExclamationTriangleIcon}
-        color="yellow"
+        variant="warning"
       >
         It can be saved, but to run it, fix errors
         {/* TODO: fix In HTML, <summary> cannot be a descendant of <p>. */}
@@ -107,7 +107,7 @@ export const WorkflowStatus = ({ className }: { className?: string }) => {
       className={clsx("rounded p-2 text-sm", className)}
       title="Fix the errors before saving"
       icon={ExclamationCircleIcon}
-      color="rose"
+      variant="error"
     >
       <ErrorList
         validationErrors={validationErrors}

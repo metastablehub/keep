@@ -3,7 +3,7 @@
 import { WorkflowTemplates } from "./workflow-templates";
 import { InitialFacetsData } from "@/features/filter/api";
 import { useRouter } from "next/navigation";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useState } from "react";
 import { ArrowUpOnSquareStackIcon } from "@heroicons/react/24/outline";
 import { UploadWorkflowsModal } from "./upload-workflows-modal";
@@ -29,7 +29,6 @@ export function NoWorkflowsState({}: {
             <div className="flex items-center gap-2">
               <span>You can also</span>
               <Button
-                color="orange"
                 size="xs"
                 variant="secondary"
                 onClick={() => {
@@ -42,7 +41,6 @@ export function NoWorkflowsState({}: {
               </Button>
               <span>or</span>
               <Button
-                color="orange"
                 size="xs"
                 variant="primary"
                 onClick={() => router.push("/workflows/builder")}

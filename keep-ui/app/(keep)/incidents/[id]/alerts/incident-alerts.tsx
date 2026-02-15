@@ -15,7 +15,7 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { AlertDto } from "@/entities/alerts/model";
 import {
   useIncidentAlerts,
@@ -206,7 +206,7 @@ export default function IncidentAlerts({ incident }: Props) {
       >
         <div className="flex gap-2">
           <Button
-            color="orange"
+            color="blue"
             variant="secondary"
             size="md"
             onClick={() => {
@@ -216,7 +216,7 @@ export default function IncidentAlerts({ incident }: Props) {
             Add Alerts Manually
           </Button>
           <Button
-            color="orange"
+            color="blue"
             variant="primary"
             size="md"
             onClick={() => {
@@ -295,7 +295,7 @@ export default function IncidentAlerts({ incident }: Props) {
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="border-b border-tremor-border dark:border-dark-tremor-border"
+                className="border-b border-gray-200 dark:border-gray-800"
               >
                 {headerGroup.headers.map((header, index) => {
                   const { style, className } =

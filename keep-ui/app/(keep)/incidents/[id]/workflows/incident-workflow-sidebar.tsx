@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import { Text, Button, TextInput, Badge, Title, Card } from "@tremor/react";
+import { Button, Badge, Card } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { IoMdClose } from "react-icons/io";
 import {
   isWorkflowExecution,
@@ -60,16 +61,16 @@ const IncidentWorkflowSidebar: React.FC<IncidentWorkflowSidebarProps> = ({
           <Dialog.Panel className="fixed right-0 inset-y-0 w-2/4 bg-white z-30 p-6 overflow-auto flex flex-col">
             <div className="flex justify-between mb-4">
               <div>
-                <Dialog.Title className="text-3xl font-bold" as={Title}>
+                <Dialog.Title className="text-3xl font-bold">
                   Workflow Execution Details
                   <Badge
                     className="ml-4 capitalize"
-                    color={
+                    variant={
                       selectedExecution.status === "error"
-                        ? "red"
+                        ? "error"
                         : selectedExecution.status === "success"
-                          ? "green"
-                          : "orange"
+                          ? "success"
+                          : "warning"
                     }
                   >
                     {selectedExecution.status}
@@ -87,15 +88,15 @@ const IncidentWorkflowSidebar: React.FC<IncidentWorkflowSidebarProps> = ({
               <Card>
                 <div className="space-y-4">
                   <div>
-                    <Text className="block text-sm font-medium text-gray-700 mb-2">
+                    <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                       Execution ID
-                    </Text>
+                    </p>
                     <TextInput value={selectedExecution.id} readOnly />
                   </div>
                   <div>
-                    <Text className="block text-sm font-medium text-gray-700 mb-2">
+                    <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                       Status
-                    </Text>
+                    </p>
                     <div className="flex items-center">
                       {getIconForStatusString(selectedExecution.status)}
                       <span className="ml-2 capitalize">
@@ -104,13 +105,13 @@ const IncidentWorkflowSidebar: React.FC<IncidentWorkflowSidebarProps> = ({
                     </div>
                   </div>
                   <div>
-                    <Text className="block text-sm font-medium text-gray-700 mb-2">
+                    <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                       Triggered By
-                    </Text>
+                    </p>
                     <Button
                       className="px-3 py-0.5 bg-white text-black rounded-xl border-2 inline-flex items-center gap-2 font-bold hover:bg-white border-gray-400"
                       variant="secondary"
-                      tooltip={selectedExecution.triggered_by ?? ""}
+                      title={selectedExecution.triggered_by ?? ""}
                       icon={getTriggerIcon(
                         extractTriggerValue(selectedExecution.triggered_by)
                       )}
@@ -121,9 +122,9 @@ const IncidentWorkflowSidebar: React.FC<IncidentWorkflowSidebarProps> = ({
                     </Button>
                   </div>
                   <div>
-                    <Text className="block text-sm font-medium text-gray-700 mb-2">
+                    <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                       Execution Time
-                    </Text>
+                    </p>
                     <TextInput
                       value={
                         selectedExecution.execution_time
@@ -134,18 +135,18 @@ const IncidentWorkflowSidebar: React.FC<IncidentWorkflowSidebarProps> = ({
                     />
                   </div>
                   <div>
-                    <Text className="block text-sm font-medium text-gray-700 mb-2">
+                    <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                       Started At
-                    </Text>
+                    </p>
                     <TextInput value={selectedExecution.started} readOnly />
                   </div>
                 </div>
               </Card>
 
               <Card>
-                <Text className="block text-sm font-medium text-gray-700 mb-2">
+                <p className="block text-sm font-medium text-gray-700 mb-2 text-gray-500 dark:text-gray-500">
                   Execution Logs
-                </Text>
+                </p>
                 <div className="bg-gray-100 p-4 rounded-md overflow-auto max-h-96">
                   <pre className="whitespace-pre-wrap">
                     {logs

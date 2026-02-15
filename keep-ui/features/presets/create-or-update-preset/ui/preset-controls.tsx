@@ -1,6 +1,6 @@
 import { Tooltip } from "@/shared/ui";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
-import { Switch, Text } from "@tremor/react";
+import { Switch } from "@/components/tremor-raw";
 
 interface PresetControlsProps {
   isPrivate: boolean;
@@ -26,11 +26,10 @@ export const PresetControls: React.FC<PresetControlsProps> = ({
           <Switch
             id="private"
             checked={isPrivate}
-            onChange={() => setIsPrivate(!isPrivate)}
-            color="orange"
+            onCheckedChange={() => setIsPrivate(!isPrivate)}
           />
           <label htmlFor="private" className="text-sm text-gray-500">
-            <Text>Private</Text>
+            <span>Private</span>
           </label>
           <Tooltip
             content={<>Private presets are only visible to you</>}
@@ -45,11 +44,10 @@ export const PresetControls: React.FC<PresetControlsProps> = ({
             data-testid="is-noisy-switch"
             id="noisy"
             checked={isNoisy}
-            onChange={() => setIsNoisy(!isNoisy)}
-            color="orange"
+            onCheckedChange={() => setIsNoisy(!isNoisy)}
           />
           <label htmlFor="noisy" className="text-sm text-gray-500">
-            <Text>Noisy</Text>
+            <span>Noisy</span>
           </label>
           <Tooltip
             content={
@@ -65,14 +63,13 @@ export const PresetControls: React.FC<PresetControlsProps> = ({
             data-testid="counter-shows-firing-only-switch"
             id="counterShowsFiringOnly"
             checked={counterShowsFiringOnly}
-            onChange={() => setCounterShowsFiringOnly(!counterShowsFiringOnly)}
-            color="orange"
+            onCheckedChange={() => setCounterShowsFiringOnly(!counterShowsFiringOnly)}
           />
           <label
             htmlFor="counterShowsFiringOnly"
             className="text-sm text-gray-500"
           >
-            <Text>Firing alerts counter mode</Text>
+            <span className="text-sm text-gray-500 dark:text-gray-500">Firing alerts counter mode</span>
           </label>
           <Tooltip
             content={

@@ -5,7 +5,7 @@ import * as DrawerPrimitives from "@radix-ui/react-dialog";
 
 import { cx, focusRing } from "@/shared/lib/tremor-utils";
 
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 const Drawer = (

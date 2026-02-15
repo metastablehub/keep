@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TextInput } from "@tremor/react";
+import { TextInput } from "@/components/ui/TextInput";
 import { TrashIcon } from "@heroicons/react/24/outline";
 import { FacetProps } from "./alert-table-facet-types";
 import { AlertDto } from "@/entities/alerts/model";

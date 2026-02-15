@@ -1,5 +1,5 @@
 import { TProviderCategory } from "@/shared/api/providers";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { useFilterContext } from "../../filter-context";
 
 export const ProvidersCategories = () => {

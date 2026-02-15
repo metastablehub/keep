@@ -1,12 +1,12 @@
 import {
-  Table as TremorTable,
+  Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
   Card,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import {
   DisplayColumnDef,
   ExpandedState,
@@ -90,11 +90,11 @@ export function GenericTable<T>({
   return (
     <div className="flex flex-col gap-4 w-full h-full max-h-full">
       <Container className="p-0">
-        <TremorTable className="w-full">
+        <Table className="w-full">
           <TableHead>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
-                className="border-b border-tremor-border dark:border-dark-tremor-border"
+                className="border-b border-gray-200 dark:border-gray-800"
                 key={headerGroup.id}
               >
                 {headerGroup.headers.map((header) => (
@@ -128,7 +128,7 @@ export function GenericTable<T>({
               </TableRow>
             ))}
           </TableBody>
-        </TremorTable>
+        </Table>
       </Container>
       {pagination && <Pagination table={table} isRefreshAllowed={false} />}
     </div>

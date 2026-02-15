@@ -1,7 +1,7 @@
 import { type ElementType, type ReactNode } from "react";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import type { LinkProps as NextLinkProps } from "next/link";
 
 type TabNavigationLinkProps = {
@@ -38,10 +38,10 @@ export function TabNavigationLink({
         Icon && "gap-1.5",
 
         // Default/Hover states
-        "hover:border-tremor-content hover:text-tremor-content-emphasis text-tremor-content",
-        "ui-not-selected:dark:hover:border-dark-tremor-content-emphasis",
-        "ui-not-selected:dark:hover:text-dark-tremor-content-emphasis",
-        "ui-not-selected:dark:text-dark-tremor-content",
+        "hover:border-gray-700 dark:hover:border-gray-300 hover:text-gray-900 dark:hover:text-gray-50 text-gray-700 dark:text-gray-300",
+        "ui-not-selected:dark:hover:border-gray-50",
+        "ui-not-selected:dark:hover:text-gray-50",
+        "ui-not-selected:dark:text-gray-300",
 
         // Active state
         isActive && [
@@ -60,7 +60,7 @@ export function TabNavigationLink({
       {Icon && <Icon className="!size-5 flex-shrink-0" />}
       <span className="truncate">{children}</span>
       {count && (
-        <Badge size="xs" color="orange">
+        <Badge size="xs" variant="warning">
           {count}
         </Badge>
       )}

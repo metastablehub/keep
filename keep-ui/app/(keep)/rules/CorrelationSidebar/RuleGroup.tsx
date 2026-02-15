@@ -1,4 +1,4 @@
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import {
   RuleGroupProps as QueryRuleGroupProps,
   RuleGroupType,
@@ -50,7 +50,6 @@ export const RuleGroup = ({ actions, ruleGroup }: QueryRuleGroupProps) => {
         onClick={onAddGroupClick}
         type="button"
         variant="light"
-        color="orange"
       >
         Add filter
       </Button>

@@ -1,6 +1,6 @@
 import { AlertDto, Status, Severity } from "@/entities/alerts/model"; // Adjust the import path as needed
 import Modal from "@/components/ui/Modal"; // Ensure this path matches your project structure
-import { Button, Switch, Text, Callout } from "@tremor/react";
+import { Button, Switch, Callout } from "@/components/tremor-raw";
 import { toast } from "react-toastify";
 import React, { useState, useRef, useEffect } from "react";
 import { useApi } from "@/shared/lib/hooks/useApi";
@@ -669,12 +669,11 @@ export const ViewAlertModal: React.FC<ViewAlertModalProps> = ({
     >
       <div className="flex justify-between items-center mb-4 min-w-full">
         <div className="flex flex-col flex-1">
-          <Text className="text-sm text-gray-500">{alert?.name}</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">{alert?.name}</p>
           <div className="flex items-center">
             <h2 className="text-lg font-semibold mr-2">Alert Payload</h2>
             <Button
               onClick={toggleEditMode}
-              color="orange"
               variant="light"
               size="xs"
               icon={isEditable ? Unlock : Lock}
@@ -685,10 +684,9 @@ export const ViewAlertModal: React.FC<ViewAlertModalProps> = ({
         <div className="flex gap-x-2">
           <div className="flex items-center space-x-2 pr-2">
             <Switch
-              color="orange"
               id="showHighlightedOnly"
               checked={showHighlightedOnly}
-              onChange={() => setShowHighlightedOnly(!showHighlightedOnly)}
+              onCheckedChange={() => setShowHighlightedOnly(!showHighlightedOnly)}
             />
             <label
               htmlFor="showHighlightedOnly"
@@ -696,25 +694,22 @@ export const ViewAlertModal: React.FC<ViewAlertModalProps> = ({
                 isEditable ? "text-gray-400" : "text-gray-500"
               }`}
             >
-              <Text>Enriched Fields Only</Text>
+              <span>Enriched Fields Only</span>
             </label>
           </div>
           <Button
             onClick={saveChanges}
-            color="orange"
             icon={Save}
             disabled={!hasChanges || validationErrors.length > 0}
             title={!hasChanges ? "No changes in the alert payload" : ""}
           ></Button>
           <Button
             onClick={handleCopy}
-            color="orange"
             variant="secondary"
             icon={Copy}
           ></Button>
           <Button
             onClick={handleClose}
-            color="orange"
             variant="secondary"
             icon={X}
           ></Button>
@@ -725,7 +720,6 @@ export const ViewAlertModal: React.FC<ViewAlertModalProps> = ({
         <Callout
           className="mb-4"
           title="Edit with caution"
-          color="orange"
           icon={AlertTriangle}
         >
           Keep in mind that some of the fields are used in ways that editing may

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { TextInput, Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import Modal from "@/components/ui/Modal";
 import { buildNestedObject } from "@/shared/lib/object-utils";
@@ -152,26 +153,26 @@ export function AlertTriggerModal({
       <form onSubmit={handleSubmit}>
         {Array.isArray(staticFields) && staticFields.length > 0 && (
           <>
-            <Text className="mb-2">Fields Defined As Workflow Filters</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">Fields Defined As Workflow Filters</p>
             {staticFields.map((field, index) => (
               <div key={field.key} className="flex gap-2 mb-2">
-                <TextInput placeholder="Key" value={field.key} disabled />
-                <TextInput placeholder="Value" value={field.value} disabled />
+                <TextInput placeholder="Key" value={field.key} readOnly />
+                <TextInput placeholder="Value" value={field.value} readOnly />
               </div>
             ))}
           </>
         )}
 
-        <Text className="mb-2">
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
           These fields are needed for the workflow to run
-        </Text>
+        </p>
         {Array.isArray(dependencies) &&
           dependencies.map((dependencyName, index) => (
             <div key={dependencyName} className="flex gap-2 mb-2">
               <TextInput
                 placeholder={dependencyName}
                 value={dependencyName}
-                disabled
+                readOnly
               />
               <TextInput
                 placeholder="value"
@@ -215,7 +216,6 @@ export function AlertTriggerModal({
           <Button
             variant="light"
             icon={PlusIcon}
-            color="orange"
             onClick={handleAddField}
           >
             Add another field
@@ -230,7 +230,7 @@ export function AlertTriggerModal({
           >
             Cancel
           </Button>
-          <Button color="orange" type="submit">
+          <Button color="blue" type="submit">
             Run workflow
           </Button>
         </div>

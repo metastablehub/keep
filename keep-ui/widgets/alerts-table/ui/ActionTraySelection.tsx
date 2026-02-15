@@ -1,4 +1,4 @@
-import { Switch } from "@tremor/react";
+import { Switch } from "@/components/tremor-raw";
 import { useLocalStorage } from "@/utils/hooks/useLocalStorage";
 
 interface ActionTraySelectionProps {
@@ -24,8 +24,7 @@ export function ActionTraySelection({ onClose }: ActionTraySelectionProps) {
         </div>
         <Switch
           checked={showActionsOnHover}
-          onChange={setShowActionsOnHover}
-          color="orange"
+          onCheckedChange={setShowActionsOnHover}
         />
       </div>
     </div>

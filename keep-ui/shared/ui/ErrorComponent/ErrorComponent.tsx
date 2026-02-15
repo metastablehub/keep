@@ -5,8 +5,7 @@
 
 "use client";
 import { useEffect, useMemo } from "react";
-import { Title, Subtitle } from "@tremor/react";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { KeepApiError } from "@/shared/api";
 import * as Sentry from "@sentry/nextjs";
 import { useSignOut } from "@/shared/lib/hooks/useSignOut";
@@ -50,10 +49,10 @@ export function ErrorComponent({
     <div className="flex min-w-0 w-auto mx-auto shrink flex-col items-center justify-center h-full text-center gap-4">
       <KeepLogoError />
       <div className="max-w-md">
-        <Title className="text-xl font-bold text-tremor-content-strong dark:text-dark-tremor-content-strong">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
           {error.message || defaultMessage}
-        </Title>
-        {subtitle && <Subtitle>{subtitle}</Subtitle>}
+        </h3>
+        {subtitle && <p className="text-gray-500 dark:text-gray-400">{subtitle}</p>}
       </div>
       {error && (error instanceof KeepApiError || error.stack) && (
         <code className="text-gray-600 text-left bg-gray-100 p-2 rounded-md">
@@ -76,8 +75,8 @@ export function ErrorComponent({
       )}
       <div className="flex gap-2">
         {error instanceof KeepApiError && error.statusCode === 401 ? (
-          <Button onClick={signOut} color="orange" variant="secondary">
-            <Text>Sign Out</Text>
+          <Button onClick={signOut} variant="secondary">
+            Sign Out
           </Button>
         ) : (
           <Button
@@ -88,14 +87,12 @@ export function ErrorComponent({
                 window.location.reload();
               }
             }}
-            color="orange"
             variant="primary"
           >
             Try again
           </Button>
         )}{" "}
         <Button
-          color="orange"
           variant="secondary"
           onClick={() => window.open(contactUsUrl, "_blank")}
         >

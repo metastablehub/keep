@@ -1,15 +1,13 @@
 import {
   Badge,
   Button,
-  Icon,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
-  Text,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { MappingRule } from "./models";
 import {
   DisplayColumnDef,
@@ -38,17 +36,16 @@ interface Props {
 const getTypeIcon = (type: string) => {
   switch (type) {
     case "csv":
-      return <Icon icon={FaFileCsv} tooltip="CSV" className="text-green-500" />;
+      return <FaFileCsv title="CSV" className="size-5 text-green-500" />;
     case "json":
       return (
-        <Icon icon={FaFileCode} tooltip="JSON" className="text-blue-500" />
+        <FaFileCode title="JSON" className="size-5 text-blue-500" />
       );
     case "topology":
       return (
-        <Icon
-          icon={FaNetworkWired}
-          tooltip="Topology"
-          className="text-purple-500"
+        <FaNetworkWired
+          title="Topology"
+          className="size-5 text-purple-500"
         />
       );
     default:
@@ -72,9 +69,9 @@ const formattedMatchers = (matchers: string[][]) => {
             ))}
           </div>
           {index < matchers.length - 1 && (
-            <Text className="mx-1" color="slate">
+            <span className="mx-1 text-sm text-gray-500 dark:text-gray-500">
               OR
-            </Text>
+            </span>
           )}
         </Fragment>
       ))}
@@ -119,7 +116,7 @@ export default function RulesTable({ mappings, editCallback }: Props) {
       cell: (context) => (
         <div className="flex flex-wrap gap-1">
           {context.row.original.attributes?.map((attr) => (
-            <Badge key={attr} color="orange" size="xs">
+            <Badge key={attr} variant="warning" size="xs">
               {attr}
             </Badge>
           ))}
@@ -132,32 +129,29 @@ export default function RulesTable({ mappings, editCallback }: Props) {
       cell: (context) => (
         <div className="space-x-1 flex flex-row items-center justify-end opacity-0 group-hover:opacity-100 bg-slate-100 border-l">
           <Button
-            color="orange"
             size="xs"
             icon={MdPlayArrow}
-            tooltip="Run"
+            title="Run"
             onClick={(event) => {
               event.stopPropagation();
               setRunModalRule(context.row.original.id!);
             }}
           />
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             icon={MdModeEdit}
-            tooltip="Edit"
+            title="Edit"
             onClick={(event) => {
               event.stopPropagation();
               editCallback(context.row.original!);
             }}
           />
           <Button
-            color="red"
             size="xs"
             variant="secondary"
             icon={TrashIcon}
-            tooltip="Delete"
+            title="Delete"
             onClick={(event) => {
               event.stopPropagation();
               deleteRule(context.row.original.id!);
@@ -198,12 +192,12 @@ export default function RulesTable({ mappings, editCallback }: Props) {
         <TableHead>
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow
-              className="border-b border-tremor-border dark:border-dark-tremor-border"
+              className="border-b border-gray-200 dark:border-gray-800"
               key={headerGroup.id}
             >
               {headerGroup.headers.map((header) => (
                 <TableHeaderCell
-                  className={`text-tremor-content-strong dark:text-dark-tremor-content-strong ${
+                  className={`text-gray-900 dark:text-gray-50 ${
                     header.column.columnDef.meta?.sticky
                       ? "sticky right-0 bg-white dark:bg-gray-800"
                       : ""

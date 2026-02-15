@@ -1,6 +1,5 @@
 import useSWR from "swr";
 import { Provider } from "@/shared/api/providers";
-import { Subtitle, Title, Text, Icon } from "@tremor/react";
 import { CopyBlock, a11yLight } from "react-code-blocks";
 import Image from "next/image";
 import { ArrowLongRightIcon } from "@heroicons/react/24/outline";
@@ -50,11 +49,11 @@ export const ProviderSemiAutomated = ({ provider }: Props) => {
   const webhookMarkdown = data!.webhookMarkdown;
   return (
     <div className="my-2.5">
-      <Title>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
         Push alerts from{" "}
         {provider.type.charAt(0).toLocaleUpperCase() +
           provider.display_name.slice(1)}
-      </Title>
+      </h3>
       <div className="flex">
         <DynamicImageProviderIcon
           src={`/icons/${provider.type}-icon.png`}
@@ -63,7 +62,7 @@ export const ProviderSemiAutomated = ({ provider }: Props) => {
           alt={provider.type}
           className="mt-5 mb-9 mr-2.5"
         />
-        <Icon icon={ArrowLongRightIcon} size="xl" color="orange" />
+        <ArrowLongRightIcon className="size-5 text-orange-500" />
         <Image
           src={`/keep.png`}
           width={55}
@@ -72,18 +71,20 @@ export const ProviderSemiAutomated = ({ provider }: Props) => {
           className="mt-5 mb-9 ml-2.5"
         />
       </div>
-      <Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">
         Seamlessly push alerts without actively connecting{" "}
         {provider.display_name}
-      </Subtitle>
+      </p>
       {isMultiline ? (
         descriptionLines.map((line, index) => (
-          <Text key={index} className="my-2.5 whitespace-pre-wrap">
+          <p key={index} className="my-2.5 text-sm text-gray-500 dark:text-gray-500 whitespace-pre-wrap">
             {line}
-          </Text>
+          </p>
         ))
       ) : (
-        <Text className="my-2.5 text-wrap">{data!.webhookDescription}</Text>
+        <p className="my-2.5 text-sm text-gray-500 dark:text-gray-500 text-wrap">
+          {data!.webhookDescription}
+        </p>
       )}
       {settingsNotEmpty && <CopyBlock {...settings} />}
       {webhookMarkdown && (

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import { AlertDto } from "@/entities/alerts/model";
-import { Button, Title, Divider } from "@tremor/react";
+import { Button, Divider } from "@/components/tremor-raw";
 import { IoMdClose } from "react-icons/io";
 import { AlertTimeline } from "./alert-timeline";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
@@ -137,7 +137,7 @@ export const AlertSidebar = ({
               <div className="w-full">
                 <Dialog.Title
                   className="text-xl font-bold flex flex-col gap-2 items-start"
-                  as={Title}
+                  as="h3"
                 >
                   {alert?.severity && (
                     <SeverityLabel
@@ -235,7 +235,7 @@ export const AlertSidebar = ({
                 )}
                 {config?.ALERT_SIDEBAR_FIELDS?.includes("relatedServices") && (
                   <>
-                    <Title>Related Services</Title>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Related Services</h3>
                     <TopologySearchProvider>
                       <TopologyMap
                         providerIds={alert.providerId ? [alert.providerId] : []}

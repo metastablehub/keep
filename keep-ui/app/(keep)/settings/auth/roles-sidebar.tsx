@@ -6,7 +6,8 @@ import {
   SubmitHandler,
   FieldValues,
 } from "react-hook-form";
-import { Text, Button, TextInput, Callout, Badge } from "@tremor/react";
+import { Button, Callout, Badge } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { IoMdClose } from "react-icons/io";
 import { Role } from "@/app/(keep)/settings/models";
 import { KeepApiError } from "@/shared/api";
@@ -85,7 +86,7 @@ const RoleSidebar = ({
   const prepopulateScopes = () => {
     return resources.map((resource) => (
       <Fragment key={resource}>
-        <Text>{resource}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">{resource}</p>
         {["read", "write", "delete", "update"].map((action) => (
           <div
             key={action}
@@ -207,13 +208,13 @@ const RoleSidebar = ({
         >
           <Dialog.Panel className="fixed right-0 inset-y-0 w-3/4 bg-white z-30 p-6 overflow-auto flex flex-col">
             <div className="flex justify-between mb-4">
-              <Dialog.Title className="text-3xl font-bold" as={Text}>
+              <Dialog.Title className="text-3xl font-bold">
                 {selectedRole ? "Edit Role" : "Add Role"}
-                <Badge className="ml-4" color="orange">
+                <Badge className="ml-4" color="blue">
                   Beta
                 </Badge>
                 {selectedRole && selectedRole.predefined && (
-                  <Badge className="ml-2" color="orange">
+                  <Badge className="ml-2" color="blue">
                     Predefined Role
                   </Badge>
                 )}
@@ -274,13 +275,13 @@ const RoleSidebar = ({
                   />
                 </div>
                 <div className="mt-4">
-                  <Text>Scopes</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">Scopes</p>
                   <div className="grid grid-cols-5 gap-4 mt-2">
                     <div></div>
-                    <Text>Read</Text>
-                    <Text>Write</Text>
-                    <Text>Delete</Text>
-                    <Text>Update</Text>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">Read</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">Write</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">Delete</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">Update</p>
                     {prepopulateScopes()}
                   </div>
                 </div>
@@ -297,7 +298,7 @@ const RoleSidebar = ({
               </div>
               <div className="mt-6 flex justify-end gap-2">
                 <Button
-                  color="orange"
+                  color="blue"
                   variant="secondary"
                   onClick={(e) => {
                     e.preventDefault(); // Prevent form submission
@@ -310,7 +311,7 @@ const RoleSidebar = ({
                 </Button>
                 {!selectedRole?.predefined && (
                   <Button
-                    color="orange"
+                    color="blue"
                     type="submit"
                     disabled={
                       isSubmitting ||

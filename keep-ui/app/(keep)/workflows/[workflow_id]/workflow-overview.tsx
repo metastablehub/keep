@@ -1,6 +1,6 @@
 import { useWorkflowExecutionsV2 } from "@/entities/workflow-executions/model/useWorkflowExecutionsV2";
 import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
-import { Callout, Title, Card } from "@tremor/react";
+import { Callout, Card } from "@/components/tremor-raw";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { Workflow } from "@/shared/api/workflows";
@@ -56,7 +56,7 @@ export default function WorkflowOverview({
         className="mt-4"
         title="Error"
         icon={ExclamationCircleIcon}
-        color="rose"
+        variant="error"
       >
         Failed to load workflow
       </Callout>
@@ -89,7 +89,9 @@ export default function WorkflowOverview({
         <div className="flex flex-col gap-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             <StatsCard>
-              <Title>Total Executions</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Total Executions
+              </h3>
               <div>
                 <h1 className="text-2xl font-bold">
                   {formatNumber(data.count ?? 0)}
@@ -97,7 +99,9 @@ export default function WorkflowOverview({
               </div>
             </StatsCard>
             <StatsCard>
-              <Title>Pass / Fail Ratio</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Pass / Fail Ratio
+              </h3>
               <div>
                 <h1 className="text-2xl font-bold">
                   {formatNumber(data.passCount)}
@@ -107,7 +111,9 @@ export default function WorkflowOverview({
               </div>
             </StatsCard>
             <StatsCard>
-              <Title>Success %</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Success %
+              </h3>
               <div>
                 <h1 className="text-2xl font-bold">
                   {(data.count
@@ -119,7 +125,9 @@ export default function WorkflowOverview({
               </div>
             </StatsCard>
             <StatsCard>
-              <Title>Avg. Duration</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Avg. Duration
+              </h3>
               <div>
                 <h1 className="text-2xl font-bold">
                   {(data.avgDuration ?? 0).toFixed(2)}
@@ -127,12 +135,16 @@ export default function WorkflowOverview({
               </div>
             </StatsCard>
             <StatsCard>
-              <Title>Steps</Title>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+                Steps
+              </h3>
               <WorkflowSteps workflow={parsedWorkflowFile} />
             </StatsCard>
           </div>
           <Card>
-            <Title>Executions Graph</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+              Executions Graph
+            </h3>
             <WorkflowGraph
               full
               showLastExecutionStatus={false}
@@ -143,7 +155,9 @@ export default function WorkflowOverview({
             />
           </Card>
           <Card>
-            <Title>Providers</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+              Providers
+            </h3>
             {_workflow && _workflow.providers && (
               <WorkflowProviders workflow={_workflow} />
             )}

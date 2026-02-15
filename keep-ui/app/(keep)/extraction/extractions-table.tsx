@@ -1,14 +1,13 @@
 import {
   Badge,
   Button,
-  Icon,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import {
   createColumnHelper,
   DisplayColumnDef,
@@ -68,9 +67,9 @@ export default function ExtractionsTable({ extractions, editCallback }: Props) {
       header: "Pre-formatting",
       cell: (context) =>
         context.row.original.pre ? (
-          <Icon icon={IoCheckmark} size="md" color="orange" />
+          <IoCheckmark className="size-5 text-blue-500" />
         ) : (
-          <Icon icon={HiMiniXMark} size="md" color="orange" />
+          <HiMiniXMark className="size-5 text-blue-500" />
         ),
     }),
     columnHelper.display({
@@ -87,12 +86,9 @@ export default function ExtractionsTable({ extractions, editCallback }: Props) {
             href="https://docs.python.org/3.11/library/re.html#match-objects"
             target="_blank"
           >
-            <Icon
-              icon={QuestionMarkCircleIcon}
-              variant="simple"
-              color="gray"
-              size="sm"
-              tooltip="Python regex pattern for group matching"
+            <QuestionMarkCircleIcon
+              className="size-5 text-gray-500"
+              title="Python regex pattern for group matching"
             />
           </a>
         </div>
@@ -110,12 +106,9 @@ export default function ExtractionsTable({ extractions, editCallback }: Props) {
             }/overview/enrichment/extraction`}
             target="_blank"
           >
-            <Icon
-              icon={QuestionMarkCircleIcon}
-              variant="simple"
-              color="gray"
-              size="sm"
-              tooltip="See extractions documentation for more information"
+            <QuestionMarkCircleIcon
+              className="size-5 text-gray-500"
+              title="See extractions documentation for more information"
             />
           </a>
         </div>
@@ -128,7 +121,7 @@ export default function ExtractionsTable({ extractions, editCallback }: Props) {
       cell: (context) => (
         <div className="flex flex-wrap">
           {extractNamedGroups(context.row.original.regex).map((attr) => (
-            <Badge key={attr} color="orange" size="xs">
+            <Badge key={attr} variant="warning" size="xs">
               {attr}
             </Badge>
           ))}
@@ -141,32 +134,29 @@ export default function ExtractionsTable({ extractions, editCallback }: Props) {
       cell: (context) => (
         <div className="space-x-1 flex flex-row items-center justify-end opacity-0 group-hover:opacity-100 bg-slate-100 border-l">
           <Button
-            color="orange"
             size="xs"
             icon={MdPlayArrow}
-            tooltip="Run"
+            title="Run"
             onClick={(event) => {
               event.stopPropagation();
               setRunModalRule(context.row.original.id!);
             }}
           />
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             icon={MdModeEdit}
-            tooltip="Edit"
+            title="Edit"
             onClick={(event) => {
               event.stopPropagation();
               editCallback(context.row.original!);
             }}
           />
           <Button
-            color="red"
             size="xs"
             variant="secondary"
             icon={MdRemoveCircle}
-            tooltip="Delete"
+            title="Delete"
             onClick={(event) => {
               event.stopPropagation();
               deleteExtraction(context.row.original.id!);

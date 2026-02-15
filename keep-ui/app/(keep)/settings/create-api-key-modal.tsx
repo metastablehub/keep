@@ -5,7 +5,9 @@ import {
   SubmitHandler,
   FieldValues,
 } from "react-hook-form";
-import { TextInput, Button, Subtitle, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Tooltip } from "@/shared/ui";
 import { InfoCircledIcon } from "@radix-ui/react-icons";
 import { Role } from "@/app/(keep)/settings/models";
 import Modal from "@/components/ui/Modal";
@@ -75,7 +77,7 @@ export default function CreateApiKeyModal({
         {/* Email/Username Field */}
         {
           <div className="mt-4">
-            <Subtitle>Name</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400">Name</p>
             <Controller
               name="name"
               control={control}
@@ -98,7 +100,7 @@ export default function CreateApiKeyModal({
 
         {/* Role Field */}
         <div className="mt-4">
-          <Subtitle>Role</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Role</p>
           <Controller
             name="role"
             control={control}
@@ -116,13 +118,9 @@ export default function CreateApiKeyModal({
                   <div className="flex items-center">
                     {option.name}
                     {option.description && (
-                      <Icon
-                        icon={InfoCircledIcon}
-                        className="role-tooltip"
-                        tooltip={option.description}
-                        color="gray"
-                        size="xs"
-                      />
+                      <Tooltip content={option.description}>
+                        <InfoCircledIcon className="size-4" />
+                      </Tooltip>
                     )}
                   </div>
                 )}
@@ -145,7 +143,7 @@ export default function CreateApiKeyModal({
 
         {/* Submit and Cancel Buttons */}
         <div className="mt-6 flex gap-2">
-          <Button color="orange" type="submit">
+          <Button type="submit">
             Create API Key{" "}
           </Button>
           <Button

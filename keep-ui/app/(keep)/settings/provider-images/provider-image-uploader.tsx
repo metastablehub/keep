@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useApi } from "@/shared/lib/hooks/useApi";
 import { showErrorToast } from "@/shared/ui";
 import Modal from "@/components/ui/Modal";
@@ -76,7 +76,9 @@ export function ProviderImageUploader({
     <Modal isOpen={isOpen} onClose={handleClose} title="Upload Provider Image">
       <div className="space-y-6">
         <div>
-          <Text className="mb-2">Select Provider</Text>
+          <p className="mb-2 text-sm text-gray-500 dark:text-gray-500">
+            Select Provider
+          </p>
           <Select
             value={providerOptions.find(
               (option) => option.value === selectedProvider
@@ -88,7 +90,9 @@ export function ProviderImageUploader({
         </div>
 
         <div>
-          <Text className="mb-2">Upload PNG Image</Text>
+          <p className="mb-2 text-sm text-gray-500 dark:text-gray-500">
+            Upload PNG Image
+          </p>
           <input
             type="file"
             accept="image/png"
@@ -100,17 +104,16 @@ export function ProviderImageUploader({
               file:bg-orange-50 file:text-orange-700
               hover:file:bg-orange-100"
           />
-          <Text className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
             Only PNG files are supported
-          </Text>
+          </p>
         </div>
 
         <div className="flex justify-end gap-2">
-          <Button variant="secondary" color="orange" onClick={handleClose}>
+          <Button variant="secondary" onClick={handleClose}>
             Cancel
           </Button>
           <Button
-            color="orange"
             onClick={handleUpload}
             disabled={!selectedFile || !selectedProvider || isUploading}
           >

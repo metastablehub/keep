@@ -1,5 +1,5 @@
 import React from "react";
-import { Card, Badge, Text, Button } from "@tremor/react";
+import { Card, Badge, Button } from "@/components/tremor-raw";
 import { useProviderLogs } from "@/utils/hooks/useProviderLogs";
 import { ArrowPathIcon } from "@heroicons/react/24/outline";
 import { KeepApiError } from "@/shared/api";
@@ -9,20 +9,24 @@ interface ProviderLogsProps {
   providerId: string;
 }
 
-const LOG_LEVEL_COLORS = {
-  INFO: "blue",
-  WARNING: "yellow",
-  ERROR: "red",
-  DEBUG: "gray",
-  CRITICAL: "rose",
-} as const;
+const LOG_LEVEL_VARIANTS = {
+  INFO: "default" as const,
+  WARNING: "warning" as const,
+  ERROR: "error" as const,
+  DEBUG: "neutral" as const,
+  CRITICAL: "error" as const,
+};
 
 const ProviderLogs: React.FC<ProviderLogsProps> = ({ providerId }) => {
   const { logs, isLoading, error, refresh } = useProviderLogs({ providerId });
   const { data: config } = useConfig();
 
   if (isLoading) {
-    return <Text>Loading logs...</Text>;
+    return (
+      <p className="text-sm text-gray-500 dark:text-gray-500">
+        Loading logs...
+      </p>
+    );
   }
 
   if (error) {
@@ -34,7 +38,6 @@ const ProviderLogs: React.FC<ProviderLogsProps> = ({ providerId }) => {
             description="Provider logs need to be enabled on the backend. Please check the documentation for instructions on how to enable provider logs."
           >
             <Button
-              color="orange"
               variant="primary"
               onClick={() =>
                 window.open(
@@ -59,7 +62,9 @@ const ProviderLogs: React.FC<ProviderLogsProps> = ({ providerId }) => {
   return (
     <div className="mt-4 space-y-4">
       <div className="flex justify-between items-center">
-        <Text>Provider Logs</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
+          Provider Logs
+        </p>
         <Button
           size="xs"
           variant="secondary"
@@ -75,29 +80,35 @@ const ProviderLogs: React.FC<ProviderLogsProps> = ({ providerId }) => {
           {logs.map((log) => (
             <div key={log.id} className="flex items-start space-x-2">
               <Badge
-                color={
-                  LOG_LEVEL_COLORS[
-                    log.log_level as keyof typeof LOG_LEVEL_COLORS
-                  ] || "gray"
+                variant={
+                  LOG_LEVEL_VARIANTS[
+                    log.log_level as keyof typeof LOG_LEVEL_VARIANTS
+                  ] ?? "neutral"
                 }
               >
                 {log.log_level}
               </Badge>
               <div className="flex-1">
-                <Text>{log.log_message}</Text>
+                <p className="text-sm text-gray-500 dark:text-gray-500">
+                  {log.log_message}
+                </p>
                 {Object.keys(log.context).length > 0 && (
                   <pre className="mt-1 text-xs bg-gray-50 p-2 rounded">
                     {JSON.stringify(log.context, null, 2)}
                   </pre>
                 )}
               </div>
-              <Text className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-500">
                 {new Date(log.timestamp).toLocaleString()}
-              </Text>
+              </p>
             </div>
           ))}
 
-          {logs.length === 0 && <Text>No logs found</Text>}
+          {logs.length === 0 && (
+            <p className="text-sm text-gray-500 dark:text-gray-500">
+              No logs found
+            </p>
+          )}
         </div>
       </Card>
     </div>

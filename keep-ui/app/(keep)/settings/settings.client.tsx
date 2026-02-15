@@ -1,6 +1,11 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@tremor/react";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/tremor-raw";
 import {
   GlobeAltIcon,
   UserGroupIcon,
@@ -365,103 +370,96 @@ export default function SettingsPage() {
     }
   };
 
+  const mainTabLabels = ["users", "webhook", "smtp", "provider-images"];
+  const userSubTabLabels = ["users", "groups", "roles", "permissions", "api-keys", "sso"];
+
   return (
     <div className="flex flex-col h-full">
-      <TabGroup index={tabIndex} className="flex-grow flex flex-col">
-        <TabList>
-          <Tab icon={UserGroupIcon} onClick={() => handleTabChange("users")}>
+      <Tabs
+        value={String(tabIndex)}
+        onValueChange={(v) => handleTabChange(mainTabLabels[Number(v)] ?? "users")}
+        className="flex-grow flex flex-col"
+      >
+        <TabsList>
+          <TabsTrigger value="0" className="flex items-center gap-2">
+            <UserGroupIcon className="size-5" />
             Users and Access
-          </Tab>
-          <Tab icon={GlobeAltIcon} onClick={() => handleTabChange("webhook")}>
+          </TabsTrigger>
+          <TabsTrigger value="1" className="flex items-center gap-2">
+            <GlobeAltIcon className="size-5" />
             Incoming Webhook
-          </Tab>
-          <Tab icon={EnvelopeIcon} onClick={() => handleTabChange("smtp")}>
+          </TabsTrigger>
+          <TabsTrigger value="2" className="flex items-center gap-2">
+            <EnvelopeIcon className="size-5" />
             SMTP
-          </Tab>
-          <Tab
-            icon={PhotoIcon}
-            onClick={() => handleTabChange("provider-images")}
-          >
+          </TabsTrigger>
+          <TabsTrigger value="3" className="flex items-center gap-2">
+            <PhotoIcon className="size-5" />
             Provider Icons
-          </Tab>
-        </TabList>
-        <TabPanels className="flex-grow overflow-hidden p-px">
-          <TabPanel className="h-full">
-            <TabGroup
-              index={userSubTabIndex}
-              className="h-full flex flex-col gap-4"
-            >
-              <TabList>
-                <Tab
-                  icon={UsersIcon}
-                  onClick={() => handleUserSubTabChange("users")}
-                >
-                  Users
-                </Tab>
-                <Tab
-                  icon={UserGroupIcon}
-                  onClick={() => handleUserSubTabChange("groups")}
-                >
-                  Groups
-                </Tab>
-                <Tab
-                  icon={ShieldCheckIcon}
-                  onClick={() => handleUserSubTabChange("roles")}
-                >
-                  Roles
-                </Tab>
-                <Tab
-                  icon={LockClosedIcon}
-                  onClick={() => handleUserSubTabChange("permissions")}
-                >
-                  Permissions
-                </Tab>
-                <Tab
-                  icon={KeyIcon}
-                  onClick={() => handleUserSubTabChange("api-keys")}
-                >
-                  API Keys
-                </Tab>
-                <Tab
-                  icon={MdOutlineSecurity}
-                  onClick={() => handleUserSubTabChange("sso")}
-                >
-                  SSO
-                </Tab>
-              </TabList>
-              <TabPanels className="flex-grow overflow-hidden p-px">
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("users")}
-                </TabPanel>
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("groups")}
-                </TabPanel>
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("roles")}
-                </TabPanel>
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("permissions")}
-                </TabPanel>
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("api-keys")}
-                </TabPanel>
-                <TabPanel className="h-full">
-                  {renderUserSubTabContent("sso")}
-                </TabPanel>
-              </TabPanels>
-            </TabGroup>
-          </TabPanel>
-          <TabPanel className="h-full pt-4">
-            <WebhookSettings selectedTab={selectedTab} />
-          </TabPanel>
-          <TabPanel className="h-full pt-4">
-            <SmtpSettings selectedTab={selectedTab} />
-          </TabPanel>
-          <TabPanel className="h-full pt-4">
-            <ProviderImagesSettings />
-          </TabPanel>
-        </TabPanels>
-      </TabGroup>
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="0" className="h-full flex-grow overflow-hidden p-px mt-0">
+          <Tabs
+            value={String(userSubTabIndex)}
+            onValueChange={(v) => handleUserSubTabChange(userSubTabLabels[Number(v)] ?? "users")}
+            className="h-full flex flex-col gap-4"
+          >
+            <TabsList>
+              <TabsTrigger value="0" className="flex items-center gap-2">
+                <UsersIcon className="size-5" />
+                Users
+              </TabsTrigger>
+              <TabsTrigger value="1" className="flex items-center gap-2">
+                <UserGroupIcon className="size-5" />
+                Groups
+              </TabsTrigger>
+              <TabsTrigger value="2" className="flex items-center gap-2">
+                <ShieldCheckIcon className="size-5" />
+                Roles
+              </TabsTrigger>
+              <TabsTrigger value="3" className="flex items-center gap-2">
+                <LockClosedIcon className="size-5" />
+                Permissions
+              </TabsTrigger>
+              <TabsTrigger value="4" className="flex items-center gap-2">
+                <KeyIcon className="size-5" />
+                API Keys
+              </TabsTrigger>
+              <TabsTrigger value="5" className="flex items-center gap-2">
+                <MdOutlineSecurity className="size-5" />
+                SSO
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="0" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("users")}
+            </TabsContent>
+            <TabsContent value="1" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("groups")}
+            </TabsContent>
+            <TabsContent value="2" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("roles")}
+            </TabsContent>
+            <TabsContent value="3" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("permissions")}
+            </TabsContent>
+            <TabsContent value="4" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("api-keys")}
+            </TabsContent>
+            <TabsContent value="5" className="h-full mt-0 flex-grow overflow-hidden p-px">
+              {renderUserSubTabContent("sso")}
+            </TabsContent>
+          </Tabs>
+        </TabsContent>
+        <TabsContent value="1" className="h-full pt-4 mt-0">
+          <WebhookSettings selectedTab={selectedTab} />
+        </TabsContent>
+        <TabsContent value="2" className="h-full pt-4 mt-0">
+          <SmtpSettings selectedTab={selectedTab} />
+        </TabsContent>
+        <TabsContent value="3" className="h-full pt-4 mt-0">
+          <ProviderImagesSettings />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Card, Title, Subtitle, Button, Badge } from "@tremor/react";
+import { Card, Button, Badge } from "@/components/tremor-raw";
 import React, { useMemo, useState } from "react";
 import type {
   IncidentDto,
@@ -14,7 +14,6 @@ import { SortingState } from "@tanstack/react-table";
 import { IncidentListError } from "@/features/incidents/incident-list/ui/incident-list-error";
 import { InitialFacetsData } from "@/features/filter/api";
 import { FacetsPanelServerSide } from "@/features/filter/facet-panel-server-side";
-import { Icon } from "@tremor/react";
 import {
   KeepLoader,
   PageSubtitle,
@@ -152,14 +151,21 @@ export function IncidentList({
       },
       ["Status"]: {
         checkedByDefaultOptionValues: DEFAULT_INCIDENTS_CHECKED_OPTIONS,
-        renderOptionIcon: (facetOption) => (
-          <Icon
-            icon={getStatusIcon(facetOption.display_name)}
-            size="sm"
-            color={getStatusColor(facetOption.display_name)}
-            className="!p-0"
-          />
-        ),
+        renderOptionIcon: (facetOption) => {
+          const StatusIcon = getStatusIcon(facetOption.display_name);
+          const color = getStatusColor(facetOption.display_name);
+          const colorClass =
+            color === "red"
+              ? "text-red-500"
+              : color === "green"
+                ? "text-green-500"
+                : color === "purple"
+                  ? "text-purple-500"
+                  : "text-gray-500";
+          return StatusIcon ? (
+            <StatusIcon className={`size-5 !p-0 ${colorClass}`} />
+          ) : undefined;
+        },
       },
       ["Source"]: {
         renderOptionIcon: (facetOption) => {
@@ -193,15 +199,13 @@ export function IncidentList({
       ["Dismissed"]: {
         renderOptionLabel: (facetOption) =>
           facetOption.display_name === "true" ? "Dismissed" : "Not dismissed",
-        renderOptionIcon: (facetOption) => (
-          <Icon
-            icon={
-              facetOption.display_name === "true" ? BellSlashIcon : BellIcon
-            }
-            size="sm"
-            className="text-gray-600 !p-0"
-          />
-        ),
+        renderOptionIcon: (facetOption) => {
+          const DismissedIcon =
+            facetOption.display_name === "true" ? BellSlashIcon : BellIcon;
+          return (
+            <DismissedIcon className="size-5 text-gray-600 !p-0" />
+          );
+        },
       },
       ["Linked incident"]: {
         sortCallback: (facetOption) =>
@@ -296,11 +300,11 @@ export function IncidentList({
         predictedIncidents &&
         predictedIncidents.items.length > 0 ? (
           <Card className="mt-10 mb-10 flex-grow">
-            <Title>Incident Predictions</Title>
-            <Subtitle>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Incident Predictions</h3>
+            <p className="text-gray-500 dark:text-gray-400">
               Possible problems predicted by Keep AI & Correlation Rules{" "}
-              <Badge color="orange">Beta</Badge>
-            </Subtitle>
+              <Badge variant="warning">Beta</Badge>
+            </p>
             <PredictedIncidentsTable
               incidents={predictedIncidents}
               editCallback={handleStartEdit}
@@ -318,7 +322,6 @@ export function IncidentList({
             <div className="flex gap-2">
               {renderDateTimePicker()}
               <Button
-                color="orange"
                 size="md"
                 icon={PlusIcon}
                 variant="primary"

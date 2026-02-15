@@ -2,24 +2,19 @@
 
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import {
-  NumberInput,
-  TextInput,
-  Textarea,
   Divider,
-  Subtitle,
-  Text,
   Badge,
   Button,
-  Icon,
-  TabGroup,
-  TabList,
-  Tab,
-  TabPanels,
-  TabPanel,
-  MultiSelect,
-  MultiSelectItem,
   Switch,
-} from "@tremor/react";
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Textarea } from "@/components/ui/Textarea";
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
 import {
   ChangeEvent,
   FormEvent,
@@ -279,53 +274,54 @@ export default function CreateOrEditMapping({
     >
       <div className="mt-2.5 flex space-x-4 items-center">
         <div className="flex-1">
-          <Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Name<span className="text-red-500 text-xs">*</span>
-          </Text>
+          </p>
           <TextInput
             placeholder="Map Name"
             required={true}
             value={mapName}
-            onValueChange={setMapName}
+            onChange={(e) => setMapName(e.target.value)}
           />
         </div>
         <div className="flex-1/5">
-          <Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Priority
-            <Icon
-              icon={InformationCircleIcon}
-              size="xs"
-              color="gray"
-              tooltip="Higher priority will be executed first"
+            <InformationCircleIcon
+              className="size-4 text-gray-500 inline ml-1"
+              title="Higher priority will be executed first"
             />
-          </Text>
-          <NumberInput
+          </p>
+          <input
+            type="number"
             placeholder="Priority"
             required={true}
             value={priority}
-            onValueChange={setPriority}
+            onChange={(e) => setPriority(parseInt(e.target.value, 10) || 0)}
             min={0}
             max={100}
+            className="w-full rounded-md border border-gray-300 dark:border-gray-800 px-3 py-2 text-sm"
           />
         </div>
       </div>
       <div className="mt-2.5">
-        <Text>Description</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">Description</p>
         <Textarea
           placeholder="Map Description"
           value={mapDescription}
-          onValueChange={setMapDescription}
+          onChange={(e) => setMapDescription(e.target.value)}
         />
       </div>
       <Divider />
       <div>
-        <TabGroup
-          index={tabIndex}
-          onIndexChange={(index) => updateMappingType(index)}
+        <Tabs
+          value={String(tabIndex)}
+          onValueChange={(v) => updateMappingType(parseInt(v, 10))}
         >
-          <TabList>
-            <Tab>CSV</Tab>
-            <Tab
+          <TabsList>
+            <TabsTrigger value="0">CSV</TabsTrigger>
+            <TabsTrigger
+              value="1"
               disabled={!topologyData || topologyData.length === 0}
               className={`${
                 !topologyData || topologyData.length === 0
@@ -334,18 +330,19 @@ export default function CreateOrEditMapping({
               }`}
             >
               Topology
-            </Tab>
-          </TabList>
-          <TabPanels>
-            <TabPanel>
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="0">
               {mappingType === "csv" && (
-                <TabGroup index={csvTabIndex} onIndexChange={setCsvTabIndex}>
-                  <TabList>
-                    <Tab>From File</Tab>
-                    <Tab>From Text</Tab>
-                  </TabList>
-                  <TabPanels>
-                    <TabPanel>
+                <Tabs
+                  value={String(csvTabIndex)}
+                  onValueChange={(v) => setCsvTabIndex(parseInt(v, 10))}
+                >
+                  <TabsList>
+                    <TabsTrigger value="0">From File</TabsTrigger>
+                    <TabsTrigger value="1">From Text</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="0">
                       <Input
                         type="file"
                         accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
@@ -354,12 +351,12 @@ export default function CreateOrEditMapping({
                         ref={inputFile}
                       />
                       {!parsedData && (
-                        <Text className="text-xs text-red-500">
+                        <p className="text-sm text-gray-500 dark:text-gray-500 text-xs text-red-500">
                           {!editMode ? "* Upload a CSV file to begin" : ""}
-                        </Text>
+                        </p>
                       )}
-                    </TabPanel>
-                    <TabPanel>
+                    </TabsContent>
+                    <TabsContent value="1">
                       <div className="flex flex-col gap-2">
                         <MonacoEditor
                           height="200px"
@@ -373,7 +370,6 @@ export default function CreateOrEditMapping({
                           }}
                         />
                         <Button
-                          color="orange"
                           size="xs"
                           variant="secondary"
                           onClick={processCsvText}
@@ -382,29 +378,27 @@ export default function CreateOrEditMapping({
                           Process CSV
                         </Button>
                         {!parsedData && (
-                          <Text className="text-xs text-red-500">
+                          <p className="text-sm text-gray-500 dark:text-gray-500 text-xs text-red-500">
                             {!editMode
                               ? "* Enter and process CSV data to begin"
                               : ""}
-                          </Text>
+                          </p>
                         )}
                       </div>
-                    </TabPanel>
-                  </TabPanels>
-                </TabGroup>
+                    </TabsContent>
+                </Tabs>
               )}
-            </TabPanel>
-            <TabPanel></TabPanel>
-          </TabPanels>
-        </TabGroup>
+          </TabsContent>
+          <TabsContent value="1"></TabsContent>
+        </Tabs>
       </div>
 
       {parsedData && mappingType !== "topology" && (
         <div className="mt-4">
-          <Badge color="green">CSV Data Loaded Successfully</Badge>
-          <Text className="text-xs text-gray-500 mt-1">
+          <Badge variant="success">CSV Data Loaded Successfully</Badge>
+          <p className="text-sm text-gray-500 dark:text-gray-500 text-xs mt-1">
             {parsedData.length} rows and {attributes.length} columns found
-          </Text>
+          </p>
         </div>
       )}
 
@@ -417,31 +411,31 @@ export default function CreateOrEditMapping({
                 id="multi-level"
                 name="multi-level"
                 checked={isMultiLevel}
-                onChange={setIsMultiLevel}
+                onCheckedChange={setIsMultiLevel}
               />
-              <Text>Enable Multi-level Mapping</Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">Enable Multi-level Mapping</p>
             </div>
 
             {isMultiLevel && (
               <div className="mt-2.5 space-y-2">
                 <div>
-                  <Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">
                     New Property Name
                     <span className="text-red-500 text-xs">*</span>
-                  </Text>
+                  </p>
                   <TextInput
                     placeholder="Enter property name"
                     required={true}
                     value={newPropertyName}
-                    onValueChange={setNewPropertyName}
+                    onChange={(e) => setNewPropertyName(e.target.value)}
                   />
                 </div>
                 <div>
-                  <Text>Prefix to Remove</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">Prefix to Remove</p>
                   <TextInput
                     placeholder="Enter prefix to remove from keys (optional)"
                     value={prefixToRemove}
-                    onValueChange={setPrefixToRemove}
+                    onChange={(e) => setPrefixToRemove(e.target.value)}
                   />
                 </div>
               </div>
@@ -449,7 +443,7 @@ export default function CreateOrEditMapping({
           </div>
         )}
 
-      <Subtitle className="mt-2.5">Mapping Configuration</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400 mt-2.5">Mapping Configuration</p>
       <div className="mt-2.5">
         If alert will match the atributes, it will be enriched with the rest of
         the fields{" "}
@@ -481,7 +475,6 @@ export default function CreateOrEditMapping({
                     mappingType !== "topology" && (
                       <Button
                         onClick={addAttributeGroup}
-                        color="orange"
                         size="xs"
                         variant="secondary"
                         className="flex items-center"
@@ -491,9 +484,8 @@ export default function CreateOrEditMapping({
                       </Button>
                     )}
                   {index > 0 && mappingType !== "topology" && (
-                    <Button
-                      onClick={() => removeAttributeGroup(index)}
-                      color="red"
+                      <Button
+                        onClick={() => removeAttributeGroup(index)}
                       size="xs"
                       variant="secondary"
                       className="flex items-center"
@@ -502,7 +494,7 @@ export default function CreateOrEditMapping({
                     </Button>
                   )}
                   {index < attributeGroups.length - 1 && (
-                    <Text className="mx-2">OR</Text>
+                    <span className="mx-2 text-sm text-gray-500 dark:text-gray-500">OR</span>
                   )}
                 </>
               )}
@@ -511,17 +503,17 @@ export default function CreateOrEditMapping({
         </div>
       </div>
       <div className="mt-2.5">
-        <Text>Enriched with</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">Enriched with</p>
         <div className="flex flex-col gap-1 py-1">
           {attributeGroups.flat().length === 0 ? (
-            <Badge color="gray">...</Badge>
+            <Badge variant="neutral">...</Badge>
           ) : (
             attributes
               .filter(
                 (attribute) => !attributeGroups.flat().includes(attribute)
               )
               .map((attribute) => (
-                <Badge key={attribute} color="orange">
+                <Badge key={attribute} variant="warning">
                   {attribute}
                 </Badge>
               ))
@@ -531,7 +523,6 @@ export default function CreateOrEditMapping({
 
       <div className={"space-x-1 flex flex-row justify-end items-center"}>
         <Button
-          color="orange"
           size="xs"
           variant="secondary"
           onClick={exitEditOrCreateMode}
@@ -540,7 +531,6 @@ export default function CreateOrEditMapping({
         </Button>
 
         <Button
-          color="orange"
           size="xs"
           type="submit"
           disabled={

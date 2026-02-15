@@ -1,31 +1,10 @@
 "use client";
 
-import { LOCALSTORAGE_THEME_KEY } from "../../constants";
-
+/**
+ * ThemeScript is no longer needed with next-themes.
+ * next-themes handles the flash-of-unstyled-content automatically.
+ * This component is kept as a no-op for backward compatibility.
+ */
 export const ThemeScript = () => {
-  return (
-    <script
-      // eslint-disable-next-line react/no-danger -- the script is trusted and LOCALSTORAGE_THEME_KEY is constant and not user-controlled
-      dangerouslySetInnerHTML={{
-        __html: `
-          try {
-            let theme = localStorage.getItem('keephq-${LOCALSTORAGE_THEME_KEY}');
-            if (theme) {
-                theme = JSON.parse(theme);
-            }
-
-            if (!theme) {
-              theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light'
-            }
-
-            document.documentElement.classList[theme === "dark" ? "add" : "remove"](
-              "workaround-dark"
-            );
-          } catch (e) {}
-        `,
-      }}
-    />
-  );
+  return null;
 };

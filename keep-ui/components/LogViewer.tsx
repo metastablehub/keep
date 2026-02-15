@@ -1,5 +1,4 @@
 import { EnrichmentEventLog } from "@/shared/api/enrichment-events";
-import { Card } from "@tremor/react";
 
 interface Props {
   logs: EnrichmentEventLog[];

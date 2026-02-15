@@ -1,4 +1,4 @@
-import { Button, Callout, Icon } from "@tremor/react";
+import { Button, Callout } from "@/components/tremor-raw";
 import { formatQuery } from "react-querybuilder";
 import { useLocalStorage } from "utils/hooks/useLocalStorage";
 import { IoMdClose } from "react-icons/io";
@@ -119,7 +119,7 @@ export const CorrelationSidebarBody = ({
         <Callout
           className="relative"
           title="What is alert correlations? and why grouping alerts together can ease your work"
-          color="teal"
+          variant="default"
         >
           A versatile tool for grouping and consolidating alerts. Read more in
           our{"  "}
@@ -139,7 +139,7 @@ export const CorrelationSidebarBody = ({
             onClick={() => setIsCalloutShown(false)}
             variant="light"
           >
-            <Icon color="gray" icon={IoMdClose} size="sm" />
+            <IoMdClose className="size-5 text-gray-500" aria-hidden="true" />
           </Button>
         </Callout>
       )}
@@ -148,14 +148,14 @@ export const CorrelationSidebarBody = ({
           className="relative"
           title="NOTE: Rules will be applied only to new alerts. Historical data will
           be ignored."
-          color="orange"
+          variant="default"
         >
           <Button
             className="absolute top-0 right-0"
             onClick={() => setIsNoteShown(false)}
             variant="light"
           >
-            <Icon color="gray" icon={IoMdClose} size="sm" />
+            <IoMdClose className="size-5 text-gray-500" />
           </Button>
         </Callout>
       )}

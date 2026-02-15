@@ -1,4 +1,4 @@
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { DynamicImageProviderIcon } from "./DynamicProviderIcon";
 import * as HoverCard from "@radix-ui/react-hover-card";
 import { FieldHeader } from "@/shared/ui";
@@ -30,7 +30,7 @@ export function RootCauseAnalysis({
               </span>
             </div>
 
-            <Badge size="sm" color="orange" className="ml-4">
+            <Badge size="sm" variant="warning" className="ml-4">
               🕵🏻‍♂️ Investigation
             </Badge>
           </div>
@@ -38,18 +38,18 @@ export function RootCauseAnalysis({
 
         <HoverCard.Portal>
           <HoverCard.Content
-            className="w-[360px] rounded-tremor-default border border-tremor-border bg-tremor-background p-4 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-[9999] overflow-y-scroll"
+            className="w-[360px] rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-[9999] overflow-y-scroll"
             sideOffset={5}
           >
             <div className="space-y-2">
-              <h4 className="font-medium text-tremor-content-emphasis mb-3">
+              <h4 className="font-medium text-gray-900 dark:text-gray-50 mb-3">
                 Analysis Points
               </h4>
               <ul className="space-y-3">
                 {points.map((point, index) => (
                   <li
                     key={index}
-                    className="flex items-start gap-2 text-tremor-content p-2 rounded-tremor-small bg-tremor-background-muted"
+                    className="flex items-start gap-2 text-gray-700 dark:text-gray-300 p-2 rounded-md bg-gray-50 dark:bg-gray-900"
                   >
                     <div className="mt-1 shrink-0">
                       <DynamicImageProviderIcon
@@ -66,7 +66,7 @@ export function RootCauseAnalysis({
               </ul>
             </div>
 
-            <HoverCard.Arrow className="fill-tremor-border" />
+            <HoverCard.Arrow className="fill-gray-200 dark:fill-gray-800" />
           </HoverCard.Content>
         </HoverCard.Portal>
       </HoverCard.Root>

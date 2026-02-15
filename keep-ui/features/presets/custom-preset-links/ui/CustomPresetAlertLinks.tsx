@@ -2,7 +2,6 @@ import { CSSProperties, useCallback } from "react";
 import { usePresets, useSilencedPresets } from "@/entities/presets/model";
 import { AiOutlineSwap } from "react-icons/ai";
 import { usePathname, useRouter } from "next/navigation";
-import { Icon, Subtitle } from "@tremor/react";
 import { LinkWithIcon } from "@/components/LinkWithIcon";
 import {
   DndContext,
@@ -81,11 +80,7 @@ export const AlertPresetLink = ({
   const renderBeforeCount = useCallback(() => {
     if (preset.counter_shows_firing_only) {
       return (
-        <Icon
-          className="p-0 relative top-[1px]"
-          size={"xs"}
-          icon={FireIcon}
-        ></Icon>
+        <FireIcon className="size-5 p-0 relative top-[1px]" />
       );
     }
   }, [preset]);
@@ -122,14 +117,14 @@ export const AlertPresetLink = ({
           }
         }}
       >
-        <Subtitle
-          className={clsx("truncate text-xs max-w-24", {
+        <p
+          className={clsx("text-gray-500 dark:text-gray-400 truncate text-xs max-w-24", {
             "text-orange-400": isActive,
           })}
           title={preset.name}
         >
           {preset.name.charAt(0).toUpperCase() + preset.name.slice(1)}
-        </Subtitle>
+        </p>
       </LinkWithIcon>
     </li>
   );

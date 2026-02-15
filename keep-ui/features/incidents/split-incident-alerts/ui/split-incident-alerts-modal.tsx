@@ -1,4 +1,4 @@
-import { Button, Title, Subtitle } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
 import { useIncidentActions } from "@/entities/incidents/model";
 import { useMemo, useState } from "react";
@@ -76,11 +76,11 @@ export function SplitIncidentAlertsModal({
     <Modal onClose={handleClose} isOpen={true}>
       <div className="flex flex-col gap-5">
         <div>
-          <Title>Split Incident Alerts</Title>
-          <Subtitle>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Split Incident Alerts</h3>
+          <p className="text-gray-500 dark:text-gray-400">
             Alerts from the this incident will be moved into the destination
             incident.
-          </Subtitle>
+          </p>
         </div>
         <div>
           <div className="mb-1">
@@ -110,10 +110,10 @@ export function SplitIncidentAlertsModal({
         </div>
       </div>
       <div className="flex justify-end mt-4 gap-2">
-        <Button onClick={handleClose} color="orange" variant="secondary">
+        <Button onClick={handleClose}  variant="secondary">
           Cancel
         </Button>
-        <Button onClick={handleSplit} color="orange">
+        <Button onClick={handleSplit} >
           Confirm split
         </Button>
       </div>

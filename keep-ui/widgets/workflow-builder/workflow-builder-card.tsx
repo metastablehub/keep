@@ -1,5 +1,5 @@
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
-import { Card, Callout } from "@tremor/react";
+import { Card, Callout } from "@/components/tremor-raw";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { EmptyBuilderState } from "./empty-builder-state";
@@ -54,7 +54,7 @@ export function WorkflowBuilderCard({
           className="mt-4"
           title="Error"
           icon={ExclamationCircleIcon}
-          color="rose"
+          variant="error"
         >
           Failed to load providers
         </Callout>

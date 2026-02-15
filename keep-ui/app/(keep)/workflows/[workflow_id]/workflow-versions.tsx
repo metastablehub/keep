@@ -2,7 +2,7 @@ import {
   useWorkflowDetail,
   useWorkflowRevisions,
 } from "@/entities/workflows/model";
-import { Badge, Card, Subtitle, Switch, Text } from "@tremor/react";
+import { Badge, Card, Switch } from "@/components/tremor-raw";
 import { format } from "date-fns";
 import { KeepLoader, WorkflowYAMLEditor } from "@/shared/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -65,7 +65,7 @@ export function WorkflowVersions({
   if (error) {
     return (
       <div className="p-4">
-        <Text color="red">Error loading workflow revisions</Text>
+        <p className="text-sm text-red-500">Error loading workflow revisions</p>
       </div>
     );
   }
@@ -73,7 +73,9 @@ export function WorkflowVersions({
   if (data?.versions.length === 0) {
     return (
       <div className="p-4">
-        <Text>No revisions found for this workflow</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
+          No revisions found for this workflow
+        </p>
       </div>
     );
   }
@@ -134,7 +136,7 @@ export function WorkflowVersions({
                 <span className="font-bold flex items-center gap-1 leading-none">
                   Revision {revision.revision}
                   {currentRevision === revision.revision ? (
-                    <Badge color="green" size="xs" className="text-xs">
+                    <Badge variant="success" size="xs" className="text-xs">
                       Current
                     </Badge>
                   ) : null}
@@ -144,7 +146,9 @@ export function WorkflowVersions({
                 </span>
                 <span className="flex items-center gap-1">
                   <UserAvatar size="xs" image={null} name={userName ?? ""} />{" "}
-                  <Subtitle className="truncate">{userName ?? ""}</Subtitle>
+                  <p className="truncate text-gray-500 dark:text-gray-400">
+                    {userName ?? ""}
+                  </p>
                 </span>
               </button>
             );
@@ -154,7 +158,7 @@ export function WorkflowVersions({
           <Switch
             id="show-diff"
             checked={showDiff}
-            onChange={() => setShowDiff(!showDiff)}
+            onCheckedChange={() => setShowDiff(!showDiff)}
           />
           <label htmlFor="show-diff">Show diff from previous revision</label>
         </div>

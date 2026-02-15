@@ -1,5 +1,5 @@
 import { TrashIcon } from "@heroicons/react/24/outline";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { MouseEvent } from "react";
 import { useRules } from "utils/hooks/useRules";
 import { useApi } from "@/shared/lib/hooks/useApi";
@@ -32,7 +32,6 @@ export const DeleteRuleCell = ({ ruleId }: DeleteRuleCellProps) => {
       className="invisible group-hover:visible"
       onClick={onDeleteRule}
       variant="secondary"
-      color="red"
       size="xs"
       icon={TrashIcon}
     />

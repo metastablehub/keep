@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { Table, Card, Button } from "@tremor/react";
+import { Table, Card, Button } from "@/components/tremor-raw";
 import { AlertsTableBody } from "@/widgets/alerts-table/ui/alerts-table-body";
 import {
   AlertDto,
@@ -47,7 +47,6 @@ import {
 import { useUser } from "@/entities/users/model/useUser";
 import { UserStatefulAvatar } from "@/entities/users/ui";
 import { getStatusIcon, getStatusColor } from "@/shared/lib/status-utils";
-import { Icon } from "@tremor/react";
 import {
   BellIcon,
   BellSlashIcon,
@@ -355,14 +354,18 @@ export function AlertTableServerSide({
       },
       ["Status"]: {
         canHitEmptyState: true,
-        renderOptionIcon: (facetOption) => (
-          <Icon
-            icon={getStatusIcon(facetOption.display_name)}
-            size="sm"
-            color={getStatusColor(facetOption.display_name)}
-            className="!p-0"
-          />
-        ),
+        renderOptionIcon: (facetOption) => {
+          const StatusIcon = getStatusIcon(facetOption.display_name);
+          const colorClass =
+            getStatusColor(facetOption.display_name) === "red"
+              ? "text-red-500"
+              : getStatusColor(facetOption.display_name) === "green"
+                ? "text-green-500"
+                : getStatusColor(facetOption.display_name) === "purple"
+                  ? "text-purple-500"
+                  : "text-gray-500";
+          return <StatusIcon className={`size-5 !p-0 ${colorClass}`} />;
+        },
       },
       ["Source"]: {
         renderOptionIcon: (facetOption) => {
@@ -399,17 +402,13 @@ export function AlertTableServerSide({
           facetOption.display_name.toLocaleLowerCase() === "true"
             ? "Dismissed"
             : "Not dismissed",
-        renderOptionIcon: (facetOption) => (
-          <Icon
-            icon={
-              facetOption.display_name.toLocaleLowerCase() === "true"
-                ? BellSlashIcon
-                : BellIcon
-            }
-            size="sm"
-            className="text-gray-600 !p-0"
-          />
-        ),
+        renderOptionIcon: (facetOption) => {
+          const DismissedIcon =
+            facetOption.display_name.toLocaleLowerCase() === "true"
+              ? BellSlashIcon
+              : BellIcon;
+          return <DismissedIcon className="size-5 text-gray-600 !p-0" />;
+        },
       },
     };
   }, []);
@@ -550,7 +549,7 @@ export function AlertTableServerSide({
               >
                 <div className="flex gap-2 justify-center">
                   <Button
-                    color="orange"
+                    color="blue"
                     icon={GrTest}
                     variant="secondary"
                     onClick={handleModalOpen}
@@ -559,7 +558,7 @@ export function AlertTableServerSide({
                   </Button>
                   <Button
                     icon={PlusIcon}
-                    color="orange"
+                    color="blue"
                     variant="primary"
                     onClick={() => {
                       router.push("/providers?labels=alert");
@@ -592,7 +591,7 @@ export function AlertTableServerSide({
                   icon={FunnelIcon}
                 >
                   <Button
-                    color="orange"
+                    color="blue"
                     variant="secondary"
                     onClick={() => setClearFiltersToken(uuidV4())}
                   >

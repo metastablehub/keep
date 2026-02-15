@@ -1,6 +1,6 @@
 import { WorkflowSteps } from "../workflows-steps";
 import { WorkflowTemplate } from "@/shared/api/workflows";
-import { Button, Card } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
 import { useRouter } from "next/navigation";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";

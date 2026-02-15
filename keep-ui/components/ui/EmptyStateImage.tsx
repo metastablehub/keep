@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Card } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
 import { CircleStackIcon } from "@heroicons/react/24/outline";
 import Image from 'next/image';
 
@@ -33,15 +33,15 @@ export function EmptyStateImage({
         <Card className="w-full max-w-md bg-white bg-opacity-70 dark:bg-gray-800 dark:bg-opacity-70">
           <div className="text-center">
             <Icon
-              className="mx-auto h-7 w-7 text-tremor-content-subtle dark:text-dark-tremor-content-subtle"
+              className="mx-auto h-7 w-7 text-gray-500 dark:text-gray-500"
               aria-hidden={true}
             />
-            <p className="mt-4 text-tremor-default font-medium text-tremor-content-strong dark:text-dark-tremor-content-strong">
+            <p className="mt-4 text-sm font-medium text-gray-900 dark:text-gray-50">
               {message}
             </p>
             <Button
-              className="mt-4"
-              color="orange"
+              className="mt-4 !bg-orange-500 hover:!bg-orange-600"
+              variant="primary"
               onClick={() => window.open(documentationURL, '_blank')}
             >
               View Documentation

@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useWorkflowDetail } from "@/entities/workflows/model";
 import { WorkflowYAMLEditor } from "@/shared/ui";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 
 export default function WorkflowVersionPage() {
   const { workflow_id, revision } = useParams();

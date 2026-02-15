@@ -34,7 +34,7 @@ export const getCommonPinningStylesAndClassNames = (
       animationTimeline: "scroll(inline)",
     },
     className: clsx(
-      "bg-tremor-background",
+      "bg-white dark:bg-gray-950",
       isPinned ? "sticky" : "relative",
       isPinned === "left" && isLastLeftPinnedColumn
         ? "animate-scroll-shadow-left"

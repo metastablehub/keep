@@ -9,7 +9,12 @@ import {
   AccessorKeyColumnDef,
 } from "@tanstack/react-table";
 import { AlertDto } from "@/entities/alerts/model";
-import { Accordion, AccordionBody, AccordionHeader, Icon } from "@tremor/react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/tremor-raw";
 import { AlertName } from "@/entities/alerts/ui";
 import AlertAssignee from "../ui/alert-assignee";
 import AlertExtraPayload from "../ui/alert-extra-payload";
@@ -264,13 +269,15 @@ export const useAlertTableCols = (
 
           if (typeof value === "object" && value !== null) {
             return (
-              <Accordion>
-                <AccordionHeader>Value</AccordionHeader>
-                <AccordionBody>
-                  <pre className="overflow-scroll max-w-lg">
-                    {JSON.stringify(value, null, 2)}
-                  </pre>
-                </AccordionBody>
+              <Accordion type="single" collapsible>
+                <AccordionItem value="value">
+                  <AccordionTrigger>Value</AccordionTrigger>
+                  <AccordionContent>
+                    <pre className="overflow-scroll max-w-lg">
+                      {JSON.stringify(value, null, 2)}
+                    </pre>
+                  </AccordionContent>
+                </AccordionItem>
               </Accordion>
             );
           }
@@ -416,17 +423,19 @@ export const useAlertTableCols = (
                 // Decide which icon to display based on the status
                 if (status === "firing") {
                   return (
-                    <Icon icon={MdOutlineNotificationsActive} color="red" />
+                    <MdOutlineNotificationsActive className="size-5 text-red-500" />
                   );
                 } else {
-                  return <Icon icon={MdOutlineNotificationsOff} color="red" />;
+                  return (
+                    <MdOutlineNotificationsOff className="size-5 text-red-500" />
+                  );
                 }
               }
               // else, noisy alert in non noisy preset
               else {
                 if (status === "firing") {
                   return (
-                    <Icon icon={MdOutlineNotificationsActive} color="red" />
+                    <MdOutlineNotificationsActive className="size-5 text-red-500" />
                   );
                 } else {
                   return null;
@@ -450,17 +459,28 @@ export const useAlertTableCols = (
       minSize: 16,
       size: 16,
       enableResizing: false,
-      cell: (context) => (
-        <div className="flex items-center justify-center">
-          <Icon
-            icon={getStatusIcon(context.getValue(), context.row.original.isNoisy)}
-            size="sm"
-            color={getStatusColor(context.getValue())}
-            className="!p-0 h-32px w-32px"
-            tooltip={context.getValue()}
-          />
-        </div>
-      ),
+      cell: (context) => {
+        const StatusIcon = getStatusIcon(
+          context.getValue(),
+          context.row.original.isNoisy
+        );
+        const colorClass =
+          getStatusColor(context.getValue()) === "red"
+            ? "text-red-500"
+            : getStatusColor(context.getValue()) === "green"
+              ? "text-green-500"
+              : getStatusColor(context.getValue()) === "purple"
+                ? "text-purple-500"
+                : "text-gray-500";
+        return (
+          <div
+            className="flex items-center justify-center"
+            title={context.getValue()}
+          >
+            <StatusIcon className={`!p-0 h-8 w-8 size-5 ${colorClass}`} />
+          </div>
+        );
+      },
       meta: {
         tdClassName: "!p-0 w-4 sm:w-8 !box-border", // Same styling as source
         thClassName: "!p-0 w-4 sm:w-8 !box-border",

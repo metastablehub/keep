@@ -5,15 +5,7 @@ import { useRouter } from "next/navigation";
 import WorkflowMenu from "./workflow-menu";
 import { KeepLoader } from "@/shared/ui";
 import { Trigger, Workflow } from "@/shared/api/workflows";
-import {
-  Button,
-  Card,
-  Icon,
-  ListItem,
-  List,
-  Badge,
-  Title,
-} from "@tremor/react";
+import { Button, Card, Badge } from "@/components/tremor-raw";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 import { formatDistanceToNowStrict } from "date-fns";
 import TimeAgo, { Formatter, Suffix, Unit } from "react-timeago";
@@ -31,11 +23,11 @@ import "./workflow-tile.css";
 
 function TriggerTile({ trigger }: { trigger: Trigger }) {
   return (
-    <ListItem>
+    <li className="flex items-center gap-2 py-2">
       <WorkflowTriggerBadge trigger={trigger} />
       {trigger.type === "manual" && (
         <span>
-          <Icon icon={CheckCircleIcon} color="green" className="p-0" />
+          <CheckCircleIcon className="size-5 text-green-500" />
         </span>
       )}
       {trigger.type === "interval" && <span>{trigger.value} seconds</span>}
@@ -50,7 +42,7 @@ function TriggerTile({ trigger }: { trigger: Trigger }) {
             ))}
         </span>
       )}
-    </ListItem>
+    </li>
   );
 }
 
@@ -151,16 +143,16 @@ function WorkflowTile({ workflow }: { workflow: Workflow }) {
   function renderValidationBadge() {
     if (validationResult.success) {
       return (
-        <Badge color="green" size="xs">
+        <Badge variant="success" size="xs">
           Valid YAML
         </Badge>
       );
     }
     return (
       <Badge
-        color="yellow"
+        variant="warning"
         size="xs"
-        tooltip={validationResult.error.issues
+        title={validationResult.error.issues
           .map((issue) => `${issue.path}: ${issue.message}`)
           .join("\n")}
       >
@@ -190,17 +182,17 @@ function WorkflowTile({ workflow }: { workflow: Workflow }) {
         >
           <div className="absolute top-0 right-0 mt-2 mr-2 mb-2 flex items-center flex-wrap">
             {workflow.provisioned && (
-              <Badge color="orange" size="xs" className="mr-2 mb-2">
+              <Badge variant="warning" size="xs" className="mr-2 mb-2">
                 Provisioned
               </Badge>
             )}
             {workflow.alertRule && (
-              <Badge color="orange" size="xs" className="mr-2 mb-2">
+              <Badge variant="warning" size="xs" className="mr-2 mb-2">
                 Alert Rule
               </Badge>
             )}
             {workflow.disabled && (
-              <Badge color="slate" size="xs" className="mr-2 mb-2">
+              <Badge variant="neutral" size="xs" className="mr-2 mb-2">
                 Disabled
               </Badge>
             )}
@@ -271,23 +263,24 @@ function WorkflowTile({ workflow }: { workflow: Workflow }) {
           setOpenTriggerModal(false);
         }}
       >
-        <Title>Triggers</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+          Triggers
+        </h3>
         <div>
           {workflow.triggers.length > 0 ? (
-            <List>
+            <ul className="divide-y divide-gray-200 dark:divide-gray-800">
               {workflow.triggers.map((trigger, index) => (
                 <TriggerTile key={index} trigger={trigger} />
               ))}
-            </List>
+            </ul>
           ) : (
-            <p className="text-xs text-center mx-4 mt-5 text-tremor-content dark:text-dark-tremor-content">
+            <p className="text-xs text-center mx-4 mt-5 text-gray-700 dark:text-gray-300">
               This workflow does not have any triggers.
             </p>
           )}
         </div>
         <div className="mt-2.5">
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             onClick={() => setOpenTriggerModal(false)}

@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import { capitalize } from "@/utils/helpers";
 import { Severity } from "@/entities/incidents/model/models";
 import { getIncidentSeverityIconAndColor } from "@/entities/incidents/lib/utils";
-import { Icon } from "@tremor/react";
 
 const customClassNames: ClassNamesConfig<any, false, any> = {
   container: () => "inline-flex",
@@ -48,12 +47,19 @@ export function IncidentSeveritySelect({ value, onChange, className }: Props) {
           value: severity,
           label: (
             <div className="flex items-center">
-              <Icon
-                icon={icon}
-                tooltip={capitalize(severity)}
-                color={color}
-                className="w-4 h-4 mr-2"
-              />
+              {React.createElement(icon, {
+                title: capitalize(severity),
+                className:
+                  color === "red"
+                    ? "w-4 h-4 mr-2 text-red-500"
+                    : color === "orange"
+                      ? "w-4 h-4 mr-2 text-orange-500"
+                      : color === "yellow"
+                        ? "w-4 h-4 mr-2 text-yellow-500"
+                        : color === "green"
+                          ? "w-4 h-4 mr-2 text-green-500"
+                          : "w-4 h-4 mr-2 text-blue-500",
+              })}
               <span>{capitalize(severity)}</span>
             </div>
           ),

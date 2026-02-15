@@ -1,12 +1,12 @@
 "use client";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import CreateOrEditMapping from "./create-or-edit-mapping";
 import { useMappings } from "utils/hooks/useMappingRules";
 import RulesTable from "./rules-table";
 import Loading from "@/app/(keep)/loading";
 import { MappingRule } from "./models";
 import React, { useEffect, useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { EmptyStateCard, PageSubtitle, PageTitle } from "@/shared/ui";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { Mapping as MappingIcon } from "components/icons";
@@ -46,7 +46,7 @@ export default function Mapping() {
         </div>
         <div>
           <Button
-            color="orange"
+            color="blue"
             size="md"
             type="submit"
             onClick={() => setIsSidePanelOpen(true)}
@@ -88,7 +88,7 @@ export default function Mapping() {
               description="Create a new mapping rule using the mapping rules wizard"
             >
               <Button
-                color="orange"
+                color="blue"
                 size="md"
                 type="submit"
                 onClick={() => setIsSidePanelOpen(true)}

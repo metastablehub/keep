@@ -1,26 +1,38 @@
+import React from "react";
 import {
-  TextInput as TremorTextInput,
-  type TextInputProps,
-} from "@tremor/react";
-import { forwardRef } from "react";
-import { cn } from "utils/helpers";
+  Input as TremorRawInput,
+  type InputProps as TremorRawInputProps,
+} from "@/components/tremor-raw";
+import { cx } from "@/shared/lib/utils";
 
-const TextInput = forwardRef(
-  (
-    { className, ...props }: TextInputProps,
-    ref: React.Ref<HTMLInputElement>
-  ) => {
+interface TextInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  error?: boolean;
+  errorMessage?: string;
+  icon?: React.ElementType;
+}
+
+const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
+  ({ error, errorMessage, icon: Icon, className, ...props }, ref) => {
     return (
-      <TremorTextInput
-        ref={ref}
-        className={cn(
-          "[&>input:not([disabled])]:placeholder:text-gray-400 [&>input:disabled]:text-gray-500",
-          className
+      <div className="w-full">
+        <TremorRawInput
+          ref={ref}
+          hasError={error}
+          className={cx(
+            "placeholder:text-gray-400 dark:placeholder:text-gray-500",
+            className
+          )}
+          {...props}
+        />
+        {error && errorMessage && (
+          <p className="mt-1 text-sm text-red-500">{errorMessage}</p>
         )}
-        {...props}
-      />
+      </div>
     );
   }
 );
+
 TextInput.displayName = "TextInput";
+
 export { TextInput };
+export type { TextInputProps };

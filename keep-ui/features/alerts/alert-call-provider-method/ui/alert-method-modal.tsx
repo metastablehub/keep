@@ -9,12 +9,15 @@ import { toast } from "react-toastify";
 import Loading from "@/app/(keep)/loading";
 import {
   Button,
-  TextInput,
-  Text,
   Select,
   SelectItem,
-  DatePicker,
-} from "@tremor/react";
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+/* TODO: DatePicker - migrate to alternative */
+import { DatePicker } from "@tremor/react";
 import AlertMethodResultsTable from "@/features/alerts/alert-call-provider-method/ui/alert-method-results-table";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -108,20 +111,25 @@ export function AlertMethodModal({
 
     return (
       <div key={param.name} className="mb-2.5">
-        <Text className="capitalize mb-1">
+        <p className="text-sm text-gray-500 dark:text-gray-500 capitalize mb-1">
           {param.name.replaceAll("_", " ")}
           {param.mandatory ? (
             <span className="text-red-500 font-bold">*</span>
           ) : (
             <></>
           )}
-        </Text>
+        </p>
         {param.type.toLowerCase() === "literal" && (
           <Select
+            value={inputParameters[param.name]}
             onValueChange={(value: string) =>
               validateAndSetParams(param.name, value, param.mandatory)
             }
           >
+            <SelectTrigger>
+              <SelectValue placeholder={param.default ?? ""} />
+            </SelectTrigger>
+            <SelectContent>
             {param.expected_values!.map((value) => {
               return (
                 <SelectItem key={value} value={value}>
@@ -129,6 +137,7 @@ export function AlertMethodModal({
                 </SelectItem>
               );
             })}
+            </SelectContent>
           </Select>
         )}
         {param.type.toLowerCase() === "str" && (
@@ -136,8 +145,8 @@ export function AlertMethodModal({
             required={param.mandatory}
             placeholder={param.default ?? ""}
             value={inputParameters[param.name]}
-            onValueChange={(value: string) =>
-              validateAndSetParams(param.name, value, param.mandatory)
+            onChange={(e) =>
+              validateAndSetParams(param.name, e.target.value, param.mandatory)
             }
           />
         )}
@@ -220,7 +229,6 @@ export function AlertMethodModal({
           })}
           <Button
             type="submit"
-            color="orange"
             onClick={() => invokeMethod(provider, method, inputParameters)}
             disabled={!isInvokeEnabled()}
           >

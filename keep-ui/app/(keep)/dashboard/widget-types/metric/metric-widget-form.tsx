@@ -1,4 +1,10 @@
-import { Select, SelectItem, Subtitle } from "@tremor/react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
 import { useEffect } from "react";
 import { Controller, get, useForm, useWatch } from "react-hook-form";
 import { MetricsWidget } from "@/utils/hooks/useDashboardMetricWidgets";
@@ -52,22 +58,26 @@ export const MetricWidgetForm: React.FC<MetricWidgetFormProps> = ({
 
   return (
     <div className="mb-4 mt-2">
-      <Subtitle>Widget</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Widget</p>
       <Controller
         name="selectedMetricWidget"
         control={control}
         render={({ field }) => (
           <Select
-            {...field}
-            placeholder="Select a metric widget"
-            error={!!get(errors, "selectedMetricWidget.message")}
-            errorMessage={get(errors, "selectedMetricWidget.message")}
+            value={field.value}
+            onValueChange={field.onChange}
+            disabled={field.disabled}
           >
+            <SelectTrigger hasError={!!get(errors, "selectedMetricWidget.message")}>
+              <SelectValue placeholder="Select a metric widget" />
+            </SelectTrigger>
+            <SelectContent>
             {metricWidgets.map((widget) => (
               <SelectItem key={widget.id} value={widget.id}>
                 {widget.name}
               </SelectItem>
             ))}
+            </SelectContent>
           </Select>
         )}
       />

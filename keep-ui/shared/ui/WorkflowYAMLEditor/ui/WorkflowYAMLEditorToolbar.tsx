@@ -1,5 +1,5 @@
 import { Check, Copy, Download } from "lucide-react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useState, useEffect, useRef } from "react";
 import clsx from "clsx";
 
@@ -47,7 +47,6 @@ export function WorkflowYAMLEditorToolbar({
   return (
     <div className={clsx("absolute top-2 right-6 z-10 flex gap-2", className)}>
       <Button
-        color="orange"
         size="sm"
         className="h-8 px-2 bg-white"
         onClick={handleCopy}
@@ -62,7 +61,6 @@ export function WorkflowYAMLEditorToolbar({
         )}
       </Button>
       <Button
-        color="orange"
         size="sm"
         className="h-8 px-2 bg-white"
         onClick={onDownload}
@@ -74,7 +72,6 @@ export function WorkflowYAMLEditorToolbar({
       </Button>
       {!readOnly && onSave ? (
         <Button
-          color="orange"
           size="sm"
           className="h-8 px-2"
           onClick={onSave}

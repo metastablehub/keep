@@ -24,7 +24,9 @@ import {
   reconnectEdge,
 } from "@xyflow/react";
 import { ServiceNode } from "./service-node";
-import { Button, Card, MultiSelect, MultiSelectItem } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
 import {
   ArrowUpRightIcon,
   ArrowDownTrayIcon,
@@ -602,11 +604,10 @@ export function TopologyMap({
           <div className="flex gap-2">
             <Button
               onClick={() => setIsSidePanelOpen(true)}
-              color="orange"
               variant="primary"
               size="md"
-              icon={PlusIcon}
             >
+              <PlusIcon className="size-4 mr-2" aria-hidden="true" />
               Add Node
             </Button>
             <DropdownMenu.Menu icon={EllipsisHorizontalIcon} label="">
@@ -690,7 +691,6 @@ export function TopologyMap({
                     >
                       <div className="flex gap-2">
                         <Button
-                          color="orange"
                           variant="secondary"
                           size="md"
                           onClick={handleImportTopology}
@@ -698,7 +698,6 @@ export function TopologyMap({
                           Import
                         </Button>
                         <Button
-                          color="orange"
                           variant="primary"
                           size="md"
                           onClick={() =>

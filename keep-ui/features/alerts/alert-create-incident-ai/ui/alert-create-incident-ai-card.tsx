@@ -2,9 +2,6 @@ import React, { useState, useEffect } from "react";
 import {
   Badge,
   Card,
-  Subtitle,
-  Title,
-  Text,
   Table,
   TableHead,
   TableRow,
@@ -12,9 +9,9 @@ import {
   TableBody,
   TableCell,
   Button,
-  TextInput,
-  Textarea,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Textarea } from "@/components/ui/Textarea";
 import { useDroppable } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -207,22 +204,22 @@ const IncidentCard: React.FC<IncidentCardProps> = ({
         <div className="mt-12">{editableFields.map(renderEditableField)}</div>
       ) : (
         <>
-          <Title>{editedIncident.name || "Unnamed Incident"}</Title>
-          <Subtitle className="mt-2">Description</Subtitle>
-          <Text className="mt-2">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">{editedIncident.name || "Unnamed Incident"}</h3>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">Description</p>
+          <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
             <FormattedContent
               content={editedIncident.description || "No description"}
               format={editedIncident.description_format}
             />
-          </Text>
-          <Subtitle className="mt-2">Severity</Subtitle>
-          <Badge color="orange">{editedIncident.severity || "N/A"}</Badge>
-          <Subtitle className="mt-2">Confidence Score</Subtitle>
-          <Text>{editedIncident.confidence_score || "N/A"}</Text>
-          <Subtitle className="mt-2">Confidence Explanation</Subtitle>
-          <Text>
+          </p>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">Severity</p>
+          <Badge variant="warning">{editedIncident.severity || "N/A"}</Badge>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">Confidence Score</p>
+          <p className="text-sm text-gray-500 dark:text-gray-500">{editedIncident.confidence_score || "N/A"}</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">Confidence Explanation</p>
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             {editedIncident.confidence_explanation || "No explanation"}
-          </Text>
+          </p>
         </>
       )}
       <DroppableContainer id={index.toString()}>

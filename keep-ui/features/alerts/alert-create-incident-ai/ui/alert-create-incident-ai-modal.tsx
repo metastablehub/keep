@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Modal from "@/components/ui/Modal";
-import { Callout, Button, Title, Card } from "@tremor/react";
+import { Callout, Button, Card } from "@/components/tremor-raw";
 import { toast } from "react-toastify";
 import Loading from "@/app/(keep)/loading";
 import { AlertDto } from "@/entities/alerts/model";
@@ -335,7 +335,7 @@ export const CreateIncidentWithAIModal = ({
             <div className="space-y-6">
               <Callout
                 title="Help the AI out by adjusting the incident groupings"
-                color="orange"
+                color="blue"
               >
                 - Drag and drop alerts between incidents to adjust the incidents
                 and improve the AI&apos;s algorithm.
@@ -361,7 +361,7 @@ export const CreateIncidentWithAIModal = ({
               ))}
               <Button
                 className="w-full"
-                color="orange"
+                color="blue"
                 onClick={handleCreateIncidents}
               >
                 Create Incidents
@@ -396,13 +396,13 @@ export const CreateIncidentWithAIModal = ({
           </DndContext>
         ) : (
           <Card className="flex flex-col items-center h-[400px] p-8">
-            <Title className="text-2xl">Create New Incident with AI</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-2xl">Create New Incident with AI</h3>
             <div className="flex-1" />
             <div className="w-full flex flex-col items-center">
               {alerts.length > 50 ? (
                 <Callout
                   title="Alert Limit"
-                  color="orange"
+                  color="blue"
                   className="w-full mb-4"
                 >
                   You have selected {alerts.length} alerts. Keep currently
@@ -428,7 +428,7 @@ export const CreateIncidentWithAIModal = ({
             <div className="flex-1" />
             <Button
               className="w-full"
-              color="orange"
+              color="blue"
               onClick={createIncidentWithAI}
             >
               Generate incident suggestions with AI

@@ -3,7 +3,7 @@ import { FieldHeader } from "@/shared/ui";
 
 export function IncidentOverviewSkeleton() {
   return (
-    <div className="flex gap-6 items-start w-full pb-4 text-tremor-default">
+    <div className="flex gap-6 items-start w-full pb-4 text-sm">
       <div className="basis-2/3 grow">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           <div className="max-w-2xl">

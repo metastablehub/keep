@@ -7,8 +7,7 @@ import {
   TableBody,
   TableCell,
   Badge,
-  Text,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 
 interface PermissionsTableProps {
   resources: any[];
@@ -24,7 +23,7 @@ export function PermissionsTable({
   return (
     <Table className="h-full">
       <TableHead>
-        <TableRow className="border-b border-tremor-border dark:border-dark-tremor-border">
+        <TableRow className="border-b border-gray-200 dark:border-gray-800">
           <TableHeaderCell className="w-8/24">Resource Name</TableHeaderCell>
           <TableHeaderCell className="w-4/24">Resource Type</TableHeaderCell>
           <TableHeaderCell className="w-12/24">Assigned To</TableHeaderCell>
@@ -41,10 +40,10 @@ export function PermissionsTable({
             onClick={() => !isDisabled && onRowClick(resource)}
           >
             <TableCell className="w-8/24">
-              <Text className="truncate">{resource.name}</Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500 truncate">{resource.name}</p>
             </TableCell>
             <TableCell className="w-4/24">
-              <Badge color="orange" className="text-xs">
+              <Badge className="text-xs">
                 {resource.type}
               </Badge>
             </TableCell>
@@ -58,19 +57,19 @@ export function PermissionsTable({
                         const [type, ...rest] = assignment.split("_");
                         const displayId = rest.join("_");
                         return (
-                          <Badge key={index} color="orange" className="text-xs">
+                          <Badge key={index} color="blue" className="text-xs">
                             {`${displayId} (${type})`}
                           </Badge>
                         );
                       })}
                     {resource.assignments.length > 5 && (
-                      <Badge color="orange" className="text-xs">
+                      <Badge className="text-xs">
                         +{resource.assignments.length - 5} more
                       </Badge>
                     )}
                   </>
                 ) : (
-                  <Text className="text-gray-500 text-sm">No assignments</Text>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">No assignments</p>
                 )}
               </div>
             </TableCell>

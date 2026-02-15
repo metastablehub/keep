@@ -1,5 +1,5 @@
 import Modal from "@/components/ui/Modal";
-import { Button, Divider, Title } from "@tremor/react";
+import { Button, Divider } from "@/components/tremor-raw";
 import { CreateOrUpdateIncidentForm } from "features/incidents/create-or-update-incident";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -106,11 +106,11 @@ export const AlertAssociateIncidentModal = ({
     if (!incidents || incidents.items.length === 0) {
       return (
         <div className="flex flex-col">
-          <Title className="text-md text-gray-500 my-4">No incidents yet</Title>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-md text-gray-500 my-4">No incidents yet</h3>
 
           <Button
             className="flex-1"
-            color="orange"
+            color="blue"
             onClick={showCreateIncidentForm}
           >
             Create a new incident
@@ -148,7 +148,7 @@ export const AlertAssociateIncidentModal = ({
         <div className="flex items-center justify-between gap-6">
           <Button
             className="flex-1"
-            color="orange"
+            color="blue"
             onClick={handleAssociateAlerts}
             disabled={!selectedIncidentInstance}
           >
@@ -157,7 +157,7 @@ export const AlertAssociateIncidentModal = ({
 
           <Button
             className="flex-1"
-            color="orange"
+            color="blue"
             variant="secondary"
             onClick={showCreateIncidentForm}
           >

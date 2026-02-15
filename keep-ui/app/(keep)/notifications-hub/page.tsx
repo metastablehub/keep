@@ -1,4 +1,4 @@
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 
 export default function Page() {
   return (

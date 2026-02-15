@@ -1,6 +1,5 @@
 import React, { Fragment } from "react";
 import { Menu, Transition } from "@headlessui/react";
-import { Icon } from "@tremor/react";
 import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { Bars3Icon } from "@heroicons/react/20/solid";
 import { FiSave } from "react-icons/fi";
@@ -28,11 +27,8 @@ const MenuButton: React.FC<MenuButtonProps> = ({
             className="inline-flex w-full justify-center rounded-md text-sm mt-2"
             onClick={stopPropagation}
           >
-            <Icon
-              size="sm"
-              icon={Bars3Icon}
-              className="hover:bg-gray-100 w-8 h-8"
-              color="gray"
+            <Bars3Icon
+              className="hover:bg-gray-100 w-8 h-8 size-5 text-gray-500"
             />
           </Menu.Button>
         </div>

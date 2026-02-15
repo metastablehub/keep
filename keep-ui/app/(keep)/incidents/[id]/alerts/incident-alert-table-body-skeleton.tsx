@@ -1,6 +1,6 @@
 "use client";
 
-import { TableBody, TableCell, TableRow } from "@tremor/react";
+import { TableBody, TableCell, TableRow } from "@/components/tremor-raw";
 import type { Table as ReactTable } from "@tanstack/react-table";
 import { AlertDto } from "@/entities/alerts/model";
 import { getCommonPinningStylesAndClassNames } from "@/shared/ui";

@@ -1,5 +1,5 @@
 import { useWorkflowStore } from "@/entities/workflows";
-import { Switch } from "@tremor/react";
+import { Switch } from "@/components/tremor-raw";
 import { showErrorToast } from "@/shared/ui";
 
 export function WorkflowEnabledSwitch() {
@@ -20,11 +20,11 @@ export function WorkflowEnabledSwitch() {
     tooltip = "The workflow is disabled";
   }
   return (
-    <div className="flex items-center gap-2 px-2">
+    <div className="flex items-center gap-2 px-2" title={tooltip}>
       <Switch
         id="workflow-enabled-switch"
         checked={isEnabled}
-        onChange={(flag) => {
+        onCheckedChange={(flag) => {
           if (!isValid) {
             showErrorToast(
               new Error("Fix the errors in the workflow before enabling it")
@@ -36,7 +36,6 @@ export function WorkflowEnabledSwitch() {
           });
           triggerSave();
         }}
-        tooltip={tooltip}
         disabled={!isValid}
       />
       <label className="text-sm" htmlFor="workflow-enabled-switch">

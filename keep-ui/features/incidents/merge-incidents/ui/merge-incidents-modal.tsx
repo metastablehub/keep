@@ -1,4 +1,4 @@
-import { Button, Title, Subtitle } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
 import type { IncidentDto } from "@/entities/incidents/model";
 import { useIncidentActions, Status } from "@/entities/incidents/model";
@@ -59,12 +59,12 @@ export function MergeIncidentsModal({
     <Modal onClose={handleClose} isOpen={true}>
       <div className="flex flex-col gap-5">
         <div>
-          <Title>Merge Incidents</Title>
-          <Subtitle>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Merge Incidents</h3>
+          <p className="text-gray-500 dark:text-gray-400">
             Alerts from the following incidents will be moved into the
             destination incident and the source incidents would be marked as{" "}
             <b>Merged</b>
-          </Subtitle>
+          </p>
         </div>
         <div>
           <div className="mb-1">
@@ -95,12 +95,11 @@ export function MergeIncidentsModal({
         </div>
       </div>
       <div className="flex justify-end mt-4 gap-2">
-        <Button onClick={handleClose} color="orange" variant="secondary">
+        <Button onClick={handleClose}  variant="secondary">
           Cancel
         </Button>
         <Button
           onClick={handleMerge}
-          color="orange"
           disabled={Object.values(errors).length != 0}
         >
           Confirm merge

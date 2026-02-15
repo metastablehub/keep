@@ -8,7 +8,6 @@ import { AuthType } from "@/utils/authenticationType";
 import Link from "next/link";
 import { VscDebugDisconnect } from "react-icons/vsc";
 import { useFloating } from "@floating-ui/react";
-import { Subtitle } from "@tremor/react";
 import UserAvatar from "./UserAvatar";
 import { useSignOut } from "@/shared/lib/hooks/useSignOut";
 import { FaSlack } from "react-icons/fa";
@@ -41,7 +40,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
       <Menu.Button className="flex items-center justify-between w-full text-sm pl-2.5 pr-2 py-1 text-gray-700 hover:bg-stone-200/50 font-medium rounded-lg hover:text-orange-400 focus:ring focus:ring-orange-300 group capitalize">
         <span className="space-x-3 flex items-center w-full">
           <UserAvatar image={image} name={name ?? email} />{" "}
-          <Subtitle className="truncate">{name ?? email}</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400 truncate">{name ?? email}</p>
         </span>
       </Menu.Button>
 
@@ -94,7 +93,7 @@ export const UserInfo = ({ session }: UserInfoProps) => {
       <ul className="space-y-2 p-2">
         <li>
           <LinkWithIcon href="/providers" icon={VscDebugDisconnect}>
-            <Subtitle className="text-xs">Providers</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400 text-xs">Providers</p>
           </LinkWithIcon>
         </li>
         <li className="flex text-xs items-center gap-2">

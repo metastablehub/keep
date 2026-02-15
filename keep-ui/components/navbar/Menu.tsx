@@ -2,7 +2,6 @@
 
 import { ReactNode, useEffect } from "react";
 import { Popover } from "@headlessui/react";
-import { Icon } from "@tremor/react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { usePathname } from "next/navigation";
 import { useLocalStorage } from "utils/hooks/useLocalStorage";
@@ -51,7 +50,7 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
         <>
           <div className="p-3 w-full block lg:hidden">
             <Popover.Button className="p-1 hover:bg-stone-200/50 font-medium rounded-lg hover:text-orange-400 focus:ring focus:ring-orange-300">
-              <Icon icon={AiOutlineMenu} color="orange" />
+              <AiOutlineMenu className="size-5 text-orange-500" />
             </Popover.Button>
           </div>
 
@@ -72,7 +71,7 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
           >
             <div className="p-3 fixed top-0 right-0 ">
               <Popover.Button className="p-1 hover:bg-stone-200/50 font-medium rounded-lg hover:text-orange-400 focus:ring focus:ring-orange-300">
-                <Icon icon={AiOutlineClose} color="orange" />
+                <AiOutlineClose className="size-5 text-orange-500" />
               </Popover.Button>
             </div>
 

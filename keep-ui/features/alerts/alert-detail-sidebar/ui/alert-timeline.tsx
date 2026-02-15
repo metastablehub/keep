@@ -1,5 +1,5 @@
 import React from "react";
-import { Subtitle, Button, Card, Title } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
 import { Chrono } from "react-chrono";
 import { ArrowPathIcon } from "@heroicons/react/24/outline";
 import { AlertDto, AuditEvent } from "@/entities/alerts/model";
@@ -62,12 +62,12 @@ export const AlertTimeline: React.FC<AlertTimelineProps> = ({
         </span>
       )}
       <div className="flex flex-col justify-center flex-grow overflow-hidden">
-        <Subtitle className="text-sm text-orange-500 font-semibold whitespace-normal overflow-wrap-break-word">
+        <p className="text-gray-500 dark:text-gray-400 text-sm text-orange-500 font-semibold whitespace-normal overflow-wrap-break-word">
           {entry.action.toLowerCase()}
-        </Subtitle>
-        <Subtitle className="text-xs whitespace-normal overflow-wrap-break-word">
+        </p>
+        <p className="text-gray-500 dark:text-gray-400 text-xs whitespace-normal overflow-wrap-break-word">
           {entry.description.toLowerCase()}
-        </Subtitle>
+        </p>
       </div>
     </div>
   ));
@@ -75,13 +75,12 @@ export const AlertTimeline: React.FC<AlertTimelineProps> = ({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between items-center">
-        <Title>Timeline</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Timeline</h3>
         <Button
           icon={ArrowPathIcon}
-          color="orange"
           size="xs"
           disabled={isLoading}
-          loading={isLoading}
+          isLoading={isLoading}
           onClick={onRefresh}
           title="Refresh"
         />

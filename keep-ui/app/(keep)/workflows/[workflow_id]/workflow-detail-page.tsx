@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Card,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanel,
-  TabPanels,
-} from "@tremor/react";
+import { Card, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/tremor-raw";
 import React, { useState, useEffect } from "react";
 import {
   ArrowUpRightIcon,
@@ -91,27 +84,41 @@ export default function WorkflowDetailPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <TabGroup index={tabIndex} onIndexChange={handleTabChange}>
-        <TabList>
-          <Tab icon={AiOutlineSwap}>Overview</Tab>
-          <Tab icon={WrenchIcon}>
+      <Tabs
+        value={String(tabIndex)}
+        onValueChange={(v) => handleTabChange(Number(v))}
+      >
+        <TabsList>
+          <TabsTrigger value="0" className="flex items-center gap-2">
+            <AiOutlineSwap className="size-5" />
+            Overview
+          </TabsTrigger>
+          <TabsTrigger value="1" className="flex items-center gap-2">
+            <WrenchIcon className="size-5" />
             <div className="flex items-center gap-2">
               Builder{" "}
               {isUIBuilderUnsaved ? (
                 <div className="inline-block text-xs size-1.5 rounded-full bg-yellow-500" />
               ) : null}
             </div>
-          </Tab>
-          <Tab icon={CodeBracketIcon}>
+          </TabsTrigger>
+          <TabsTrigger value="2" className="flex items-center gap-2">
+            <CodeBracketIcon className="size-5" />
             <div className="flex items-center gap-2">
               YAML Definition{" "}
               {isYamlEditorUnsaved ? (
                 <div className="inline-block text-xs size-1.5 rounded-full bg-yellow-500" />
               ) : null}
             </div>
-          </Tab>
-          <Tab icon={PiClockCounterClockwise}>Versions</Tab>
-          <Tab icon={KeyIcon}>Secrets</Tab>
+          </TabsTrigger>
+          <TabsTrigger value="3" className="flex items-center gap-2">
+            <PiClockCounterClockwise className="size-5" />
+            Versions
+          </TabsTrigger>
+          <TabsTrigger value="4" className="flex items-center gap-2">
+            <KeyIcon className="size-5" />
+            Secrets
+          </TabsTrigger>
           <TabNavigationLink
             href="https://www.youtube.com/@keepalerting"
             icon={ArrowUpRightIcon}
@@ -126,52 +133,50 @@ export default function WorkflowDetailPage({
           >
             Documentation
           </TabNavigationLink>
-        </TabList>
-        <TabPanels>
-          <TabPanel id="overview">
-            <WorkflowOverview
-              workflow={workflow ?? null}
-              workflow_id={params.workflow_id}
-            />
-          </TabPanel>
-          <TabPanel id="builder">
-            {!workflow ? (
-              <Skeleton className="w-full h-full" />
-            ) : (
-              <Card className="h-[calc(100vh-12rem)] p-0 overflow-hidden">
-                <WorkflowBuilderWidget
-                  workflowRaw={workflow.workflow_raw}
-                  workflowId={workflow.id}
-                />
-              </Card>
-            )}
-          </TabPanel>
-          <TabPanel id="yaml">
-            {!workflow || !workflow.workflow_raw ? (
-              <Skeleton className="w-full h-full" />
-            ) : (
-              <Card className="h-[calc(100vh-12rem)] p-0">
-                <WorkflowYAMLEditorStandalone
-                  workflowId={workflow.id}
-                  yamlString={getOrderedWorkflowYamlString(
-                    workflow.workflow_raw
-                  )}
-                  data-testid="wf-detail-yaml-editor"
-                />
-              </Card>
-            )}
-          </TabPanel>
-          <TabPanel id="versions">
-            <WorkflowVersions
-              workflowId={params.workflow_id}
-              currentRevision={workflow?.revision ?? null}
-            />
-          </TabPanel>
-          <TabPanel id="secrets">
-            <WorkflowSecrets workflowId={params.workflow_id} />
-          </TabPanel>
-        </TabPanels>
-      </TabGroup>
+        </TabsList>
+        <TabsContent value="0">
+          <WorkflowOverview
+            workflow={workflow ?? null}
+            workflow_id={params.workflow_id}
+          />
+        </TabsContent>
+        <TabsContent value="1">
+          {!workflow ? (
+            <Skeleton className="w-full h-full" />
+          ) : (
+            <Card className="h-[calc(100vh-12rem)] p-0 overflow-hidden">
+              <WorkflowBuilderWidget
+                workflowRaw={workflow.workflow_raw}
+                workflowId={workflow.id}
+              />
+            </Card>
+          )}
+        </TabsContent>
+        <TabsContent value="2">
+          {!workflow || !workflow.workflow_raw ? (
+            <Skeleton className="w-full h-full" />
+          ) : (
+            <Card className="h-[calc(100vh-12rem)] p-0">
+              <WorkflowYAMLEditorStandalone
+                workflowId={workflow.id}
+                yamlString={getOrderedWorkflowYamlString(
+                  workflow.workflow_raw
+                )}
+                data-testid="wf-detail-yaml-editor"
+              />
+            </Card>
+          )}
+        </TabsContent>
+        <TabsContent value="3">
+          <WorkflowVersions
+            workflowId={params.workflow_id}
+            currentRevision={workflow?.revision ?? null}
+          />
+        </TabsContent>
+        <TabsContent value="4">
+          <WorkflowSecrets workflowId={params.workflow_id} />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

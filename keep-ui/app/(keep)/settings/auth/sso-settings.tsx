@@ -2,8 +2,6 @@ import React from "react";
 import useSWR from "swr";
 import {
   Card,
-  Title,
-  Subtitle,
   Table,
   TableBody,
   TableCell,
@@ -11,7 +9,7 @@ import {
   TableHeaderCell,
   TableRow,
   Button,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import Loading from "@/app/(keep)/loading";
 import { useApi } from "@/shared/lib/hooks/useApi";
 
@@ -36,7 +34,7 @@ const SSOSettings = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <Title>SSO Settings</Title>
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">SSO Settings</h3>
       {supportsSSO && providers.length > 0 && (
         <Card className="mt-4 p-4">
           <Table>
@@ -64,7 +62,6 @@ const SSOSettings = () => {
                       Connect
                     </Button>
                     <Button
-                      color="orange"
                       onClick={() => {
                         /* Disconnect logic here */
                       }}

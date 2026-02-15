@@ -1,4 +1,5 @@
 import { useFacetPotentialFields } from "@/features/filter/hooks";
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
 import { MultiSelect, MultiSelectItem } from "@tremor/react";
 import React, { useEffect, useMemo, useState } from "react";
 import { defaultColumns } from "./constants";

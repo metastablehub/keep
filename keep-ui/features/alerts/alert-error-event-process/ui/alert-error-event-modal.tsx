@@ -3,15 +3,15 @@ import Modal from "@/components/ui/Modal";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
 import {
   Card,
-  Text,
-  Title,
-  Subtitle,
   Select,
+  SelectContent,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
   Badge,
   Callout,
   Button,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { DynamicImageProviderIcon } from "@/components/ui/DynamicProviderIcon";
 
 interface ErrorAlert {
@@ -100,10 +100,10 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      className="w-[80%] max-w-screen-2xl max-h-[80vh] transform overflow-auto ring-tremor bg-white p-6 text-left align-middle shadow-tremor transition-all rounded-xl"
+      className="w-[80%] max-w-screen-2xl max-h-[80vh] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
     >
       <div className="flex justify-between items-center mb-4">
-        <Title>Events failed to process ({errorAlerts?.length || 0})</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Events failed to process ({errorAlerts?.length || 0})</h3>
         <button onClick={onClose} className="text-gray-400 hover:text-gray-500">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -129,8 +129,11 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
               <Select
                 value={selectedAlertId}
                 onValueChange={handleAlertChange}
-                placeholder="Select an error alert"
               >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select an error alert" />
+                </SelectTrigger>
+                <SelectContent>
                 {errorAlerts.map((alert: ErrorAlert, index: number) => (
                   <SelectItem key={index} value={index.toString()}>
                     <div className="flex items-center">
@@ -150,12 +153,12 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
                     </div>
                   </SelectItem>
                 ))}
+                </SelectContent>
               </Select>
             </div>
             <div className="flex space-x-2">
               <Button
                 size="xs"
-                color="orange"
                 onClick={handleDismissSelected}
                 disabled={isDismissing || !selectedAlert}
               >
@@ -163,7 +166,6 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
               </Button>
               <Button
                 size="xs"
-                color="orange"
                 variant="secondary"
                 onClick={handleDismissAll}
                 disabled={isDismissing}
@@ -185,30 +187,30 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
                     />
                   </div>
                 )}
-                <Title>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
                   Error parsing event{" "}
                   {selectedAlert.provider_type
                     ? `from ${selectedAlert.provider_type}`
                     : ""}
-                </Title>
+                </h3>
               </div>
 
               <div className="mb-4">
-                <Subtitle>Timestamp</Subtitle>
-                <Badge color="orange">
+                <p className="text-gray-500 dark:text-gray-400">Timestamp</p>
+                <Badge variant="warning">
                   {formatDate(selectedAlert.timestamp)}
                 </Badge>
               </div>
 
               <div>
-                <Subtitle>Raw Event Data</Subtitle>
+                <p className="text-gray-500 dark:text-gray-400">Raw Event Data</p>
                 <pre className="mt-1 p-3 bg-gray-100 rounded-md text-xs overflow-x-auto whitespace-pre-wrap">
                   {JSON.stringify(selectedAlert.event, null, 2)}
                 </pre>
               </div>
 
               <div className="mb-4 mt-4">
-                <Subtitle>Stack Trace</Subtitle>
+                <p className="text-gray-500 dark:text-gray-400">Stack Trace</p>
                 <pre className="mt-1 p-3 bg-gray-100 rounded-md text-xs overflow-x-auto whitespace-pre-wrap">
                   {selectedAlert.error_message}
                 </pre>
@@ -217,7 +219,7 @@ export const AlertErrorEventModal: React.FC<AlertErrorEventModalProps> = ({
           )}
         </>
       ) : (
-        <Text className="text-center py-8">No error alerts found</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 text-center py-8">No error alerts found</p>
       )}
     </Modal>
   );

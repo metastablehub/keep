@@ -1,6 +1,5 @@
 "use client";
 
-import { Subtitle } from "@tremor/react";
 import { LinkWithIcon } from "components/LinkWithIcon";
 import { Session } from "next-auth";
 import { Disclosure } from "@headlessui/react";
@@ -40,9 +39,9 @@ export const IncidentsLinks = ({ session }: IncidentsLinksProps) => {
       <Disclosure.Button className="w-full flex justify-between items-center px-2">
         {({ open }) => (
           <>
-            <Subtitle className="text-xs ml-2 text-gray-900 font-medium uppercase">
+            <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
               INCIDENTS
-            </Subtitle>
+            </p>
             <IoChevronUp
               className={clsx({ "rotate-180": open }, "mr-2 text-slate-400")}
             />
@@ -58,7 +57,7 @@ export const IncidentsLinks = ({ session }: IncidentsLinksProps) => {
             count={incidents?.count}
             testId="incidents"
           >
-            <Subtitle className="text-xs">Incidents</Subtitle>
+            <p className="text-gray-500 dark:text-gray-400 text-xs">Incidents</p>
           </LinkWithIcon>
         </li>
       </Disclosure.Panel>

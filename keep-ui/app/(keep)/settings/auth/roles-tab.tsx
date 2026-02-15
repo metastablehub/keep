@@ -6,11 +6,10 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-  Text,
   Button,
   Badge,
-  TextInput,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { useState, useEffect, useMemo } from "react";
 import { useScopes } from "utils/hooks/useScopes";
 import { useRoles } from "utils/hooks/useRoles";
@@ -88,7 +87,6 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
         </div>
         <div className="flex space-x-2 items-center">
           <Button
-            color="orange"
             size="md"
             onClick={() => {
               setSelectedRole(null);
@@ -96,7 +94,7 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
             }}
             icon={MdAddModerator}
             disabled={!customRolesAllowed}
-            tooltip={
+            title={
               customRolesAllowed
                 ? undefined
                 : "This feature is not available in your authentication mode."
@@ -115,7 +113,7 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
       <Card className="overflow-auto p-0">
         <Table className="h-full">
           <TableHead>
-            <TableRow className="border-b border-tremor-border dark:border-dark-tremor-border">
+            <TableRow className="border-b border-gray-200 dark:border-gray-800">
               <TableHeaderCell className="w-4/24">Role Name</TableHeaderCell>
               <TableHeaderCell className="w-4/24">Description</TableHeaderCell>
               <TableHeaderCell className="w-15/24">Scopes</TableHeaderCell>
@@ -135,18 +133,16 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
                 >
                   <TableCell className="w-4/24">
                     <div className="flex items-center justify-between">
-                      <Text className="truncate">{role.name}</Text>
+                      <p className="text-sm text-gray-500 dark:text-gray-500 truncate">{role.name}</p>
                       <div className="flex items-center">
                         {role.predefined ? (
                           <Badge
-                            color="orange"
                             className="ml-2 w-24 text-center"
                           >
                             Predefined
                           </Badge>
                         ) : (
                           <Badge
-                            color="orange"
                             className="ml-2 w-24 text-center"
                           >
                             Custom
@@ -156,17 +152,17 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
                     </div>
                   </TableCell>
                   <TableCell className="w-4/24">
-                    <Text>{role.description}</Text>
+                    <p className="text-sm text-gray-500 dark:text-gray-500">{role.description}</p>
                   </TableCell>
                   <TableCell className="w-15/24">
                     <div className="flex flex-wrap gap-1">
                       {role.scopes.slice(0, 4).map((scope, index) => (
-                        <Badge key={index} color="orange" className="text-xs">
+                        <Badge key={index} className="text-xs">
                           {scope}
                         </Badge>
                       ))}
                       {role.scopes.length > 4 && (
-                        <Badge color="orange" className="text-xs">
+                        <Badge className="text-xs">
                           +{role.scopes.length - 4} more
                         </Badge>
                       )}
@@ -177,7 +173,6 @@ export default function RolesTab({ customRolesAllowed }: RolesTabProps) {
                       <Button
                         icon={TrashIcon}
                         variant="light"
-                        color="orange"
                         className="opacity-0 group-hover:opacity-100 transition-opacity"
                         onClick={(e) => handleDeleteRole(role.id, e)}
                       />

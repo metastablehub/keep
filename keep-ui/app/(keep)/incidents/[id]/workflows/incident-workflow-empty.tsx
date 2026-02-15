@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ManualRunWorkflowModal } from "@/features/workflows/manual-run-workflow";
 import type { IncidentDto } from "@/entities/incidents/model";
 import { EmptyStateCard } from "@/shared/ui";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { Workflows as WorkflowsIcon } from "components/icons";
 
 export function IncidentWorkflowsEmptyState({
@@ -25,7 +25,6 @@ export function IncidentWorkflowsEmptyState({
         description="No workflows have been executed for this incident yet."
       >
         <Button
-          color="orange"
           variant="primary"
           size="md"
           onClick={(e) => {

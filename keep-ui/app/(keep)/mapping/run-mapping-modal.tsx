@@ -4,11 +4,14 @@ import { showErrorToast } from "@/shared/ui";
 import {
   Button,
   Dialog,
-  DialogPanel,
+  DialogContent,
+  DialogTitle,
   Select,
+  SelectContent,
   SelectItem,
-  Title,
-} from "@tremor/react";
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
@@ -55,16 +58,19 @@ export default function RunMappingModal({ ruleId, isOpen, onClose }: Props) {
   };
 
   return (
-    <Dialog open={isOpen} onClose={clearAndClose} static={true}>
-      <DialogPanel>
-        <Title className="mb-1">Select alert to run mapping rule against</Title>
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) clearAndClose(); }}>
+      <DialogContent>
+        <DialogTitle className="mb-1">Select alert to run mapping rule against</DialogTitle>
 
         {alerts.length > 0 ? (
           <Select
             value={selectedAlertId}
             onValueChange={setSelectedAlertId}
-            placeholder="Select an alert..."
           >
+            <SelectTrigger>
+              <SelectValue placeholder="Select an alert..." />
+            </SelectTrigger>
+            <SelectContent>
             {alerts.map((alert) => (
               <SelectItem key={alert.event_id} value={alert.event_id}>
                 <div className="flex flex-col">
@@ -75,25 +81,25 @@ export default function RunMappingModal({ ruleId, isOpen, onClose }: Props) {
                 </div>
               </SelectItem>
             ))}
+            </SelectContent>
           </Select>
         ) : (
           <div>No alerts found</div>
         )}
 
         <div className="flex justify-end gap-2 mt-4">
-          <Button onClick={clearAndClose} color="orange" variant="secondary">
+          <Button onClick={clearAndClose} variant="secondary">
             Cancel
           </Button>
           <Button
             onClick={handleRun}
-            color="orange"
-            loading={isLoading}
+            isLoading={isLoading}
             disabled={!selectedAlertId}
           >
             Run
           </Button>
         </div>
-      </DialogPanel>
+      </DialogContent>
     </Dialog>
   );
 }

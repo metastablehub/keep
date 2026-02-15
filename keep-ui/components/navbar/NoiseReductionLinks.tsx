@@ -1,6 +1,5 @@
 "use client";
 
-import { Subtitle } from "@tremor/react";
 import { LinkWithIcon } from "components/LinkWithIcon";
 import { Mapping, Rules, Workflows, ExportIcon } from "components/icons";
 import { Session } from "next-auth";
@@ -79,9 +78,9 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           <>
             {tenantConfig && (
               <>
-                <Subtitle className="text-xs ml-2 text-gray-900 font-medium uppercase">
+                <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
                   NOISE REDUCTION
-                </Subtitle>
+                </p>
                 <IoChevronUp
                   className={clsx(
                     { "rotate-180": open },
@@ -109,7 +108,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={IoMdGitMerge}
               testId="deduplication"
             >
-              <Subtitle className="text-xs">Deduplication</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Deduplication</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -118,7 +117,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/rules" icon={Rules} testId="rules">
-              <Subtitle className="text-xs">Correlations</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Correlations</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -127,7 +126,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/workflows" icon={Workflows} testId="workflows">
-              <Subtitle className="text-xs">Workflows</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Workflows</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -145,7 +144,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               }
               testId="service-topology"
             >
-              <Subtitle className="text-xs">Service Topology</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Service Topology</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -154,7 +153,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/mapping" icon={Mapping} testId="mapping">
-              <Subtitle className="text-xs">Mapping</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Mapping</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -167,7 +166,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={ExportIcon}
               testId="extraction"
             >
-              <Subtitle className="text-xs">Extraction</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Extraction</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -180,7 +179,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={FaVolumeMute}
               testId="maintenance"
             >
-              <Subtitle className="text-xs">Maintenance Windows</Subtitle>
+              <p className="text-gray-500 dark:text-gray-400 text-xs">Maintenance Windows</p>
             </LinkWithIcon>
           </li>
         </TogglableLink>

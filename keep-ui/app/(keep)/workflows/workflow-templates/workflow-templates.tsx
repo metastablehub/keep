@@ -5,7 +5,7 @@ import { Pagination, PaginationState } from "@/features/filter/pagination";
 import { WorkflowTemplateCard } from "./workflow-template-card";
 import { ErrorComponent } from "@/shared/ui";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useQueryWorkflowTemplate } from "@/entities/workflows/lib/use-query-workflow-template";
 
 interface WorkflowTemplatesProps {}
@@ -61,16 +61,15 @@ export const WorkflowTemplates: React.FC<WorkflowTemplatesProps> = () => {
           <div className="flex flex-col justify-center items-center w-full">
             <div className="flex flex-col items-center justify-center max-w-md">
               <MagnifyingGlassIcon
-                className="mx-auto size-8 text-tremor-content-strong/80"
+                className="mx-auto size-8 text-gray-900/80 dark:text-gray-50/80"
                 aria-hidden={true}
               />
-              <p className="mt-2 text-xl font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">
+              <p className="mt-2 text-xl font-semibold text-gray-900 dark:text-gray-50">
                 No workflows to display matching your search
               </p>
             </div>
             <Button
               className="mt-4"
-              color="orange"
               variant="secondary"
               onClick={() => setSearchValue("")}
             >

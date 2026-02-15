@@ -3,7 +3,7 @@
 import { useWorkflowDetail } from "@/entities/workflows/model/useWorkflowDetail";
 import { Workflow } from "@/shared/api/workflows";
 import { useWorkflowRun } from "@/features/workflows/manual-run-workflow/model/useWorkflowRun";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import Skeleton from "react-loading-skeleton";
 
 export default function WorkflowDetailHeader({
@@ -51,9 +51,9 @@ export default function WorkflowDetailHeader({
             {workflow.name}
           </h1>
           {workflow.description && (
-            <Text className="line-clamp-5">
+            <p className="text-sm text-gray-500 dark:text-gray-500 line-clamp-5">
               <span data-testid="wf-description">{workflow.description}</span>
-            </Text>
+            </p>
           )}
         </div>
 
@@ -61,7 +61,6 @@ export default function WorkflowDetailHeader({
           {!!workflow && (
             <Button
               size="xs"
-              color="orange"
               disabled={isRunning || isRunButtonDisabled}
               className="p-2 px-4"
               onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
@@ -69,7 +68,7 @@ export default function WorkflowDetailHeader({
                 e.preventDefault();
                 handleRunClick?.();
               }}
-              tooltip={message}
+              title={message}
               data-testid="wf-run-now-button"
             >
               {isRunning ? "Running..." : "Run now"}

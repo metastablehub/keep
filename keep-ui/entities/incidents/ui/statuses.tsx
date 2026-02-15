@@ -1,11 +1,10 @@
 import { Status } from "@/entities/incidents/model";
-import { Icon, IconProps } from "@tremor/react";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
   PauseIcon,
 } from "@heroicons/react/24/outline";
-import {IoIosGitPullRequest, IoIosTrash} from "react-icons/io";
+import { IoIosGitPullRequest, IoIosTrash } from "react-icons/io";
 import React from "react";
 import { capitalize } from "@/utils/helpers";
 
@@ -18,60 +17,51 @@ export const STATUS_COLORS = {
 
 export const STATUS_ICONS = {
   [Status.Firing]: (
-    <Icon
-      icon={ExclamationCircleIcon}
-      tooltip={capitalize(Status.Firing)}
-      color="red"
-      className="w-4 h-4 mr-2"
+    <ExclamationCircleIcon
+      title={capitalize(Status.Firing)}
+      className="size-4 mr-2"
     />
   ),
   [Status.Resolved]: (
-    <Icon
-      icon={CheckCircleIcon}
-      tooltip={capitalize(Status.Resolved)}
-      color="green"
-      className="w-4 h-4 mr-2"
+    <CheckCircleIcon
+      title={capitalize(Status.Resolved)}
+      className="size-4 mr-2"
     />
   ),
   [Status.Acknowledged]: (
-    <Icon
-      icon={PauseIcon}
-      tooltip={capitalize(Status.Acknowledged)}
-      color="gray"
-      className="w-4 h-4 mr-2"
+    <PauseIcon
+      title={capitalize(Status.Acknowledged)}
+      className="size-4 mr-2"
     />
   ),
   [Status.Merged]: (
-    <Icon
-      icon={IoIosGitPullRequest}
-      tooltip={capitalize(Status.Merged)}
-      color="purple"
-      className="w-4 h-4 mr-2"
+    <IoIosGitPullRequest
+      title={capitalize(Status.Merged)}
+      className="size-4 mr-2"
     />
   ),
   [Status.Deleted]: (
-    <Icon
-      icon={IoIosTrash}
-      tooltip={capitalize(Status.Deleted)}
-      color="gray"
-      className="w-4 h-4 mr-2"
+    <IoIosTrash
+      title={capitalize(Status.Deleted)}
+      className="size-4 mr-2"
     />
   ),
 };
 
 export function StatusIcon({
   status,
+  className = "size-5",
   ...props
-}: { status: Status } & Omit<IconProps, "icon" | "color">) {
+}: { status: Status } & React.SVGProps<SVGSVGElement>) {
   switch (status) {
     default:
     case Status.Firing:
-      return <Icon icon={ExclamationCircleIcon} color="red" {...props} />;
+      return <ExclamationCircleIcon className={className} {...props} />;
     case Status.Resolved:
-      return <Icon icon={CheckCircleIcon} color="green" {...props} />;
+      return <CheckCircleIcon className={className} {...props} />;
     case Status.Acknowledged:
-      return <Icon icon={PauseIcon} color="gray" {...props} />;
+      return <PauseIcon className={className} {...props} />;
     case Status.Merged:
-      return <Icon icon={IoIosGitPullRequest} color="purple" {...props} />;
+      return <IoIosGitPullRequest className={className} {...props} />;
   }
 }

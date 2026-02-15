@@ -1,4 +1,4 @@
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useState } from "react";
 import { AlertDto } from "@/entities/alerts/model";
 import { PlusIcon, RocketIcon } from "@radix-ui/react-icons";
@@ -163,27 +163,24 @@ export default function AlertActions({
       <Button
         icon={PlusIcon}
         size="xs"
-        color="orange"
         onClick={async () => await addOrUpdatePreset()}
-        tooltip="Save current filter as a view"
+        title="Save current filter as a view"
       >
         Create Preset
       </Button>
       <Button
         icon={PlusIcon}
         size="xs"
-        color="orange"
         onClick={showIncidentSelector}
-        tooltip="Associate events with incident"
+        title="Associate events with incident"
       >
         Associate with incident
       </Button>
       <Button
         icon={RocketIcon}
         size="xs"
-        color="orange"
         onClick={showCreateIncidentWithAI}
-        tooltip={
+        title={
           config?.OPEN_AI_API_KEY_SET
             ? "Create incidents with AI"
             : "AI is not configured"

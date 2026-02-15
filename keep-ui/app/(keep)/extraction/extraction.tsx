@@ -1,5 +1,5 @@
 "use client";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import CreateOrUpdateExtractionRule from "./create-or-update-extraction-rule";
 import ExtractionsTable from "./extractions-table";
 import { useExtractions } from "utils/hooks/useExtractionRules";
@@ -11,7 +11,7 @@ import {
 } from "@/shared/ui";
 import { ExtractionRule } from "./model";
 import React, { useEffect, useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import SidePanel from "@/components/SidePanel";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { ExportIcon } from "@/components/icons";
@@ -49,7 +49,7 @@ export default function Extraction() {
         </div>
         <div>
           <Button
-            color="orange"
+            color="blue"
             size="md"
             type="submit"
             onClick={() => setIsSidePanelOpen(true)}
@@ -82,7 +82,7 @@ export default function Extraction() {
             ) : (
               <EmptyStateCard icon={ExportIcon} title="No extraction rules yet">
                 <Button
-                  color="orange"
+                  color="blue"
                   size="md"
                   type="submit"
                   onClick={() => setIsSidePanelOpen(true)}

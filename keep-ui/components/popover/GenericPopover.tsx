@@ -7,7 +7,7 @@ import {
   offset,
   useFloating,
 } from "@floating-ui/react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { IconType } from "react-icons";
 
 interface PopoverProps {
@@ -69,7 +69,7 @@ const GenericPopover: React.FC<PopoverProps> = ({
             {content}
             <Button
               className="mt-5 float-right"
-              color="orange"
+              variant="primary"
               onClick={() => {
                 if (onApply) onApply();
                 close();

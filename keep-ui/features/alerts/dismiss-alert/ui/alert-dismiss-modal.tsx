@@ -1,16 +1,13 @@
 import { useState, useEffect } from "react";
 import {
   Button,
-  Title,
-  Subtitle,
   Card,
-  Tab,
-  TabGroup,
-  TabList,
-  TabPanel,
-  TabPanels,
   Callout,
-} from "@tremor/react";
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -151,34 +148,33 @@ export function AlertDismissModal({
     >
       {alerts && alerts.length == 1 && alerts[0].dismissed ? (
         <>
-          <Subtitle className="text-center">
+          <p className="text-gray-500 dark:text-gray-400 text-center">
             Are you sure you want to restore this alert?
-          </Subtitle>
+          </p>
           <div className="flex justify-center mt-4 space-x-2">
-            <Button onClick={handleDismissChange} color="orange">
+            <Button onClick={handleDismissChange} >
               Restore
             </Button>
           </div>
         </>
       ) : (
         <>
-          <Callout color="orange" title="Dismissing Alerts" className="mb-2.5">
+          <Callout variant="warning" title="Dismissing Alerts" className="mb-2.5">
             {`This will dismiss the alert until an alert with the same fingerprint comes in${
               selectedTab === 1 ? ` or until ${selectedDateTime}.` : "."
             }`}
           </Callout>
-          <TabGroup
-            index={selectedTab}
-            onIndexChange={(index: number) => handleTabChange(index)}
+          <Tabs
+            value={String(selectedTab)}
+            onValueChange={(v) => handleTabChange(Number(v))}
             className="mb-4"
           >
-            <TabList>
-              <Tab>Dismiss Forever</Tab>
-              <Tab>Dismiss Until</Tab>
-            </TabList>
-            <TabPanels>
-              <TabPanel></TabPanel>
-              <TabPanel>
+            <TabsList>
+              <TabsTrigger value="0">Dismiss Forever</TabsTrigger>
+              <TabsTrigger value="1">Dismiss Until</TabsTrigger>
+            </TabsList>
+            <TabsContent value="0"></TabsContent>
+            <TabsContent value="1">
                 <Card className="relative z-50 mt-4 flex justify-center items-center">
                   <div className="flex flex-col items-center">
                     <DatePicker
@@ -211,10 +207,9 @@ export function AlertDismissModal({
                     )}
                   </div>
                 </Card>
-              </TabPanel>
-            </TabPanels>
-          </TabGroup>
-          <Title>Dismiss Comment</Title>
+              </TabsContent>
+          </Tabs>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Dismiss Comment</h3>
           <div className="mt-4 border border-gray-200 rounded-lg overflow-hidden">
             <ReactQuill
               value={dismissComment}
@@ -224,13 +219,12 @@ export function AlertDismissModal({
             />
           </div>
           <div className="mt-4 flex justify-end gap-2">
-            <Button variant="secondary" color="orange" onClick={clearAndClose}>
+            <Button variant="secondary"  onClick={clearAndClose}>
               Cancel
             </Button>
             <Button
               onClick={handleDismissChange}
-              color="orange"
-              loading={isLoading}
+              isLoading={isLoading}
             >
               Dismiss
             </Button>

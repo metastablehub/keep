@@ -1,7 +1,7 @@
 import React from "react";
 import { CheckIcon } from "@heroicons/react/24/outline";
 import { FaList } from "react-icons/fa6";
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 
 // Type definition for list format options
 export type ListFormatOption =
@@ -133,16 +133,16 @@ export const formatList = (
           {items.slice(0, 3).map((item, index) => {
             const displayText = getItemDisplayText(item);
             // Determine color based on content if possible
-            let color = "blue";
+            let variant: "default" | "error" | "warning" | "neutral" | "success" = "default";
             if (typeof item === "object" && item !== null) {
-              if (item.severity === "Critical") color = "red";
-              else if (item.severity === "Excessive") color = "orange";
+              if (item.severity === "Critical") variant = "error";
+              else if (item.severity === "Excessive") variant = "warning";
             }
 
             return (
               <Badge
                 key={`badge-${index}`}
-                color={color}
+                variant={variant}
                 size="xs"
                 className="mr-0.5 mb-0.5"
               >
@@ -152,7 +152,7 @@ export const formatList = (
             );
           })}
           {items.length > 3 && (
-            <Badge color="gray" size="xs" className="mr-0.5 mb-0.5">
+            <Badge variant="neutral" size="xs" className="mr-0.5 mb-0.5">
               +{items.length - 3} more
             </Badge>
           )}
@@ -174,7 +174,7 @@ export const formatList = (
             return (
               <Badge
                 key={`pill-${idx}`}
-                color="gray"
+                variant="neutral"
                 size="xs"
                 className="mr-0.5 mb-0.5 rounded-full"
               >
@@ -195,7 +195,7 @@ export const formatList = (
       return (
         <div className="flex items-center" title={tooltipText}>
           <Badge
-            color="gray"
+            variant="neutral"
             size="xs"
             className="w-6 h-6 rounded-full flex items-center justify-center p-0"
           >
@@ -208,16 +208,16 @@ export const formatList = (
     case "first":
       const firstItem = items[0];
       const displayText = getItemDisplayText(firstItem);
-      // Determine color based on content if possible
-      let color = "blue";
+      // Determine variant based on content if possible
+      let variant: "default" | "error" | "warning" | "neutral" | "success" = "default";
       if (typeof firstItem === "object" && firstItem !== null) {
-        if (firstItem.severity === "Critical") color = "red";
-        else if (firstItem.severity === "Excessive") color = "orange";
+        if (firstItem.severity === "Critical") variant = "error";
+        else if (firstItem.severity === "Excessive") variant = "warning";
       }
 
       return (
         <div className="flex items-center" title={tooltipText}>
-          <Badge color={color} size="xs" className="mr-1">
+          <Badge variant={variant} size="xs" className="mr-1">
             {displayText.substring(0, 25)}
             {displayText.length > 25 ? "..." : ""}
           </Badge>
@@ -234,17 +234,17 @@ export const formatList = (
         <div className="flex flex-wrap max-w-full gap-1" title={tooltipText}>
           {items.slice(0, 3).map((item, index) => {
             const displayText = getItemDisplayText(item);
-            // Determine color based on content if possible
-            let color = "blue";
+            // Determine variant based on content if possible
+            let defaultVariant: "default" | "error" | "warning" | "neutral" | "success" = "default";
             if (typeof item === "object" && item !== null) {
-              if (item.severity === "Critical") color = "red";
-              else if (item.severity === "Excessive") color = "orange";
+              if (item.severity === "Critical") defaultVariant = "error";
+              else if (item.severity === "Excessive") defaultVariant = "warning";
             }
 
             return (
               <Badge
                 key={`default-${index}`}
-                color={color}
+                variant={defaultVariant}
                 size="xs"
                 className="mr-0.5 mb-0.5"
               >

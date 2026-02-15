@@ -1,5 +1,4 @@
 import React from "react";
-import { Text } from "@tremor/react";
 import {
   RowStyle,
   useAlertRowStyle,
@@ -30,10 +29,10 @@ export function RowStyleSelection({ onClose }: RowStyleSelectionProps) {
                 : "hover:bg-gray-100"
             }`}
           >
-            <Text>Compact</Text>
-            <Text className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-500">Compact</p>
+            <p className="text-sm text-gray-500 dark:text-gray-500">
               Compact rows to show more data
-            </Text>
+            </p>
           </button>
           <button
             type="button"
@@ -44,10 +43,10 @@ export function RowStyleSelection({ onClose }: RowStyleSelectionProps) {
                 : "hover:bg-gray-100"
             }`}
           >
-            <Text>Relaxed</Text>
-            <Text className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-500">Relaxed</p>
+            <p className="text-sm text-gray-500 dark:text-gray-500">
               Standard row height with comfortable spacing
-            </Text>
+            </p>
           </button>
         </div>
       </div>

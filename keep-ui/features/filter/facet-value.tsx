@@ -1,6 +1,5 @@
 import React from "react";
 import { ShortNumber } from "@/components/ui";
-import { Text } from "@tremor/react";
 import clsx from "clsx";
 
 export interface FacetValueProps {
@@ -68,13 +67,13 @@ export const FacetValue: React.FC<FacetValueProps> = ({
             {renderIcon && renderIcon()}
           </div>
         )}
-        <Text className="truncate flex-1" title={label}>
+        <p className="text-sm text-gray-500 dark:text-gray-500 truncate flex-1" title={label}>
           {renderLabel ? (
             renderLabel()
           ) : (
             <span className="capitalize">{label}</span>
           )}
-        </Text>
+        </p>
       </div>
 
       <div className="flex-shrink-0 w-8 text-right flex justify-end">
@@ -86,9 +85,9 @@ export const FacetValue: React.FC<FacetValueProps> = ({
         </button>
         {
           <span data-testid="facet-value-count">
-            <Text className="text-xs text-gray-500 group-hover:hidden">
+            <p className="text-sm text-gray-500 dark:text-gray-500 text-xs text-gray-500 group-hover:hidden">
               <ShortNumber value={count}></ShortNumber>
-            </Text>
+            </p>
           </span>
         }
       </div>

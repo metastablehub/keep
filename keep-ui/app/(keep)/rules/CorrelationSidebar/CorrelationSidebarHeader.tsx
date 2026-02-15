@@ -1,4 +1,4 @@
-import { Button, Icon, Subtitle, Title, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { Dialog } from "@headlessui/react";
 import { IoMdClose } from "react-icons/io";
 import { useSearchParams } from "next/navigation";
@@ -16,14 +16,14 @@ export const CorrelationSidebarHeader = ({
   return (
     <div className="flex justify-between p-4">
       <div>
-        <Title className="font-bold">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 font-bold">
           {isRuleBeingEdited ? "Edit" : "Create"} correlation
-        </Title>
-        <Text>Group multiple alerts into a single incident</Text>
+        </h3>
+        <p className="text-sm text-gray-500 dark:text-gray-500">Group multiple alerts into a single incident</p>
       </div>
       <div>
         <Button onClick={toggle} variant="light">
-          <Icon color="gray" icon={IoMdClose} size="xl" />
+          <IoMdClose className="size-5" />
         </Button>
       </div>
     </div>

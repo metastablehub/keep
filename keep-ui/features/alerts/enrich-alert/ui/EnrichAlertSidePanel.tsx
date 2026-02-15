@@ -1,6 +1,7 @@
 import { AlertDto } from "@/entities/alerts/model";
 import React, { useEffect, useState } from "react";
-import { Button, TextInput } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { toast } from "react-toastify";
 import SidePanel from "@/components/SidePanel";
 import { showErrorToast } from "@/shared/ui";
@@ -182,13 +183,13 @@ export const EnrichAlertSidePanel: React.FC<EnrichAlertModalProps> = ({
         </Button>
         <Button
           onClick={handleSave}
-          color="orange"
+          color="blue"
           variant="primary"
           disabled={!isDataValid}
         >
           Save
         </Button>
-        <Button onClick={handleClose} color="orange" variant="secondary">
+        <Button onClick={handleClose} color="blue" variant="secondary">
           Close
         </Button>
       </div>

@@ -1,5 +1,5 @@
 import { IncidentDto } from "@/entities/incidents/model";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useState, useCallback } from "react";
 import { toast } from "react-toastify";
 import { KeyedMutator } from "swr";
@@ -42,7 +42,7 @@ export function IncidentActivityComment({
   }, [api, incident.id, incident.status, comment, mutator]);
 
   return (
-    <div className="border border-tremor-border rounded-tremor-default shadow-tremor-input flex flex-col">
+    <div className="border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm flex flex-col">
       <IncidentCommentInput
         value={comment}
         onValueChange={setComment}
@@ -53,7 +53,6 @@ export function IncidentActivityComment({
 
       <div className="flex justify-end p-2">
         <Button
-          color="orange"
           variant="primary"
           disabled={!comment}
           onClick={onSubmit}

@@ -1,4 +1,4 @@
-import { Card, Subtitle, Title } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import Link from "next/link";
 import Image from "next/image";
 import deduplicationPlaceholder from "./deduplication-placeholder.svg";
@@ -8,18 +8,18 @@ export const DeduplicationPlaceholder = () => {
     <>
       <Card className="flex flex-col items-center justify-center gap-y-8 h-full">
         <div className="text-center space-y-3">
-          <Title className="text-2xl">No Deduplications Yet</Title>
-          <Subtitle className="text-gray-400">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-2xl">No Deduplications Yet</h3>
+          <p className="text-gray-500 dark:text-gray-400">
             Alert deduplication is the first layer of denoising. It groups
             similar alerts from one source.
             <br /> To connect alerts across sources into incidents, check{" "}
             <Link href="/rules" className="underline text-orange-500">
               Correlations
             </Link>
-          </Subtitle>
-          <Subtitle className="text-gray-400">
+          </p>
+          <p className="text-gray-500 dark:text-gray-400">
             This page will become active once the first alerts are registered.
-          </Subtitle>
+          </p>
         </div>
         <Image
           src={deduplicationPlaceholder}

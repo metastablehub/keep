@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
-import {
-  Button,
-  SearchSelect,
-  SearchSelectItem,
-  Select,
-  SelectItem,
-  TextInput,
-} from "@tremor/react";
+/* TODO: SearchSelect, SearchSelectItem - migrate to Radix Combobox or similar */
+import { SearchSelect, SearchSelectItem } from "@tremor/react";
+import { Button, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/tremor-raw";
+import { Button as TremorRawButton } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import {
   RuleGroupType,
@@ -148,24 +145,28 @@ const Field = ({
             )}
           </SearchSelect>
           <Select
-            className="[&_ul]:max-h-96"
-            defaultValue={ruleField.operator}
+            value={ruleField.operator}
             onValueChange={onOperatorSelect}
             required
           >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="[&_ul]:max-h-96">
             {DEFAULT_OPERATORS.map((operator) => (
               <SelectItem key={operator.name} value={operator.name}>
                 {operator.label}
               </SelectItem>
             ))}
+            </SelectContent>
           </Select>
           {isValueEnabled && (
             <div>
               <TextInput
-                onValueChange={(newValue) =>
-                  onFieldChange("value", castValueToOperationType(newValue))
+                onChange={(e) =>
+                  onFieldChange("value", castValueToOperationType(e.target.value))
                 }
-                defaultValue={ruleField.value}
+                value={ruleField.value ?? ""}
                 required
                 error={!ruleField.value}
                 errorMessage={
@@ -179,8 +180,6 @@ const Field = ({
           className="mt-2"
           onClick={onRemoveFieldClick}
           size="lg"
-          color="red"
-          icon={XMarkIcon}
           variant="light"
           type="button"
           disabled={isInputRemovalDisabled}
@@ -189,7 +188,9 @@ const Field = ({
               ? "You must have at least two groups"
               : undefined
           }
-        />
+        >
+          <XMarkIcon className="size-5" aria-hidden="true" />
+        </Button>
       </div>
     </div>
   );
@@ -328,20 +329,18 @@ export const RuleFields = ({
 
       <div className="flex flex-col">
         <div className="flex justify-between items-center">
-          <Button
+          <TremorRawButton
             onClick={onAddRuleFieldClick}
             type="button"
             variant="light"
-            color="orange"
             disabled={availableFields.length === 0}
           >
             Add condition
-          </Button>
+          </TremorRawButton>
 
-          <Button
+          <TremorRawButton
             type="button"
             variant="light"
-            color="red"
             title={
               groupsLength <= 1 ? "You must have at least one group" : undefined
             }
@@ -349,7 +348,7 @@ export const RuleFields = ({
             onClick={onRemoveGroupClick}
           >
             Remove group
-          </Button>
+          </TremorRawButton>
         </div>
 
         <AlertsFoundBadge

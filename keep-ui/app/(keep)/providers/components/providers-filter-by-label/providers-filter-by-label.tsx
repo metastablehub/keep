@@ -1,4 +1,5 @@
 import type { FC } from "react";
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
 import { MultiSelect, MultiSelectItem } from "@tremor/react";
 import { TagIcon } from "@heroicons/react/20/solid";
 import { useFilterContext, PROVIDER_LABELS } from "../../filter-context";

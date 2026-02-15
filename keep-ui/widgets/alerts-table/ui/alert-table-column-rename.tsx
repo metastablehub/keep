@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { CheckIcon, PencilIcon } from "@heroicons/react/24/outline";
-import { TextInput, Button } from "@tremor/react";
+import { TextInput } from "@/components/ui/TextInput";
+import { Button } from "@/components/tremor-raw";
 
 import { startCase } from "lodash";
 
@@ -116,7 +117,6 @@ export const ColumnRenameSubMenu = ({
               handleRename();
             }}
             size="xs"
-            color="orange"
           >
             Save
           </Button>

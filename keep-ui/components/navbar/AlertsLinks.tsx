@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button, Subtitle, Callout } from "@tremor/react";
+import { Button, Callout } from "@/components/tremor-raw";
 import { LinkWithIcon } from "components/LinkWithIcon";
 import {
   CustomPresetAlertLinks,
@@ -79,9 +79,9 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
           <>
             <Disclosure.Button className="w-full flex justify-between items-center px-2">
               <div className="flex items-center relative group">
-                <Subtitle className="text-xs ml-2 text-gray-900 font-medium uppercase">
+                <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
                   Alerts
-                </Subtitle>
+                </p>
                 <FiFilter
                   className={clsx(
                     "absolute left-full ml-2 cursor-pointer text-gray-400 transition-opacity",
@@ -124,7 +124,7 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
                       }
                     }}
                   >
-                    <Subtitle className="text-xs">Feed</Subtitle>
+                    <p className="text-gray-500 dark:text-gray-400 text-xs">Feed</p>
                   </LinkWithIcon>
                 </li>
               )}
@@ -137,11 +137,11 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
       <Modal
         isOpen={isTagModalOpen}
         onClose={() => setIsTagModalOpen(false)}
-        className="w-[30%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-tremor bg-white p-6 text-left align-middle shadow-tremor transition-all rounded-xl"
+        className="w-[30%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
       >
         <div className="space-y-2">
-          <Subtitle>Select tags to watch</Subtitle>
-          <Callout title="" color="orange">
+          <p className="text-gray-500 dark:text-gray-400">Select tags to watch</p>
+          <Callout title="" variant="warning">
             Customize your presets list by watching specific tags.
           </Callout>
           <CreatableMultiSelect
@@ -161,17 +161,18 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
             <Button
               size="lg"
               variant="secondary"
-              color="orange"
+              className="!bg-orange-50 !text-orange-700 hover:!bg-orange-100"
               onClick={() => setIsTagModalOpen(false)}
-              tooltip="Close Modal"
+              title="Close Modal"
             >
               Close
             </Button>
             <Button
               size="lg"
-              color="orange"
+              variant="primary"
+              className="!bg-orange-500 hover:!bg-orange-600"
               onClick={handleApplyTags}
-              tooltip="Apply Tags"
+              title="Apply Tags"
             >
               Apply
             </Button>

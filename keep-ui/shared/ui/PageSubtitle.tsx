@@ -1,5 +1,20 @@
-import { Subtitle } from "@tremor/react";
+import React from "react";
+import { cx } from "@/shared/lib/utils";
 
-export const PageSubtitle = ({ children }: { children: React.ReactNode }) => {
-  return <Subtitle className="text-gray-700">{children}</Subtitle>;
-};
+interface PageSubtitleProps extends React.HTMLAttributes<HTMLParagraphElement> {
+  children: React.ReactNode;
+}
+
+export function PageSubtitle({ children, className, ...props }: PageSubtitleProps) {
+  return (
+    <p
+      className={cx(
+        "text-gray-500 dark:text-gray-400",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </p>
+  );
+}

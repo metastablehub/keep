@@ -2,9 +2,7 @@
 import { useEffect, useState, use } from "react";
 import { KeepLoader } from "@/shared/ui";
 import { WorkflowBuilderWidget } from "@/widgets/workflow-builder";
-import { Subtitle } from "@tremor/react";
 import { ArrowRightIcon } from "@heroicons/react/16/solid";
-import { Icon } from "@tremor/react";
 import { Link } from "@/components/ui";
 
 export default function PageWithId(
@@ -29,11 +27,10 @@ export default function PageWithId(
 
   return (
     <div className="flex flex-col h-full gap-4">
-      <Subtitle className="text-sm">
+      <p className="text-sm text-gray-500 dark:text-gray-400">
         <Link href="/workflows">All Workflows</Link>{" "}
-        <Icon icon={ArrowRightIcon} color="gray" size="xs" /> Preview workflow
-        template
-      </Subtitle>
+        <ArrowRightIcon className="inline size-5" /> Preview workflow template
+      </p>
       <div className="flex-1 h-full">
         {!workflowPreviewData && (
           <KeepLoader loadingText="Loading workflow preview..." />

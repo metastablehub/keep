@@ -1,4 +1,10 @@
-import { Select, SelectItem, Subtitle } from "@tremor/react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
 import { useEffect } from "react";
 import { Controller, get, useForm, useWatch } from "react-hook-form";
 import { GenericsMetrics, LayoutItem } from "../../types";
@@ -66,7 +72,7 @@ export const GenericMetricsWidgetForm: React.FC<
 
   return (
     <div className="mb-4 mt-2">
-      <Subtitle>Generic Metrics</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Generic Metrics</p>
       <Controller
         name="selectedGenericMetrics"
         control={control}
@@ -78,16 +84,20 @@ export const GenericMetricsWidgetForm: React.FC<
         }}
         render={({ field }) => (
           <Select
-            {...field}
-            placeholder="Select a Generic Metrics"
-            error={!!get(errors, "selectedGenericMetrics.message")}
-            errorMessage={get(errors, "selectedGenericMetrics.message")}
+            value={field.value}
+            onValueChange={field.onChange}
+            disabled={field.disabled}
           >
+            <SelectTrigger hasError={!!get(errors, "selectedGenericMetrics.message")}>
+              <SelectValue placeholder="Select a Generic Metrics" />
+            </SelectTrigger>
+            <SelectContent>
             {GENERIC_METRICS.map((metrics) => (
               <SelectItem key={metrics.key} value={metrics.key}>
                 {metrics.label}
               </SelectItem>
             ))}
+            </SelectContent>
           </Select>
         )}
       />

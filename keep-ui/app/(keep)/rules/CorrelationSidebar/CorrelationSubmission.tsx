@@ -1,4 +1,4 @@
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useSearchParams } from "next/navigation";
 import { useFormContext } from "react-hook-form";
 import { CorrelationFormType } from "./types";
@@ -24,10 +24,10 @@ export const CorrelationSubmission = ({
   return (
     <div className="xl:col-span-2 flex justify-between items-end">
       <div className="flex items-center gap-x-4">
-        <Button type="button" variant="light" color="orange" onClick={toggle}>
+        <Button type="button" variant="light" onClick={toggle}>
           Cancel
         </Button>
-        <Button color="orange" disabled={!isValid || exceeds90Days}>
+        <Button disabled={!isValid || exceeds90Days}>
           {isRuleBeingEdited ? "Save correlation" : "Create correlation"}
         </Button>
       </div>

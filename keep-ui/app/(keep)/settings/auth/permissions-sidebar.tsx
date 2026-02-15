@@ -1,15 +1,8 @@
 import { Fragment, useEffect } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import {
-  Text,
-  Button,
-  Badge,
-  MultiSelect,
-  MultiSelectItem,
-  Callout,
-  Title,
-  Subtitle,
-} from "@tremor/react";
+// TODO: MultiSelect, MultiSelectItem - migrate when replacement available
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
+import { Button, Badge, Callout } from "@/components/tremor-raw";
 import { IoMdClose } from "react-icons/io";
 import { User, Group, Role } from "@/app/(keep)/settings/models";
 import {
@@ -138,9 +131,9 @@ const PermissionSidebar = ({
         >
           <Dialog.Panel className="fixed right-0 inset-y-0 w-3/4 bg-white z-30 p-6 overflow-auto flex flex-col">
             <div className="flex justify-between mb-4">
-              <Dialog.Title className="text-3xl font-bold" as={Text}>
+              <Dialog.Title className="text-3xl font-bold text-gray-900 dark:text-gray-50">
                 Manage Permissions
-                <Badge className="ml-4" color="orange">
+                <Badge className="ml-4">
                   Beta
                 </Badge>
               </Dialog.Title>
@@ -155,21 +148,21 @@ const PermissionSidebar = ({
             >
               <div className="flex-grow">
                 <div className="mt-8">
-                  <Title className="mb-2">Resource</Title>
-                  <Text className="text-gray-900">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-2">Resource</h3>
+                  <p className="text-sm text-gray-900 dark:text-gray-50">
                     {selectedResource?.name}
-                  </Text>
+                  </p>
                 </div>
 
                 <div className="mt-6">
-                  <Title className="mb-2">Type</Title>
-                  <Badge color="orange" size="lg">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-2">Type</h3>
+                  <Badge size="lg">
                     {selectedResource?.type}
                   </Badge>
                 </div>
 
                 <div className="mt-6">
-                  <Title className="mb-2">Assign To</Title>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-2">Assign To</h3>
                   <Controller
                     name="assignments"
                     control={control}
@@ -196,7 +189,7 @@ const PermissionSidebar = ({
                 <Callout
                   className="mt-4"
                   title="Error while saving permissions"
-                  color="rose"
+                  variant="error"
                 >
                   {errors.root.serverError.message}
                 </Callout>
@@ -204,7 +197,6 @@ const PermissionSidebar = ({
 
               <div className="mt-6 flex justify-end gap-3">
                 <Button
-                  color="orange"
                   variant="secondary"
                   onClick={handleClose}
                   className="border border-orange-500 text-orange-500"
@@ -212,7 +204,7 @@ const PermissionSidebar = ({
                   Cancel
                 </Button>
                 {!isDisabled && (
-                  <Button color="orange" type="submit" disabled={!isDirty}>
+                  <Button type="submit" disabled={!isDirty}>
                     Save Changes
                   </Button>
                 )}

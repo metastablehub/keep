@@ -1,6 +1,5 @@
 import { Button, Textarea, TextInput } from "@/components/ui";
 import { WorkflowMetadata } from "@/entities/workflows";
-import { Subtitle, Text } from "@tremor/react";
 import { useState } from "react";
 
 export function EditWorkflowMetadataForm({
@@ -29,35 +28,34 @@ export function EditWorkflowMetadataForm({
 
   return (
     <form className="py-2" onSubmit={handleSubmit}>
-      <Subtitle>Workflow Metadata</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Workflow Metadata</p>
       <div className="mt-2.5">
-        <Text className="mb-2">
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
           Name<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <TextInput
           required
           placeholder="Workflow Name"
           value={name}
-          onValueChange={setName}
+          onChange={(e) => setName(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text className="mb-2">Description</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">Description</p>
         <Textarea
           required
           placeholder="Workflow Description"
           value={description}
-          onValueChange={setDescription}
+          onChange={(e) => setDescription(e.target.value)}
         />
       </div>
       <div className="mt-auto pt-6 space-x-1 flex flex-row justify-end items-center">
-        <Button color="orange" size="xs" variant="secondary" onClick={onCancel}>
+        <Button size="xs" variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button
           disabled={!isSubmitEnabled}
           variant="primary"
-          color="orange"
           size="xs"
           type="submit"
         >

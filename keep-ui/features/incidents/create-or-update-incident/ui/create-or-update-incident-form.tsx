@@ -1,15 +1,16 @@
 "use client";
 
 import {
-  TextInput,
   Divider,
-  Subtitle,
-  Text,
-  Button,
   Select,
+  SelectContent,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
   Switch,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Button } from "@/components/ui";
 import { FormEvent, useEffect, useState } from "react";
 import { useUsers } from "@/entities/users/model/useUsers";
 import { useIncidentActions } from "@/entities/incidents/model";
@@ -146,27 +147,27 @@ export function CreateOrUpdateIncidentForm({
 
   return (
     <form className="py-2" onSubmit={handleSubmit}>
-      <Subtitle>Incident Metadata</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Incident Metadata</p>
       <div className="mt-2.5">
-        <Text className="mb-2">Severity</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">Severity</p>
         <IncidentSeveritySelect
           value={incidentSeverity}
           onChange={setIncidentSeverity}
         />
       </div>
       <div className="mt-2.5">
-        <Text className="mb-2">
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
           Name<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <TextInput
           placeholder="Incident Name"
           required={true}
           value={incidentName}
-          onValueChange={setIncidentName}
+          onChange={(e) => setIncidentName(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text className="mb-2">Summary</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">Summary</p>
         <ReactQuill
           value={incidentUserSummary}
           onChange={(value: string) => setIncidentUserSummary(value)}
@@ -174,28 +175,33 @@ export function CreateOrUpdateIncidentForm({
           modules={modules}
           formats={formats} // Add formats
           placeholder="What happened?"
-          className="border border-tremor-border rounded-tremor-default shadow-tremor-input"
+          className="border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm"
         />
       </div>
 
       <div className="mt-2.5">
-        <Text className="mb-2">Assignee</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">Assignee</p>
         {sortedUsers.length > 0 ? (
           <Select
             value={incidentAssignee}
             onValueChange={setIncidentAssignee}
           >
+            <SelectTrigger>
+              <SelectValue placeholder="Select assignee" />
+            </SelectTrigger>
+            <SelectContent>
             {sortedUsers.map((user) => (
               <SelectItem key={user.email} value={user.email}>
                 {user.name || user.email}
               </SelectItem>
             ))}
+            </SelectContent>
           </Select>
         ) : (
           <TextInput
             placeholder="Who is responsible"
             value={incidentAssignee}
-            onValueChange={setIncidentAssignee}
+            onChange={(e) => setIncidentAssignee(e.target.value)}
           />
         )}
       </div>
@@ -205,9 +211,8 @@ export function CreateOrUpdateIncidentForm({
           <Switch
             id="resolve-on-alerts"
             name="resolve-on-alerts"
-            color="orange"
             checked={resolveOnAlertsResolved === "all_resolved"}
-            onChange={() =>
+            onCheckedChange={() =>
               setResolveOnAlertsResolved(
                 resolveOnAlertsResolved === "all_resolved"
                   ? "never"
@@ -215,7 +220,7 @@ export function CreateOrUpdateIncidentForm({
               )
             }
           />
-          <Text>Resolve when all alerts are resolved</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">Resolve when all alerts are resolved</p>
         </div>
       </div>
 
@@ -224,7 +229,6 @@ export function CreateOrUpdateIncidentForm({
       <div className="mt-auto pt-6 space-x-1 flex flex-row justify-end items-center">
         {cancellable && (
           <Button
-            color="orange"
             size="xs"
             variant="secondary"
             onClick={exitEditMode}
@@ -234,7 +238,6 @@ export function CreateOrUpdateIncidentForm({
         )}
         <Button
           disabled={!submitEnabled()}
-          color="orange"
           size="xs"
           type="submit"
         >

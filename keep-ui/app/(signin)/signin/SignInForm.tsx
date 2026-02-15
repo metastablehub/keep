@@ -1,7 +1,8 @@
 "use client";
 
 import { signIn, getProviders } from "next-auth/react";
-import { Text, TextInput, Button } from "@tremor/react";
+import { TextInput } from "@/components/ui/TextInput";
+import { Button } from "@/components/tremor-raw";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { authenticate, revalidateAfterAuth } from "@/app/actions/authactions";
@@ -160,9 +161,9 @@ export default function SignInForm({
   if (isRedirecting) {
     console.log("Redirecting...");
     return (
-      <Text className="text-tremor-title h-full flex items-center justify-center font-bold text-tremor-content-strong">
+      <p className="text-sm text-gray-500 dark:text-gray-500 h-full flex items-center justify-center font-bold text-gray-900 dark:text-gray-50">
         Authentication successful, redirecting...
-      </Text>
+      </p>
     );
   }
 
@@ -170,22 +171,22 @@ export default function SignInForm({
     console.log("Rendering form");
     return (
       <>
-        <Text className="text-tremor-title font-bold text-tremor-content-strong">
+        <p className="text-lg font-bold text-gray-900 dark:text-gray-50">
           Log in to your account
-        </Text>
+        </p>
 
         <form className="w-full space-y-6" onSubmit={handleSubmit(onSubmit)}>
           {errors.root && (
             <div className="w-full rounded-md bg-red-50 p-4">
-              <Text className="text-sm text-red-500 text-center">
+              <p className="text-sm text-red-500 text-center">
                 {errors.root.message}
-              </Text>
+              </p>
             </div>
           )}
           <div className="space-y-2">
-            <Text className="text-tremor-default font-medium text-tremor-content-strong">
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-50">
               Username
-            </Text>
+            </p>
             <TextInput
               {...register("username", {
                 required: "Username is required",
@@ -197,16 +198,16 @@ export default function SignInForm({
               disabled={isSubmitting || isRedirecting}
             />
             {errors.username && (
-              <Text className="text-sm text-red-500 mt-1">
+              <p className="text-sm text-red-500 mt-1">
                 {errors.username.message}
-              </Text>
+              </p>
             )}
           </div>
 
           <div className="space-y-2">
-            <Text className="text-tremor-default font-medium text-tremor-content-strong">
+            <p className="text-sm font-medium text-gray-900 dark:text-gray-50">
               Password
-            </Text>
+            </p>
             <TextInput
               {...register("password", {
                 required: "Password is required",
@@ -218,20 +219,19 @@ export default function SignInForm({
               disabled={isSubmitting || isRedirecting}
             />
             {errors.password && (
-              <Text className="text-sm text-red-500 mt-1">
+              <p className="text-sm text-red-500 mt-1">
                 {errors.password.message}
-              </Text>
+              </p>
             )}
           </div>
 
           <Button
             type="submit"
             size="lg"
-            color="orange"
             variant="primary"
             className="w-full"
             disabled={isSubmitting || isRedirecting}
-            loading={isSubmitting || isRedirecting}
+            isLoading={isSubmitting || isRedirecting}
           >
             {isSubmitting
               ? "Signing in..."
@@ -245,8 +245,8 @@ export default function SignInForm({
   }
 
   return (
-    <Text className="h-full flex items-center justify-center text-tremor-title font-bold text-tremor-content-strong">
+    <p className="h-full flex items-center justify-center text-lg font-bold text-gray-900 dark:text-gray-50">
       Redirecting to authentication...
-    </Text>
+    </p>
   );
 }

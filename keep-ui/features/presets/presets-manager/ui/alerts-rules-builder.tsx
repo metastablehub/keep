@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Modal from "@/components/ui/Modal";
-import { Button, Textarea } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
+import { Textarea } from "@/components/ui/Textarea";
 import QueryBuilder, {
   defaultOperators,
   Field,
@@ -422,30 +423,27 @@ export const AlertsRulesBuilder = ({
             <Button
               data-testid="save-preset-button"
               icon={FiSave}
-              color="orange"
               variant="secondary"
               size="sm"
               disabled={!celRules.length || !isValidCEL}
               onClick={() => openSaveModal(celRules)}
-              tooltip={getSaveFilterTooltipText()}
+              title={getSaveFilterTooltipText()}
             ></Button>
           )}
           {showSqlImport && (
             <Button
-              color="orange"
               variant="secondary"
               type="button"
               onClick={onImportSQL}
               icon={TbDatabaseImport}
               size="sm"
-              tooltip="Import from SQL"
+              title="Import from SQL"
             ></Button>
           )}
           {isDynamic && (
             <Button
               icon={TrashIcon}
               variant="secondary"
-              color="red"
               title="Delete preset"
               onClick={() =>
                 deletePreset(selectedPreset!.id!, selectedPreset!.name).then(
@@ -471,14 +469,13 @@ export const AlertsRulesBuilder = ({
           <Textarea
             className="min-h-[8em] h-auto" // This sets a minimum height and allows it to auto-adjust
             placeholder={SQL_QUERY_PLACEHOLDER}
-            onValueChange={setSQLQuery}
+            onChange={(e) => setSQLQuery(e.target.value)}
           />
           {sqlError && (
             <div className="text-red-500 text-sm mb-2">Error: {sqlError}</div>
           )}
           <div className="flex justify-end">
             <Button
-              color="orange"
               onClick={onImportSQLSubmit}
               disabled={!(sqlQuery.length > 0)}
             >
@@ -491,7 +488,7 @@ export const AlertsRulesBuilder = ({
       <Modal
         isOpen={isGUIOpen}
         onClose={() => setIsGUIOpen(false)}
-        className="w-[50%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-tremor bg-white p-6 text-left align-middle shadow-tremor transition-all rounded-xl"
+        className="w-[50%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
         title="Query Builder"
       >
         <div className="space-y-2 pt-4">
@@ -506,7 +503,6 @@ export const AlertsRulesBuilder = ({
           </div>
           <div className="inline-flex justify-end">
             <Button
-              color="orange"
               onClick={onGenerateQuery}
               disabled={!query.rules.length}
             >

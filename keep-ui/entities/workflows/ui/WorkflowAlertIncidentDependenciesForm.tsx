@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { TextInput } from "@/components/ui";
 import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { JsonCard } from "@/shared/ui/JsonCard";
@@ -213,20 +213,20 @@ export function WorkflowAlertIncidentDependenciesForm({
       data-testid={`wf-${type}-dependencies-form`}
     >
       <header>
-        <Text className="font-bold">
+        <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">
           Build {type === "alert" ? "Alert" : "Incident"} payload required to
           run the workflow
-        </Text>
+        </p>
       </header>
       <div className="flex flex-col md:flex-row gap-4">
         <div className="flex-1">
           {Array.isArray(staticFields) && staticFields.length > 0 && (
             <section>
-              <Text className="mb-2">
+              <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
                 {type === "alert"
                   ? "Fields defined in alert trigger filters"
                   : "Mocked default values for incident fields"}
-              </Text>
+              </p>
               {staticFields.map((field, index) => (
                 <div key={field.key} className="flex gap-2 mb-2">
                   <TextInput
@@ -251,10 +251,10 @@ export function WorkflowAlertIncidentDependenciesForm({
           )}
 
           <section>
-            <Text className="mb-2">
+            <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">
               {type === "alert" ? "Alert" : "Incident"} fields used in the
               workflow
-            </Text>
+            </p>
             {Array.isArray(dependencies) &&
               dependencies.map((dependencyName, index) => (
                 <div key={dependencyName} className="flex gap-2 mb-2">
@@ -318,7 +318,7 @@ export function WorkflowAlertIncidentDependenciesForm({
               <Button
                 variant="light"
                 icon={PlusIcon}
-                color="orange"
+                color="blue"
                 onClick={handleAddField}
               >
                 Add another field
@@ -337,13 +337,13 @@ export function WorkflowAlertIncidentDependenciesForm({
         </div>
       </div>
       <div className="flex justify-end gap-2">
-        <Button variant="secondary" color="orange" onClick={onCancel}>
+        <Button variant="secondary" color="blue" onClick={onCancel}>
           Cancel
         </Button>
         <Button
           type="submit"
           variant="primary"
-          color="orange"
+          color="blue"
           disabled={!isValid}
           data-testid={`wf-${type}-dependencies-form-submit`}
         >

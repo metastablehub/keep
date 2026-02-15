@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Title } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useRef, useState } from "react";
 import { ArrowUpOnSquareIcon, PencilIcon } from "@heroicons/react/20/solid";
 import { WorkflowBuilderCard } from "./workflow-builder-card";
@@ -90,9 +90,9 @@ export function WorkflowBuilderWidget({
       <main className="mx-auto max-w-full flex flex-col h-full">
         <div className="flex items-baseline justify-between p-2">
           <div className="flex items-center gap-2">
-            <Title className={clsx(workflowId ? "mx-2" : "mx-0")}>
+            <h3 className={clsx("text-lg font-semibold text-gray-900 dark:text-gray-50", workflowId ? "mx-2" : "mx-0")}>
               {workflowId ? "Edit" : "New"} Workflow
-            </Title>
+            </h3>
             <WorkflowSyncStatus
               workflowId={workflowId ?? null}
               isInitialized={isInitialized}
@@ -104,7 +104,6 @@ export function WorkflowBuilderWidget({
             {!workflowRaw && (
               <>
                 <Button
-                  color="orange"
                   size="md"
                   onClick={loadWorkflow}
                   className="min-w-28"
@@ -126,7 +125,6 @@ export function WorkflowBuilderWidget({
             {isInitialized && <WorkflowEnabledSwitch />}
             {workflowRaw && (
               <Button
-                color="orange"
                 size="md"
                 onClick={() => setIsEditModalOpen(true)}
                 icon={PencilIcon}
@@ -144,8 +142,6 @@ export function WorkflowBuilderWidget({
               data-testid="wf-builder-main-test-run-button"
             />
             <Button
-              color="orange"
-              size="md"
               className="min-w-28 relative disabled:opacity-70"
               disabled={!canDeploy || isSaving || !isEditorSyncedWithNodes}
               onClick={() => triggerSave()}

@@ -1,3 +1,4 @@
+/* TODO: AreaChart - migrate to alternative chart library */
 import { AreaChart } from "@tremor/react";
 import Loading from "@/app/(keep)/loading";
 import { AlertDto } from "@/entities/alerts/model";

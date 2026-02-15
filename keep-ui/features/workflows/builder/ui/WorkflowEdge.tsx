@@ -2,7 +2,7 @@ import React from "react";
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from "@xyflow/react";
 import type { EdgeProps } from "@xyflow/react";
 import { useWorkflowStore } from "@/entities/workflows";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import "@xyflow/react/dist/style.css";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import clsx from "clsx";
@@ -153,7 +153,7 @@ export const WorkflowEdge: React.FC<WorkflowEdgeProps> = ({
               opacity: isLayouted ? 1 : 0,
             }}
             className={`p-0 m-0 bg-transparent text-transparent border-none`}
-            tooltip={source === "trigger_start" ? "Add trigger" : "Add step"}
+            title={source === "trigger_start" ? "Add trigger" : "Add step"}
             onClick={(e) => {
               setSelectedEdge(id);
             }}

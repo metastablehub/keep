@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { SeverityMetrics } from "./models";
+/* TODO: DonutChart - migrate to alternative chart library */
 import { DonutChart } from "@tremor/react";
 import {
   getSeverityBgClassName,

@@ -6,7 +6,14 @@ import {
   useCopilotReadable,
 } from "@copilotkit/react-core";
 import { CopilotTask } from "@copilotkit/react-core";
-import { Subtitle, TextInput, Select, SelectItem } from "@tremor/react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { useCallback, useState } from "react";
 import { PresetControls } from "./preset-controls";
 import CreatableMultiSelect from "@/components/ui/CreatableMultiSelect";
@@ -163,7 +170,7 @@ export function CreateOrUpdatePresetForm({
       </div>
 
       <div className="space-y-2">
-        <Subtitle>Preset Name</Subtitle>
+        <p className="text-gray-500 dark:text-gray-400">Preset Name</p>
         <div className="space-y-2">
           <div className="flex items-center gap-2">
             <TextInput
@@ -205,23 +212,27 @@ export function CreateOrUpdatePresetForm({
       </div>
       {/* Group by column TODO
         <div className="space-y-2">
-          <Subtitle>Group By Column</Subtitle>
+          <p className="text-gray-500 dark:text-gray-400">Group By Column</p>
           <Select
             value={groupColumn}
-            onValueChange={setGroupColumn}
-            placeholder="Select a column to group by"
+            onValueChange={(v) => setGroupColumn(v)}
           >
-            <SelectItem value="">None</SelectItem>
-            {groupableColumns.map((column) => (
-              <SelectItem key={column.id} value={column.id}>
-                {column.header}
-              </SelectItem>
-            ))}
+            <SelectTrigger>
+              <SelectValue placeholder="Select a column to group by" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">None</SelectItem>
+              {groupableColumns.map((column) => (
+                <SelectItem key={column.id} value={column.id}>
+                  {column.header}
+                </SelectItem>
+              ))}
+            </SelectContent>
           </Select>
         </div>
       */}
 
-      <Subtitle>Tags</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Tags</p>
       <CreatableMultiSelect
         value={selectedTags.map((tag) => ({
           value: tag.name,
@@ -251,7 +262,6 @@ export function CreateOrUpdatePresetForm({
           type="button"
           size="lg"
           variant="secondary"
-          color="orange"
           onClick={handleCancel}
           tooltip="Close"
         >
@@ -262,7 +272,6 @@ export function CreateOrUpdatePresetForm({
           disabled={!presetName}
           type="submit"
           size="lg"
-          color="orange"
           variant="primary"
           tooltip="Save Preset"
         >

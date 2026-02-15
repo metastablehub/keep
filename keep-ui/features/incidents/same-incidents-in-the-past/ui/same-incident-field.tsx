@@ -43,7 +43,7 @@ export function SameIncidentField({ incident }: { incident: IncidentDto }) {
             {getIncidentName(same_incident_in_the_past)}
           </Link>
           <Button
-            color="orange"
+            color="blue"
             variant="secondary"
             size="xs"
             className="!px-1 !py-0.5"
@@ -57,7 +57,7 @@ export function SameIncidentField({ incident }: { incident: IncidentDto }) {
           <p className="flex items-baseline gap-2">
             No linked incidents
             <Button
-              color="orange"
+              color="blue"
               variant="secondary"
               size="xs"
               className="!px-1 !py-0.5"
@@ -66,7 +66,7 @@ export function SameIncidentField({ incident }: { incident: IncidentDto }) {
               Link incident
             </Button>
           </p>
-          <p className="text-sm text-tremor-content-subtle">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Link the same incident from the past to help the AI classifier
           </p>
         </>

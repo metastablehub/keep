@@ -6,7 +6,7 @@ import {
   ChevronRightIcon,
   TableCellsIcon,
 } from "@heroicons/react/16/solid";
-import { Button, Text } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { SingleValueProps, components, GroupBase } from "react-select";
 import { Select } from "@/shared/ui";
 import { useMemo } from "react";
@@ -80,9 +80,9 @@ export function Pagination({
 
   return (
     <div className="flex justify-between items-center">
-      <Text>
+      <p className="text-sm text-gray-500 dark:text-gray-500">
         Showing {pagesCount === 0 ? 0 : pageIndex + 1} of {pagesCount}
-      </Text>
+      </p>
       <div className="flex gap-1">
         <Select
           components={{ SingleValue }}
@@ -103,7 +103,6 @@ export function Pagination({
             onClick={() => setPageIndex(0)}
             disabled={pageIndex == 0}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -112,7 +111,6 @@ export function Pagination({
             onClick={() => setPageIndex(pageIndex - 1)}
             disabled={pageIndex == 0}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -121,7 +119,6 @@ export function Pagination({
             onClick={() => setPageIndex(pageIndex + 1)}
             disabled={pageIndex == pagesCount - 1}
             size="xs"
-            color="gray"
             variant="secondary"
           />
           <Button
@@ -130,17 +127,15 @@ export function Pagination({
             onClick={() => setPageIndex(pagesCount - 1)}
             disabled={pageIndex == pagesCount - 1}
             size="xs"
-            color="gray"
             variant="secondary"
           />
         </div>
         {isRefreshAllowed && (
           <Button
             icon={ArrowPathIcon}
-            color="orange"
             size="xs"
             disabled={isRefreshing}
-            loading={isRefreshing}
+            isLoading={isRefreshing}
             onClick={async () => onRefresh?.()}
             title="Refresh"
           />

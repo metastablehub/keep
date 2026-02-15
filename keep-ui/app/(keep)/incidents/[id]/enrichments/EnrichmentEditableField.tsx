@@ -1,7 +1,8 @@
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { xor } from "lodash";
-import { Badge, Icon, TextInput } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { Button } from "@/components/ui";
 import { FiSave, FiTrash2, FiX } from "react-icons/fi";
 import { MdModeEdit } from "react-icons/md";
@@ -104,16 +105,14 @@ export const EnrichmentEditableField = ({
           className="leading-none p-2 rounded-md"
           variant="secondary"
           disabled={!(fieldName && stringedValue)}
-          tooltip="Save"
-          icon={() => (
-            <Icon icon={FiSave} className={`w-4 h-4 text-orange-500`} />
-          )}
+          title="Save"
+          icon={FiSave}
           onClick={handleSave}
         />
         <Button
           className="leading-none p-2 rounded-md"
           variant="destructive"
-          tooltip="Cancel"
+          title="Cancel"
           icon={FiX}
           onClick={handleCancel}
         />
@@ -133,7 +132,7 @@ export const EnrichmentEditableField = ({
                 : value.map((item: string) => (
                     <Badge
                       key={item}
-                      color="orange"
+                      variant="warning"
                       size="sm"
                       className="cursor-pointer"
                       onClick={() => filterBy(fieldName, item)}
@@ -146,22 +145,18 @@ export const EnrichmentEditableField = ({
           <Button
             variant="light"
             className="text-gray-500 leading-none p-2 rounded-md prevent-row-click hover:bg-slate-200 [&>[role='tooltip']]:z-50 transition-opacity duration-100 opacity-0 group-hover:opacity-100"
-            tooltip="Edit"
+            title="Edit"
             onClick={() => setEditMode(true)}
-            icon={() => (
-              <Icon icon={MdModeEdit} className={`w-4 h-4 text-orange-500`} />
-            )}
+            icon={MdModeEdit}
           />
 
           {onDelete && (
             <Button
               variant="light"
               className="text-gray-500 leading-none p-2 rounded-md prevent-row-click hover:bg-slate-200 [&>[role='tooltip']]:z-50 transition-opacity duration-100 opacity-0 group-hover:opacity-100"
-              tooltip="Un-enrich"
+              title="Un-enrich"
               onClick={handleUnenrich}
-              icon={() => (
-                <Icon icon={FiTrash2} className={`w-4 h-4 text-red-500`} />
-              )}
+              icon={FiTrash2}
             />
           )}
         </div>

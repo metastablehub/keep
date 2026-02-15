@@ -1,5 +1,5 @@
 import { TopologyApplication } from "@/app/(keep)/topology/model";
-import { Card, Subtitle, Title } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 
 export function ApplicationCard({
   application,
@@ -12,8 +12,8 @@ export function ApplicationCard({
     <Card className="flex flex-col">
       <div className="flex justify-between">
         <div>
-          <Title>{application.name}</Title>
-          <Subtitle>{application.description}</Subtitle>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">{application.name}</h3>
+          <p className="text-gray-500 dark:text-gray-400">{application.description}</p>
           <div>
             Services:{" "}
             {application.services.map((service) => service.name).join(", ")}

@@ -1,14 +1,15 @@
+/* TODO: MultiSelect, MultiSelectItem - migrate per mapping rules */
+import { MultiSelect, MultiSelectItem } from "@tremor/react";
 import {
   Button,
-  MultiSelect,
-  MultiSelectItem,
-  NumberInput,
   Select,
+  SelectContent,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
   Switch,
-  Text,
-  TextInput,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import { Controller, get, useFormContext } from "react-hook-form";
 import { AlertDto } from "@/entities/alerts/model";
 import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
@@ -64,7 +65,7 @@ export const CorrelationForm = ({
   return (
     <div className="flex flex-col gap-y-4 flex-1">
       <fieldset className="grid grid-cols-2">
-        <label className="text-tremor-default mr-10 font-medium text-tremor-content-strong">
+        <label className="text-sm mr-10 font-medium text-gray-900 dark:text-gray-50">
           Correlation name <span className="text-red-500">*</span>
           <TextInput
             type="text"
@@ -80,36 +81,42 @@ export const CorrelationForm = ({
 
         <span className="grid grid-cols-2 gap-x-2">
           <legend
-            className="text-tremor-default font-medium text-tremor-content-strong flex items-center col-span-2 truncate"
+            className="text-sm font-medium text-gray-900 dark:text-gray-50 flex items-center col-span-2 truncate"
             title="Append to the same Incident if delay between alerts is below"
           >
             Append to the same Incident if delay between alerts is below{" "}
             <Button
               className="cursor-default ml-2"
               type="button"
-              tooltip="When the first alert arrives, Keep calculates the timespan. Any new alert within this timeframe will correlate into the same incident. The timeframe cannot exceed 90 days."
-              icon={QuestionMarkCircleIcon}
+              title="When the first alert arrives, Keep calculates the timespan. Any new alert within this timeframe will correlate into the same incident. The timeframe cannot exceed 90 days."
               size="xs"
               variant="light"
-              color="slate"
-            />
+            >
+              <QuestionMarkCircleIcon className="size-4" aria-hidden="true" />
+            </Button>
           </legend>
 
-          <NumberInput
+          <input
+            type="number"
             defaultValue={5}
             min={1}
-            className="mt-2"
+            className="mt-2 w-full rounded-md border border-gray-300 dark:border-gray-800 px-3 py-2 text-sm"
             {...register("timeAmount", { validate: (value) => value > 0 })}
           />
           <Controller
             control={control}
             name="timeUnit"
             render={({ field: { value, onChange } }) => (
-              <Select value={value} onValueChange={onChange} className="mt-2">
+              <Select value={value} onValueChange={onChange}>
+                <SelectTrigger className="mt-2">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
                 <SelectItem value="seconds">Seconds</SelectItem>
                 <SelectItem value="minutes">Minutes</SelectItem>
                 <SelectItem value="hours">Hours</SelectItem>
                 <SelectItem value="days">Days</SelectItem>
+                </SelectContent>
               </Select>
             )}
           />
@@ -117,17 +124,17 @@ export const CorrelationForm = ({
       </fieldset>
       <fieldset className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-tremor-default mr-10 font-medium text-tremor-content-strong flex items-center">
+          <label className="text-sm mr-10 font-medium text-gray-900 dark:text-gray-50 flex items-center">
             Incident name template
             <Button
               className="cursor-default ml-2"
               type="button"
-              tooltip="You can use alert fields in the template by wrapping them in curly braces, e.g. 'Incident on hosts {{ alert.host }}'. With two alerts from hosts 'host1' and 'host2', the incident name would be 'Incident on hosts host1, host2'. Default: correlation rule name will be used."
-              icon={QuestionMarkCircleIcon}
+              title="You can use alert fields in the template by wrapping them in curly braces, e.g. 'Incident on hosts {{ alert.host }}'. With two alerts from hosts 'host1' and 'host2', the incident name would be 'Incident on hosts host1, host2'. Default: correlation rule name will be used."
               size="xs"
               variant="light"
-              color="slate"
-            />
+            >
+              <QuestionMarkCircleIcon className="size-4" aria-hidden="true" />
+            </Button>
           </label>
           <TextInput
             type="text"
@@ -146,17 +153,17 @@ export const CorrelationForm = ({
           />
         </div>
         <div>
-          <label className="text-tremor-default mr-10 font-medium text-tremor-content-strong flex items-center">
+          <label className="text-sm mr-10 font-medium text-gray-900 dark:text-gray-50 flex items-center">
             Incident prefix
             <Button
               className="cursor-default ml-2"
               type="button"
-              tooltip="Incident prefix will be added to the incident name with a running number. For example, if the incident prefix is ACME and the incident name is 'Incident on hosts host1, host2', the incident name will be 'ACME-1 - Incident on hosts host1, host2'."
-              icon={QuestionMarkCircleIcon}
+              title="Incident prefix will be added to the incident name with a running number. For example, if the incident prefix is ACME and the incident name is 'Incident on hosts host1, host2', the incident name will be 'ACME-1 - Incident on hosts host1, host2'."
               size="xs"
               variant="light"
-              color="slate"
-            />
+            >
+              <QuestionMarkCircleIcon className="size-4" aria-hidden="true" />
+            </Button>
           </label>
           <TextInput
             type="text"
@@ -187,7 +194,7 @@ export const CorrelationForm = ({
       <fieldset className="grid grid-cols-3">
         <div className="mr-10">
           <label
-            className="flex items-center text-tremor-default font-medium text-tremor-content-strong truncate"
+            className="flex items-center text-sm font-medium text-gray-900 dark:text-gray-50 truncate"
             htmlFor="groupedAttributes"
             title="Select attribute(s) to group by"
           >
@@ -196,12 +203,12 @@ export const CorrelationForm = ({
               <Button
                 className="cursor-default ml-2"
                 type="button"
-                tooltip="Attributes are used to distinguish between incidents. For example, grouping by 'host' will correlate alerts with hostX and hostY into separate incidents. Attributes cannot be calculated without alerts."
-                icon={QuestionMarkCircleIcon}
+                title="Attributes are used to distinguish between incidents. For example, grouping by 'host' will correlate alerts with hostX and hostY into separate incidents. Attributes cannot be calculated without alerts."
                 size="xs"
                 variant="light"
-                color="slate"
-              />
+              >
+                <QuestionMarkCircleIcon className="size-4" aria-hidden="true" />
+              </Button>
             )}
           </label>
           <Controller
@@ -226,7 +233,7 @@ export const CorrelationForm = ({
 
         <div className="mr-10">
           <label
-            className="flex items-center text-tremor-default font-medium text-tremor-content-strong"
+            className="flex items-center text-sm font-medium text-gray-900 dark:text-gray-50"
             htmlFor="resolveOn"
           >
             Resolve on{" "}
@@ -236,7 +243,11 @@ export const CorrelationForm = ({
             control={control}
             name="resolveOn"
             render={({ field: { value, onChange } }) => (
-              <Select value={value} onValueChange={onChange} className="mt-2">
+              <Select value={value} onValueChange={onChange}>
+                <SelectTrigger className="mt-2 w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
                 <SelectItem value="never">No auto-resolution</SelectItem>
                 <SelectItem value="all_resolved">
                   All alerts resolved
@@ -247,6 +258,7 @@ export const CorrelationForm = ({
                 <SelectItem value="last_resolved">
                   Last alert resolved
                 </SelectItem>
+                </SelectContent>
               </Select>
             )}
           />
@@ -254,7 +266,7 @@ export const CorrelationForm = ({
 
         <div>
           <label
-            className="flex items-center text-tremor-default font-medium text-tremor-content-strong"
+            className="flex items-center text-sm font-medium text-gray-900 dark:text-gray-50"
             htmlFor="resolveOn"
           >
             Start incident on{" "}
@@ -264,9 +276,14 @@ export const CorrelationForm = ({
             control={control}
             name="createOn"
             render={({ field: { value, onChange } }) => (
-              <Select value={value} onValueChange={onChange} className="mt-2">
+              <Select value={value} onValueChange={onChange}>
+                <SelectTrigger className="mt-2">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
                 <SelectItem value="any">Any condition met</SelectItem>
                 <SelectItem value="all">All conditions met</SelectItem>
+                </SelectContent>
               </Select>
             )}
           />
@@ -274,7 +291,7 @@ export const CorrelationForm = ({
 
         <div>
           <label
-            className="flex items-center text-tremor-default font-medium text-tremor-content-strong mt-1"
+            className="flex items-center text-sm font-medium text-gray-900 dark:text-gray-50 mt-1"
             htmlFor="threshold"
           >
             Alerts threshold{" "}
@@ -307,7 +324,7 @@ export const CorrelationForm = ({
 
         <div className="ml-2.5">
           <label
-            className="flex items-center text-tremor-default font-medium text-tremor-content-strong mt-1"
+            className="flex items-center text-sm font-medium text-gray-900 dark:text-gray-50 mt-1"
             htmlFor="assignee"
           >
             Auto-assign to user{" "}
@@ -320,14 +337,18 @@ export const CorrelationForm = ({
               <Select
                 value={value || ""}
                 onValueChange={onChange}
-                className="mt-2"
               >
+                <SelectTrigger className="mt-2">
+                  <SelectValue placeholder="No assignment" />
+                </SelectTrigger>
+                <SelectContent>
                 <SelectItem value="">No assignment</SelectItem>
                 {users.map((user) => (
                   <SelectItem key={user.email} value={user.email}>
                     {user.name || user.email}
                   </SelectItem>
                 ))}
+                </SelectContent>
               </Select>
             )}
           />
@@ -340,16 +361,15 @@ export const CorrelationForm = ({
           name="requireApprove"
           render={({ field: { value, onChange } }) => (
             <Switch
-              color="orange"
               id="requireManualApprove"
-              onChange={onChange}
+              onCheckedChange={onChange}
               checked={value}
             />
           )}
         />
 
         <label htmlFor="requireManualApprove" className="text-sm text-gray-500">
-          <Text>Created incidents require manual approve</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">Created incidents require manual approve</p>
         </label>
       </div>
       {tenantConfiguration?.["multi_level_enabled"] && (
@@ -358,12 +378,11 @@ export const CorrelationForm = ({
             control={control}
             name="multiLevel"
             render={({ field: { value, onChange } }) => (
-              <Switch
-                color="orange"
-                id="multiLevelCorrelation"
-                onChange={onChange}
-                checked={value}
-              />
+            <Switch
+              id="multiLevelCorrelation"
+              onCheckedChange={onChange}
+              checked={value}
+            />
             )}
           />
 
@@ -371,30 +390,34 @@ export const CorrelationForm = ({
             htmlFor="multiLevelCorrelation"
             className="text-sm text-gray-500"
           >
-            <Text>Multi-level correlation</Text>
+            <p className="text-sm text-gray-500 dark:text-gray-500">Multi-level correlation</p>
           </label>
         </div>
       )}
       {watch("multiLevel") && tenantConfiguration?.["multi_level_enabled"] && (
         <div>
-          <label className="text-tremor-default mr-10 font-medium text-tremor-content-strong flex items-center">
+          <label className="text-sm mr-10 font-medium text-gray-900 dark:text-gray-50 flex items-center">
             Multi-level property name
             <span className="text-red-500 ml-1">*</span>
             <Button
               className="cursor-default ml-2"
               type="button"
-              tooltip="The property name to use for the multi-level correlation. For example, if the property name is 'host', the correlation will be 'host1, host2'."
-              icon={QuestionMarkCircleIcon}
+              title="The property name to use for the multi-level correlation. For example, if the property name is 'host', the correlation will be 'host1, host2'."
               size="xs"
               variant="light"
-              color="slate"
-            />
+            >
+              <QuestionMarkCircleIcon className="size-4" aria-hidden="true" />
+            </Button>
           </label>
           <Controller
             control={control}
             name="multiLevelPropertyName"
             render={({ field: { value, onChange } }) => (
-              <Select value={value} onValueChange={onChange} className="mt-2">
+              <Select value={value} onValueChange={onChange}>
+                <SelectTrigger className="mt-2">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
                 {getMultiLevelKeys(
                   alertsFound[0],
                   watch("groupedAttributes")[0]
@@ -403,6 +426,7 @@ export const CorrelationForm = ({
                     {key}
                   </SelectItem>
                 ))}
+                </SelectContent>
               </Select>
             )}
           />

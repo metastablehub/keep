@@ -1,4 +1,4 @@
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 
 import {
   Drawer as TremorDrawer,

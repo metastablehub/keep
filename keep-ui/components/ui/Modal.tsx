@@ -1,14 +1,27 @@
 import React from "react";
 import {
-  DialogPanel,
   Dialog,
-  Text,
-  Badge,
-  Button,
-  DialogProps,
-} from "@tremor/react";
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/tremor-raw";
+import { Badge } from "@/components/tremor-raw";
+import { Button } from "@/components/tremor-raw";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { PageTitle } from "@/shared/ui/PageTitle";
+import { cx } from "@/shared/lib/utils";
+
+interface ModalProps {
+  children: React.ReactNode;
+  isOpen: boolean;
+  onClose: () => void;
+  beforeTitle?: string;
+  title?: string;
+  className?: string;
+  beta?: boolean;
+  description?: string;
+  "data-testid"?: string;
+}
 
 export default function Modal({
   children,
@@ -20,53 +33,46 @@ export default function Modal({
   beta = false,
   description,
   "data-testid": dataTestId,
-  ...props
-}: {
-  children: React.ReactNode;
-  isOpen: boolean;
-  onClose: () => void;
-  beforeTitle?: string;
-  title?: string;
-  className?: string;
-  beta?: boolean;
-  description?: string;
-  "data-testid"?: string;
-} & Omit<DialogProps, "open" | "onClose" | "static" | "children">) {
+}: ModalProps) {
   return (
-    <Dialog open={isOpen} onClose={onClose} {...props}>
-      <DialogPanel
-        className={`flex flex-col border-2 border-orange-300 rounded-lg ring-0 ${className}`}
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        className={cx("flex flex-col rounded-lg", className)}
         data-testid={dataTestId}
       >
         {title && (
-          <header className="flex flex-col mb-4">
+          <DialogHeader className="mb-4">
             {beforeTitle && (
-              <Text className="text-sm text-gray-500">{beforeTitle}</Text>
+              <p className="text-sm text-gray-500 dark:text-gray-500">{beforeTitle}</p>
             )}
             <div className="flex flex-row items-center justify-between gap-2">
-              <PageTitle>
+              <DialogTitle className="text-xl font-semibold line-clamp-2">
                 {title}
-                {beta && <Badge color="orange">Beta</Badge>}
-              </PageTitle>
+                {beta && (
+                  <Badge variant="warning" className="ml-2">
+                    Beta
+                  </Badge>
+                )}
+              </DialogTitle>
               <Button
-                variant="light"
-                color="gray"
+                variant="ghost"
                 size="xl"
-                className="aspect-square p-1 hover:bg-gray-100 hover:dark:bg-gray-400/10 rounded"
-                icon={XMarkIcon}
+                className="aspect-square p-1 hover:bg-gray-100 dark:hover:bg-gray-800 rounded"
                 onClick={(e) => {
                   e.preventDefault();
                   onClose();
                 }}
-              />
+              >
+                <XMarkIcon className="h-5 w-5" />
+              </Button>
             </div>
             {description && (
-              <Text className="text-sm text-gray-500">{description}</Text>
+              <DialogDescription>{description}</DialogDescription>
             )}
-          </header>
+          </DialogHeader>
         )}
         <div className="flex flex-col flex-1 min-h-0">{children}</div>
-      </DialogPanel>
+      </DialogContent>
     </Dialog>
   );
 }

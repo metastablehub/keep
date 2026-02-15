@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useAlerts } from "@/entities/alerts/model/useAlerts";
 import { ProviderImageUploader } from "./provider-image-uploader";
 import { ProviderImagesList } from "./provider-image-list";

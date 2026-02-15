@@ -1,4 +1,4 @@
-import { Badge } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { AlertDto } from "@/entities/alerts/model";
 import { DynamicImageProviderIcon } from "@/components/ui";
 
@@ -43,7 +43,7 @@ export const AlertsFoundBadge = ({
 
   if (totalAlertsFound === 0) {
     return (
-      <Badge className="mt-3 w-full" color="gray">
+      <Badge className="mt-3 w-full" variant="neutral">
         {isLoading ? "Getting your alerts..." : getNotFoundText()}
       </Badge>
     );
@@ -55,7 +55,7 @@ export const AlertsFoundBadge = ({
   );
 
   return (
-    <Badge className="mt-3 w-full" color="teal">
+    <Badge className="mt-3 w-full" variant="success">
       <span className={"flex items-center justify-center flex-wrap"}>
         {images.map((source, index) => (
           <DynamicImageProviderIcon

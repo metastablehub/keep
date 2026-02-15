@@ -1,5 +1,5 @@
 import { FC, ChangeEvent } from "react";
-import { TextInput } from "@tremor/react";
+import { TextInput } from "@/components/ui/TextInput";
 import { MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { useFilterContext } from "../../filter-context";
 

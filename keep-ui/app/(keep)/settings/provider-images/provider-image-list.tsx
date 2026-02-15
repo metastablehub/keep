@@ -6,7 +6,7 @@ import {
   TableHeaderCell,
   TableBody,
   TableCell,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
 import { EmptyStateCard } from "@/shared/ui/EmptyState/EmptyStateCard";
 import { PhotoIcon } from "@heroicons/react/24/outline";
 import { useProviderImages } from "@/entities/provider-images/model/useProviderImages";

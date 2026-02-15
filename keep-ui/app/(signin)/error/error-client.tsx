@@ -1,5 +1,4 @@
 import React from "react";
-import { Text } from "@tremor/react";
 import "../../globals.css";
 
 export type ErrorType =
@@ -37,28 +36,28 @@ export const AuthError = ({
 
   return (
     <div className="w-full">
-      <Text className="text-xl font-bold mb-4 text-center">
+      <p className="text-xl font-bold mb-4 text-center text-gray-900 dark:text-gray-50">
         {error === "Configuration"
           ? "Server Configuration Error"
           : "Authentication Error"}
-      </Text>
+      </p>
 
       <div className="w-full">
         <div className="w-full rounded-md bg-red-50 p-6">
-          <Text className="text-base text-red-500 text-center whitespace-pre-line mb-8">
+          <p className="text-base text-red-500 text-center whitespace-pre-line mb-8">
             {getErrorMessage(error)}
-          </Text>
+          </p>
           <div className="font-mono bg-red-100 p-2 rounded break-all">
             {authType && (
-              <Text className="text-base text-red-500">
+              <p className="text-base text-red-500">
                 AUTH_TYPE: {authType}
-              </Text>
+              </p>
             )}
             {authEnvVars &&
               Object.entries(authEnvVars).map(([key, value]) => (
-                <Text key={key} className="text-base text-red-500 mt-2">
+                <p key={key} className="text-base text-red-500 mt-2">
                   {key}: {value}
-                </Text>
+                </p>
               ))}
           </div>
         </div>

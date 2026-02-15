@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Title, Subtitle, Card, Button, TextInput } from "@tremor/react";
+import { Card, Button } from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
 import Loading from "@/app/(keep)/loading";
 import { User as AuthUser } from "next-auth";
 import { TiUserAdd } from "react-icons/ti";
@@ -124,7 +125,7 @@ export default function UsersSettings({
         </div>
         <div className="flex space-x-2 items-center">
           <Button
-            color="orange"
+            color="blue"
             size="md"
             icon={TiUserAdd}
             onClick={handleAddUserClick}

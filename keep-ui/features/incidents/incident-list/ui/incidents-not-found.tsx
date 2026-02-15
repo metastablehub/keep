@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { EmptyStateCard } from "@/shared/ui/EmptyState/EmptyStateCard";
 import { MdFlashOn } from "react-icons/md";
 import { useRouter } from "next/navigation";
@@ -33,7 +33,6 @@ export const IncidentsNotFoundPlaceholder = () => {
     >
       <div className="flex gap-2">
         <Button
-          color="orange"
           variant="secondary"
           size="md"
           onClick={() => {
@@ -43,7 +42,6 @@ export const IncidentsNotFoundPlaceholder = () => {
           Correlate Alerts Manually
         </Button>
         <Button
-          color="orange"
           variant="primary"
           size="md"
           onClick={() => {

@@ -2,7 +2,7 @@
 
 import { use } from "react";
 
-import { Card, Title, Badge, Icon, Subtitle } from "@tremor/react";
+import { Card, Badge } from "@/components/tremor-raw";
 import { LogViewer } from "@/components/LogViewer";
 import { useEnrichmentEvent } from "@/utils/hooks/useEnrichmentEvents";
 import { Link } from "@/components/ui";
@@ -36,17 +36,17 @@ export default function MappingExecutionDetailsPage(props: {
   return (
     <div className="p-4 space-y-4">
       <div>
-        <Subtitle className="text-sm">
+        <p className="text-gray-500 dark:text-gray-400 text-sm">
           <Link href="/mapping">All Rules</Link>{" "}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+          <ArrowRightIcon className="size-4" />{" "}
           {rule?.name || `Rule ${params.rule_id}`}{" "}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+          <ArrowRightIcon className="size-4" />{" "}
           <Link href={`/mapping/${params.rule_id}/executions`}>Executions</Link>{" "}
-          <Icon icon={ArrowRightIcon} color="gray" size="xs" />{" "}
+          <ArrowRightIcon className="size-4" />{" "}
           {execution.enrichment_event.id}
-        </Subtitle>
+        </p>
         <div className="flex items-center justify-between">
-          <Title>Execution Details</Title>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Execution Details</h3>
           <div className="flex items-center space-x-2">
             <span>Status:</span>
             {getIconForStatusString(execution.enrichment_event.status)}
@@ -57,7 +57,7 @@ export default function MappingExecutionDetailsPage(props: {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="lg:col-span-2">
           <Card>
-            <Title>Logs</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Logs</h3>
             <LogViewer logs={execution.logs || []} />
           </Card>
         </div>
@@ -75,13 +75,13 @@ export default function MappingExecutionDetailsPage(props: {
                 </Link>
               </span>
             </div>
-            <Title>Enriched Fields</Title>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Enriched Fields</h3>
             <div className="space-y-2 mt-2">
               {Object.entries(
                 execution.enrichment_event.enriched_fields || {}
               ).map(([key, value]) => (
                 <div key={key}>
-                  <Badge color="orange" size="sm">
+                  <Badge variant="warning" size="sm">
                     {key}
                   </Badge>
                   <div className="mt-1 text-sm">{JSON.stringify(value)}</div>

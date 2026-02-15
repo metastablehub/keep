@@ -14,7 +14,7 @@ import {
   ResultMessage,
   TextMessage,
 } from "@copilotkit/runtime-client-gql";
-import { Button, Card } from "@tremor/react";
+import { Button, Card } from "@/components/tremor-raw";
 import { useIncidentActions } from "@/entities/incidents/model";
 import { TraceData, SimpleTraceViewer } from "@/shared/ui/TraceViewer";
 import { useProviders } from "@/utils/hooks/useProviders";
@@ -356,7 +356,7 @@ export function IncidentChat({
     render: ({ status, result }) => {
       if (status === "executing" || status === "inProgress") {
         return (
-          <Button color="slate" size="lg" disabled loading>
+          <Button variant="secondary" size="lg" disabled isLoading>
             Loading...
           </Button>
         );
@@ -443,11 +443,11 @@ export function IncidentChat({
 
           const button = document.createElement("button");
           button.className =
-            "p-1 hover:bg-tremor-background-muted rounded-full transition-colors group relative";
+            "p-1 hover:bg-gray-50 dark:hover:bg-gray-900 rounded-full transition-colors group relative";
 
           const tooltip = document.createElement("span");
           tooltip.className =
-            "invisible group-hover:visible absolute bottom-full right-0 whitespace-nowrap rounded bg-tremor-background-emphasis px-2 py-1 text-xs text-tremor-background";
+            "invisible group-hover:visible absolute bottom-full right-0 whitespace-nowrap rounded bg-gray-700 dark:bg-gray-300 px-2 py-1 text-xs text-white dark:text-black";
           tooltip.textContent = "Add to RCA";
 
           const svg = document.createElementNS(

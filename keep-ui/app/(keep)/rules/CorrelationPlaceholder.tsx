@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { CorrelationSidebar } from "./CorrelationSidebar";
 import { PlaceholderSankey } from "./ui/PlaceholderSankey";
 import { PlusIcon } from "@heroicons/react/20/solid";
@@ -22,7 +22,6 @@ export const CorrelationPlaceholder = () => {
       >
         <Button
           className="mb-10"
-          color="orange"
           variant="primary"
           size="md"
           onClick={() => onCorrelationClick()}

@@ -1,5 +1,4 @@
 "use client";
-import { Title } from "@tremor/react";
 import { Providers, Provider } from "@/shared/api/providers";
 import { useEffect, useState } from "react";
 import ProviderForm from "./provider-form";
@@ -104,7 +103,7 @@ const ProvidersTiles = ({
   return (
     <div>
       <div className="flex items-center mb-2.5">
-        <Title>{title}</Title>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">{title}</h3>
         {linkedProvidersMode && (
           <div className="relative">
             <Tooltip

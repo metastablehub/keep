@@ -1,5 +1,4 @@
 import React from "react";
-import { Title } from "@tremor/react";
 import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { FacetProps } from "./alert-table-facet-types";
 import { FacetValue } from "./alert-table-facet-value";
@@ -46,7 +45,7 @@ export const Facet: React.FC<FacetProps> = ({
       >
         <div className="flex items-center space-x-2">
           <Icon className="size-5 -m-0.5 text-gray-600" />
-          <Title className="text-sm">{name}</Title>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-sm">{name}</h3>
         </div>
       </div>
 

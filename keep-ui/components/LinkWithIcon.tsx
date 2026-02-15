@@ -1,7 +1,7 @@
 import React, { AnchorHTMLAttributes, ReactNode, useState } from "react";
 import Link, { LinkProps } from "next/link";
 import { IconType } from "react-icons/lib";
-import { Badge, Icon } from "@tremor/react";
+import { Badge } from "@/components/tremor-raw";
 import { usePathname } from "next/navigation";
 import { Trashcan } from "@/components/icons";
 import clsx from "clsx";
@@ -99,24 +99,27 @@ export const LinkWithIcon = ({
         onClick={onClick}
         data-testid={`${testId}-link`}
       >
-        {onIconClick ? (
-          <button
-            onClick={handleIconClick}
-            className="flex items-center p-0 bg-transparent border-none cursor-pointer"
-            type="button"
-          >
-            <Icon className={iconClasses} icon={icon} />
-          </button>
-        ) : (
-          <Icon className={iconClasses} icon={icon} />
-        )}
+        {(() => {
+          const IconComponent = icon;
+          return onIconClick ? (
+            <button
+              onClick={handleIconClick}
+              className="flex items-center p-0 bg-transparent border-none cursor-pointer"
+              type="button"
+            >
+              <IconComponent className={clsx(iconClasses, "size-5")} />
+            </button>
+          ) : (
+            <IconComponent className={clsx(iconClasses, "size-5")} />
+          );
+        })()}
         <span className={textClasses}>{children}</span>
       </Link>
       <div className="flex items-center">
         {count !== undefined && count !== null && (
           <Badge
             size="xs"
-            color="orange"
+            variant="warning"
             data-testid={`${testId}-badge`}
             className="px-1 mr-0.5 min-w-5"
           >
@@ -129,7 +132,7 @@ export const LinkWithIcon = ({
           </Badge>
         )}
         {isBeta && (
-          <Badge color="orange" size="xs" className="ml-1">
+          <Badge variant="warning" size="xs" className="ml-1">
             Beta
           </Badge>
         )}

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { Globe, Database, Cpu } from "lucide-react";
 import { TraceData } from "./Trace";
-import { Card } from "@tremor/react";
+import { Card } from "@/components/tremor-raw";
 import {
   TooltipProvider,
   TooltipTrigger,

@@ -1,6 +1,6 @@
 import React from "react";
 import { ChangeEvent, useRef, useState } from "react";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/ui/Modal";
@@ -145,7 +145,6 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
           />
           <Button
             className="mt-2"
-            color="orange"
             size="md"
             variant="primary"
             onClick={() => handleWorkflowDefinitionString(workflowDefinition)}
@@ -157,7 +156,6 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
           <h3>Or just try some from Keep examples:</h3>
           <Button
             className="mt-2"
-            color="orange"
             size="md"
             variant="secondary"
             icon={ArrowRightIcon}
@@ -168,7 +166,6 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
 
           <Button
             className="mt-2"
-            color="orange"
             size="md"
             variant="secondary"
             icon={ArrowRightIcon}
@@ -191,7 +188,6 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
         <div className="mt-4">
           <Button
             className="mt-2"
-            color="orange"
             variant="secondary"
             onClick={() => onClose()}
           >

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import { WidgetData, WidgetType } from "../../types";
 import { usePresetAlertsCount } from "@/features/presets/custom-preset-links";
 import { useDashboardPreset } from "@/utils/hooks/useDashboardPresets";
-import { Button, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { FireIcon } from "@heroicons/react/24/outline";
 import { DynamicImageProviderIcon } from "@/components/ui";
 import { getStatusColor, getStatusIcon } from "@/shared/lib/status-utils";
@@ -65,14 +65,15 @@ const WidgetAlertsTable: React.FC<WidgetAlertsTableProps> = ({
       status: {
         gridColumnTemplate: "min-content",
         renderHeader: () => <div className="min-w-4"></div>,
-        renderValue: (alert: any) => (
-          <Icon
-            icon={getStatusIcon(alert.status, alert.isNoisy)}
-            size="sm"
-            color={getStatusColor(alert.status)}
-            className="!p-0"
-          />
-        ),
+        renderValue: (alert: any) => {
+          const StatusIconComponent = getStatusIcon(alert.status, alert.isNoisy);
+          return (
+            <StatusIconComponent
+              className="size-5 !p-0"
+              style={{ color: getStatusColor(alert.status) }}
+            />
+          );
+        },
       },
       source: {
         gridColumnTemplate: "min-content",

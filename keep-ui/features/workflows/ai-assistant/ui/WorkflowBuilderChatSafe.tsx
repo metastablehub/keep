@@ -1,7 +1,6 @@
 import { useConfig } from "@/utils/hooks/useConfig";
 import Image from "next/image";
 import { SparklesIcon } from "@heroicons/react/24/outline";
-import { Text, Title } from "@tremor/react";
 import { Link } from "@/components/ui";
 import { DefinitionV2 } from "@/entities/workflows";
 import {
@@ -38,8 +37,8 @@ export function WorkflowBuilderChatSafe({
         <div className="flex flex-col items-center justify-center h-full z-10">
           <div className="flex flex-col items-center justify-center bg-[radial-gradient(circle,white_50%,transparent)] p-8 rounded-lg aspect-square">
             <SparklesIcon className="size-10 text-orange-500" />
-            <Title>AI is disabled</Title>
-            <Text>Contact us to enable AI for you.</Text>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">AI is disabled</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-500">Contact us to enable AI for you.</p>
             <Link
               href="https://slack.keephq.dev/"
               target="_blank"

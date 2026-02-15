@@ -17,8 +17,8 @@ export function TabLinkNavigation({
       <nav
         className={twMerge(
           "justify-start flex border-b space-x-4",
-          "border-tremor-border dark:border-dark-tremor-border",
-          "sticky xl:-top-10 -top-4 bg-tremor-background-muted",
+          "border-gray-200 dark:border-gray-800",
+          "sticky xl:-top-10 -top-4 bg-gray-50 dark:bg-gray-900",
           className
         )}
         role="tablist"

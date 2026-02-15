@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-table";
 import {
   Badge,
-  Button,
   Callout,
   Card,
   Table,
@@ -19,7 +18,8 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { Button } from "@/components/ui";
 import { WorkflowExecutionDetail } from "@/shared/api/workflow-executions";
 import { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
@@ -168,7 +168,7 @@ export default function IncidentWorkflowTable({ incident }: Props) {
         return triggered_by ? (
           <div className="flex items-center gap-2 flex-wrap">
             {details.map((detail, index) => (
-              <Badge key={index} className="px-3 py-1" color="orange">
+              <Badge key={index} className="px-3 py-1" variant="warning">
                 {detail}
               </Badge>
             ))}
@@ -203,7 +203,7 @@ export default function IncidentWorkflowTable({ incident }: Props) {
             className="m-4"
             title="No Workflows"
             icon={ExclamationTriangleIcon}
-            color="orange"
+            variant="warning"
           >
             No workflows have been executed for this incident yet.
           </Callout>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Callout, Text, Title } from "@tremor/react";
+import { Button, Callout } from "@/components/tremor-raw";
 import Modal from "@/components/ui/Modal";
 import { useEffect, useState } from "react";
 import { IncidentDto } from "@/entities/incidents/model";
@@ -177,12 +177,12 @@ export function ManualRunWorkflowModal({
     return (
       <components.Option {...props}>
         <div className="flex justify-between">
-          <Title className="max-w-[300px] overflow-ellipsis">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 max-w-[300px] overflow-ellipsis">
             {workflow.name}
-          </Title>
+          </h3>
           <small>by {workflow.created_by}</small>
         </div>
-        <Text>{workflow.description}</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">{workflow.description}</p>
         <div className="pt-2 flex gap-1">
           {workflow.triggers.map((trigger: Trigger) => (
             <WorkflowTriggerBadge
@@ -231,7 +231,7 @@ export function ManualRunWorkflowModal({
               {filteredWorkflows.length !== workflows?.length && (
                 <Callout
                   title="For your information"
-                  color="yellow"
+                  variant="warning"
                   className="mb-2 text-xs"
                   icon={InfoCircledIcon}
                 >
@@ -279,7 +279,7 @@ export function ManualRunWorkflowModal({
       {/* Always show workflow inputs when available - whether from direct workflow or selected workflow */}
       {workflowInputs.length > 0 ? (
         <div className="mt-4 flex flex-col gap-2">
-          <Text className="font-bold">Inputs required to run the workflow</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500 font-bold">Inputs required to run the workflow</p>
           <WorkflowInputFields
             workflowInputs={workflowInputs}
             inputValues={inputValues}
@@ -288,17 +288,16 @@ export function ManualRunWorkflowModal({
         </div>
       ) : effectiveWorkflow ? (
         <div className="mt-4 text-center py-4">
-          <Text>This workflow does not require any inputs</Text>
+          <p className="text-sm text-gray-500 dark:text-gray-500">This workflow does not require any inputs</p>
         </div>
       ) : null}
 
       <div className="flex justify-end gap-2 mt-4">
-        <Button onClick={clearAndClose} color="orange" variant="secondary">
+        <Button onClick={clearAndClose} variant="secondary">
           Cancel
         </Button>
         <Button
           onClick={handleRun}
-          color="orange"
           disabled={
             !effectiveWorkflow ||
             (workflowInputs.length > 0 &&

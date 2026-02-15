@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Icon } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { useRouter } from "next/navigation";
 import { MdArrowForwardIos } from "react-icons/md";
 import { useConfig } from "utils/hooks/useConfig";
@@ -53,7 +53,6 @@ const WorkflowsEmptyState = () => {
           <Button
             icon={PlusIcon}
             className="mt-4 px-6 py-2"
-            color="orange"
             variant="primary"
             onClick={() => {
               router.push("/workflows/builder");
@@ -70,7 +69,7 @@ const WorkflowsEmptyState = () => {
                 className="flex items-center p-2 bg-white hover:bg-gray-100 transition cursor-pointer gap-4"
               >
                 <div className="flex flex-row items-center gap-2">
-                  <Icon icon={link.icon} className="w-4 h-4 text-gray-500" />
+                  <link.icon className="w-4 h-4 text-gray-500" />
                   <p className="truncate">{link.label}</p>
                 </div>
                 <span className="ml-auto flex items-center">

@@ -8,7 +8,7 @@ import { STATIC_PRESETS_NAMES } from "@/entities/presets/model/constants";
 import { Preset } from "@/entities/presets/model/types";
 import { usePresets } from "@/entities/presets/model/usePresets";
 import { CopilotKit } from "@copilotkit/react-core";
-import { Button } from "@tremor/react";
+import { Button } from "@/components/tremor-raw";
 import { PushAlertToServerModal } from "@/features/alerts/simulate-alert";
 import { AlertErrorEventModal } from "@/features/alerts/alert-error-event-process";
 import { GrTest } from "react-icons/gr";
@@ -161,12 +161,11 @@ export function AlertPresetManager({
 
         <Button
           variant="secondary"
-          tooltip="Test alerts"
+          title="Test alerts"
           size="sm"
           icon={GrTest}
           onClick={handleAddAlertModalOpen}
           className="ml-2"
-          color="orange"
         ></Button>
 
         {/* Group expansion toggle button */}
@@ -176,13 +175,12 @@ export function AlertPresetManager({
             variant="secondary"
             onClick={onToggleAllGroups}
             icon={areAllGroupsExpanded() ? ChevronUpIcon : ChevronDownIcon}
-            tooltip={
+            title={
               areAllGroupsExpanded()
                 ? "Collapse all groups"
                 : "Expand all groups"
             }
             className="ml-2"
-            color="orange"
           >
             {areAllGroupsExpanded() ? "Collapse All" : "Expand All"}
           </Button>
@@ -208,7 +206,7 @@ export function AlertPresetManager({
       <Modal
         isOpen={isPresetModalOpen}
         onClose={handlePresetModalClose}
-        className="w-[40%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-tremor bg-white p-6 text-left align-middle shadow-tremor transition-all rounded-xl"
+        className="w-[40%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
       >
         <CopilotKit runtimeUrl="/api/copilotkit">
           <CreateOrUpdatePresetForm

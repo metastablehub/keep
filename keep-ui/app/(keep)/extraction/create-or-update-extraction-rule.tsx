@@ -1,18 +1,15 @@
 "use client";
 
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
+// TODO: Migrate NumberInput from @tremor/react - using input type="number" for now
 import {
-  NumberInput,
-  TextInput,
-  Textarea,
   Divider,
-  Subtitle,
-  Text,
   Button,
-  Icon,
   Switch,
   Badge,
-} from "@tremor/react";
+} from "@/components/tremor-raw";
+import { TextInput } from "@/components/ui/TextInput";
+import { Textarea } from "@/components/ui/Textarea";
 import { FormEvent, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { ExtractionRule } from "./model";
@@ -137,59 +134,57 @@ export default function CreateOrUpdateExtractionRule({
       className="py-2 h-full overflow-y-auto"
       onSubmit={editMode ? updateExtraction : addExtraction}
     >
-      <Subtitle>Extraction Metadata</Subtitle>
+      <p className="text-gray-500 dark:text-gray-400">Extraction Metadata</p>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Name<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <TextInput
           placeholder="Extraction Name"
           required={true}
           value={extractionName}
-          onValueChange={setExtractionName}
+          onChange={(e) => setExtractionName(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text>Description</Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">Description</p>
         <Textarea
           placeholder="Extraction Description"
           value={mapDescription}
-          onValueChange={setMapDescription}
+          onChange={(e) => setMapDescription(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Priority
-          <Icon
-            icon={InformationCircleIcon}
-            size="xs"
-            color="gray"
-            tooltip="Higher priority will be executed first"
+          <InformationCircleIcon
+            className="size-4 text-gray-500 inline ml-1"
+            title="Higher priority will be executed first"
           />
-        </Text>
-        <NumberInput
+        </p>
+        <input
+          type="number"
           placeholder="Priority"
           required={true}
           value={priority}
-          onValueChange={setPriority}
+          onChange={(e) => setPriority(parseInt(e.target.value, 10) || 0)}
           min={0}
           max={100}
+          className="w-full rounded-md border border-gray-300 dark:border-gray-800 px-3 py-2 text-sm"
         />
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Pre-formatting
-          <Icon
-            icon={InformationCircleIcon}
-            size="xs"
-            color="gray"
-            tooltip="Whether this rule should be applied before or after the alert is standardized."
+          <InformationCircleIcon
+            className="size-4 text-gray-500 inline ml-1"
+            title="Whether this rule should be applied before or after the alert is standardized."
           />
-        </Text>
-        <Switch checked={isPreFormatting} onChange={setIsPreFormatting} />
+        </p>
+        <Switch checked={isPreFormatting} onCheckedChange={setIsPreFormatting} />
       </div>
       <Divider />
-      <Subtitle className="mt-2.5 flex items-center">
+      <p className="text-gray-500 dark:text-gray-400 mt-2.5 flex items-center">
         Extraction Definition{" "}
         <a
           href={`${
@@ -197,52 +192,47 @@ export default function CreateOrUpdateExtractionRule({
           }/overview/enrichment/extraction`}
           target="_blank"
         >
-          <Icon
-            icon={InformationCircleIcon}
-            variant="simple"
-            color="gray"
-            size="sm"
-            tooltip="See extractions documentation for more information"
+          <InformationCircleIcon
+            className="size-5 text-gray-500"
+            title="See extractions documentation for more information"
           />
         </a>
-      </Subtitle>
+      </p>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Attribute<span className="text-red-500 text-xs">*</span>
-        </Text>
+        </p>
         <TextInput
           placeholder="Event attribute name to extract from"
           required={true}
           value={attribute}
-          onValueChange={setAttribute}
+          onChange={(e) => setAttribute(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Regex<span className="text-red-500 text-xs">*</span>
           <a
             href="https://docs.python.org/3.11/library/re.html#match-objects"
             target="_blank"
           >
-            <Icon
-              icon={InformationCircleIcon}
-              size="xs"
-              color="gray"
-              tooltip="Python regex pattern for group matching"
+            <InformationCircleIcon
+              className="size-4 text-gray-500 inline ml-1"
+              title="Python regex pattern for group matching"
             />
           </a>
-        </Text>
+        </p>
         <TextInput
           placeholder="The regex rule to extract by"
           required={true}
           value={regex}
           error={extractedAttributes.length === 0 && regex !== ""}
           errorMessage="Invalid regex pattern. Must contain named groups."
-          onValueChange={setRegex}
+          onChange={(e) => setRegex(e.target.value)}
         />
       </div>
       <div className="mt-2.5">
-        <Text>
+        <p className="text-sm text-gray-500 dark:text-gray-500">
           Condition
           <a
             href={`${
@@ -250,15 +240,12 @@ export default function CreateOrUpdateExtractionRule({
             }/overview/presets`}
             target="_blank"
           >
-            <Icon
-              icon={InformationCircleIcon}
-              variant="simple"
-              color="gray"
-              size="xs"
-              tooltip="CEL based condition"
+            <InformationCircleIcon
+              className="size-4 text-gray-500 inline ml-1"
+              title="CEL based condition"
             />
           </a>
-        </Text>
+        </p>
         <div className="mb-5">
           <AlertsRulesBuilder
             defaultQuery={condition}
@@ -271,17 +258,17 @@ export default function CreateOrUpdateExtractionRule({
         </div>
       </div>
       <div className="mt-2.5">
-        <Text>Extracted Attributes</Text>
-        <Text className="text-xs">
+        <p className="text-sm text-gray-500 dark:text-gray-500">Extracted Attributes</p>
+        <p className="text-sm text-gray-500 dark:text-gray-500 text-xs">
           (I.e., attributes that will be added to matching incoming events)
-        </Text>
+        </p>
         <div className="flex flex-col gap-1 py-1">
           {extractedAttributes.length === 0 ? (
-            <Badge color="gray">...</Badge>
+            <Badge variant="neutral">...</Badge>
           ) : (
-            extractedAttributes.map((attribute) => (
-              <Badge key={attribute} color="orange">
-                {attribute}
+            extractedAttributes.map((attr) => (
+              <Badge key={attr} variant="warning">
+                {attr}
               </Badge>
             ))
           )}
@@ -289,7 +276,6 @@ export default function CreateOrUpdateExtractionRule({
       </div>
       <div className={"space-x-1 flex flex-row justify-end items-center"}>
         <Button
-          color="orange"
           size="xs"
           variant="secondary"
           onClick={exitEditOrCreateMode}
@@ -298,7 +284,7 @@ export default function CreateOrUpdateExtractionRule({
         </Button>
         <Button
           disabled={!submitEnabled()}
-          color="orange"
+          color="blue"
           size="xs"
           type="submit"
         >
