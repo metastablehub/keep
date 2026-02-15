@@ -30,7 +30,7 @@ const TogglableLink = ({ children, disabledConfigKey }: TogglableLinkProps) => {
 
   if (isLoading || !tenantConfig) {
     return (
-      <div className="flex gap-2 items-center h-7 pl-3">
+      <div className="flex gap-2 items-center h-8 pl-3">
         <Skeleton className="min-h-5 min-w-5" />
         <Skeleton
           className="min-h-5 min-w-24"
@@ -72,19 +72,19 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
   }
 
   return (
-    <Disclosure as="div" className="space-y-0.5" defaultOpen>
-      <Disclosure.Button className="w-full flex justify-between items-center px-2">
+    <Disclosure as="div" className="space-y-1" defaultOpen>
+      <Disclosure.Button className="w-full flex justify-between items-center px-3">
         {({ open }) => (
           <>
             {tenantConfig && (
               <>
-                <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
-                  NOISE REDUCTION
-                </p>
+                <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+                  Noise Reduction
+                </span>
                 <IoChevronUp
                   className={clsx(
-                    { "rotate-180": open },
-                    "mr-2 text-slate-400"
+                    "size-3.5 text-gray-400 transition-transform",
+                    { "rotate-180": open }
                   )}
                 />
               </>
@@ -98,7 +98,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         )}
       </Disclosure.Button>
 
-      <Disclosure.Panel as="ul" className="space-y-0.5 p-1 pr-1">
+      <Disclosure.Panel as="ul" className="space-y-0.5 px-1">
         <TogglableLink
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_DEDUPLICATION}
         >
@@ -108,7 +108,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={IoMdGitMerge}
               testId="deduplication"
             >
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Deduplication</p>
+              Deduplication
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -117,7 +117,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/rules" icon={Rules} testId="rules">
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Correlations</p>
+              Correlations
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -126,7 +126,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/workflows" icon={Workflows} testId="workflows">
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Workflows</p>
+              Workflows
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -144,7 +144,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               }
               testId="service-topology"
             >
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Service Topology</p>
+              Service Topology
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -153,7 +153,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
         >
           <li>
             <LinkWithIcon href="/mapping" icon={Mapping} testId="mapping">
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Mapping</p>
+              Mapping
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -166,7 +166,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={ExportIcon}
               testId="extraction"
             >
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Extraction</p>
+              Extraction
             </LinkWithIcon>
           </li>
         </TogglableLink>
@@ -179,7 +179,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
               icon={FaVolumeMute}
               testId="maintenance"
             >
-              <p className="text-gray-500 dark:text-gray-400 text-xs">Maintenance Windows</p>
+              Maintenance Windows
             </LinkWithIcon>
           </li>
         </TogglableLink>

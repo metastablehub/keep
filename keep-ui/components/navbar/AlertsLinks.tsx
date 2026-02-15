@@ -77,21 +77,21 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
       <Disclosure as="div" className="space-y-1" defaultOpen>
         {({ open }) => (
           <>
-            <Disclosure.Button className="w-full flex justify-between items-center px-2">
+            <Disclosure.Button className="w-full flex justify-between items-center px-3">
               <div className="flex items-center relative group">
-                <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
+                <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
                   Alerts
-                </p>
+                </span>
                 <FiFilter
                   className={clsx(
-                    "absolute left-full ml-2 cursor-pointer text-gray-400 transition-opacity",
+                    "absolute left-full ml-2 cursor-pointer transition-opacity",
                     {
-                      "opacity-100 text-orange-500": storedTags.length > 0,
-                      "opacity-0 group-hover:opacity-100 group-hover:text-orange-500":
+                      "opacity-100 text-blue-500": storedTags.length > 0,
+                      "opacity-0 group-hover:opacity-100 text-gray-400 group-hover:text-blue-500":
                         storedTags.length === 0,
                     }
                   )}
-                  size={16}
+                  size={14}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleOpenModal();
@@ -99,13 +99,14 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
                 />
               </div>
               <IoChevronUp
-                className={clsx("mr-2 text-slate-400", {
-                  "rotate-180": open,
-                })}
+                className={clsx(
+                  "size-3.5 text-gray-400 transition-transform",
+                  { "rotate-180": open }
+                )}
               />
             </Disclosure.Button>
 
-            <Disclosure.Panel as="ul" className="space-y-0.5 p-1 pr-1">
+            <Disclosure.Panel as="ul" className="space-y-0.5 px-1">
               {shouldShowFeed && (
                 <li>
                   <LinkWithIcon
@@ -124,7 +125,7 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
                       }
                     }}
                   >
-                    <p className="text-gray-500 dark:text-gray-400 text-xs">Feed</p>
+                    Feed
                   </LinkWithIcon>
                 </li>
               )}
@@ -140,7 +141,7 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
         className="w-[30%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
       >
         <div className="space-y-2">
-          <p className="text-gray-500 dark:text-gray-400">Select tags to watch</p>
+          <p className="text-sm text-gray-700 dark:text-gray-300">Select tags to watch</p>
           <Callout title="" variant="warning">
             Customize your presets list by watching specific tags.
           </Callout>
@@ -161,7 +162,6 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
             <Button
               size="lg"
               variant="secondary"
-              className="!bg-orange-50 !text-orange-700 hover:!bg-orange-100"
               onClick={() => setIsTagModalOpen(false)}
               title="Close Modal"
             >
@@ -170,7 +170,6 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
             <Button
               size="lg"
               variant="primary"
-              className="!bg-orange-500 hover:!bg-orange-600"
               onClick={handleApplyTags}
               title="Apply Tags"
             >

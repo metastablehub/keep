@@ -83,32 +83,29 @@ export const DashboardLinks = () => {
 
   return (
     <Disclosure as="div" className="space-y-1" defaultOpen>
-      <Disclosure.Button className="w-full flex justify-between items-center px-2">
+      <Disclosure.Button className="w-full flex justify-between items-center px-3">
         {({ open }) => (
           <>
-            <div className="flex justify-between items-center w-full">
-              <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
+            <div className="flex items-center gap-x-2">
+              <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
                 Dashboards
-              </p>
-              <div className="flex items-center">
-                <Badge variant="warning" size="xs" className="ml-2 mr-2">
-                  Beta
-                </Badge>
-                <IoChevronUp
-                  className={clsx(
-                    { "rotate-180": open },
-                    "mr-2 text-slate-400"
-                  )}
-                />
-              </div>
+              </span>
+              <Badge variant="default" size="xs" className="text-[11px]">
+                Beta
+              </Badge>
             </div>
+            <IoChevronUp
+              className={clsx(
+                "size-3.5 text-gray-400 transition-transform",
+                { "rotate-180": open }
+              )}
+            />
           </>
         )}
       </Disclosure.Button>
       <Disclosure.Panel
         as="ul"
-        // pr-4 to make space for scrollbar
-        className="space-y-2 overflow-auto px-2 pr-4"
+        className="space-y-0.5 overflow-auto px-1 pr-3"
       >
         <DndContext
           sensors={sensors}
@@ -127,7 +124,7 @@ export const DashboardLinks = () => {
                 />
               ))
             ) : (
-              <p className="text-sm text-gray-500 dark:text-gray-500 text-xs max-w-[200px] px-2">
+              <p className="text-xs text-gray-500 dark:text-gray-500 max-w-[200px] px-2 py-1">
                 Dashboards will appear here when saved.
               </p>
             )}
@@ -136,8 +133,8 @@ export const DashboardLinks = () => {
         {/* TODO: use link instead of button */}
         <Button
           size="xs"
-          variant="secondary"
-          className="h-5 mx-2 !bg-orange-50 !text-orange-700 hover:!bg-orange-100"
+          variant="light"
+          className="mx-2 mt-1"
           onClick={handleCreateDashboard}
           icon={PlusIcon}
         >

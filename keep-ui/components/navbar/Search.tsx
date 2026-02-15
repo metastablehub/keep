@@ -102,7 +102,6 @@ export const Search = ({ session }: SearchProps) => {
   const docsUrl = configData?.KEEP_DOCS_URL || "https://docs.keephq.dev";
   const [isLoading, setIsLoading] = useState(false);
 
-  // Log session for debugging
   useEffect(() => {
     console.log("Search component session:", session);
   }, [session]);
@@ -173,7 +172,6 @@ export const Search = ({ session }: SearchProps) => {
   const switchTenant = async (tenantId: string) => {
     setIsLoading(true);
     try {
-      // Use the tenant-switch provider to change tenants
       let sessionAsJson = JSON.stringify(session);
       const result = await signIn("tenant-switch", {
         redirect: false,
@@ -184,7 +182,6 @@ export const Search = ({ session }: SearchProps) => {
       if (result?.error) {
         console.error("Error switching tenant:", result.error);
       } else {
-        // new tenant, let's reload the page
         window.location.reload();
       }
     } catch (error) {
@@ -198,7 +195,7 @@ export const Search = ({ session }: SearchProps) => {
     if (query.length && queriedOptions.length === 0) {
       return (
         <li className="flex flex-col items-center justify-center cursor-default select-none px-4 py-2 text-gray-700 h-72 divide-y divide-gray-200 dark:divide-gray-800">
-          <MdOutlineSearchOff className="size-8 text-orange-500" />
+          <MdOutlineSearchOff className="size-8 text-blue-500" />
           Nothing found.
         </li>
       );
@@ -220,13 +217,19 @@ export const Search = ({ session }: SearchProps) => {
                 value={option.navigate}
               >
                 {({ active }) => (
-                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                  <li
+                    className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 rounded-md ${
+                      active
+                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
+                        : "text-gray-900 dark:text-gray-100"
+                    }`}
+                  >
                     <IconComponent
-                      className={`size-5 py-2 px-0 ${
-                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      className={`size-5 shrink-0 ${
+                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
                       }`}
                     />
-                    <span className="text-left">{option.label}</span>
+                    <span className="text-left text-sm">{option.label}</span>
                   </li>
                 )}
               </ComboboxOption>
@@ -248,7 +251,7 @@ export const Search = ({ session }: SearchProps) => {
       <li className="flex flex-col py-2">
         <ul className="divide-y divide-gray-200 dark:divide-gray-800">
           <li className="pl-2 py-2">
-            <p className="text-gray-500 dark:text-gray-400">Navigate</p>
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-500">Navigate</p>
           </li>
           {NAVIGATION_OPTIONS.map((option) => {
             const IconComponent = option.icon;
@@ -259,13 +262,19 @@ export const Search = ({ session }: SearchProps) => {
                 value={option.navigate}
               >
                 {({ active }) => (
-                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                  <li
+                    className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 ${
+                      active
+                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
+                        : "text-gray-900 dark:text-gray-100"
+                    }`}
+                  >
                     <IconComponent
-                      className={`size-5 py-2 px-0 ${
-                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      className={`size-5 shrink-0 ${
+                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
                       }`}
                     />
-                    <span className="text-left">{option.label}</span>
+                    <span className="text-left text-sm">{option.label}</span>
                   </li>
                 )}
               </ComboboxOption>
@@ -274,7 +283,7 @@ export const Search = ({ session }: SearchProps) => {
         </ul>
         <ul className="divide-y divide-gray-200 dark:divide-gray-800">
           <li className="pl-2 py-2">
-            <p className="text-gray-500 dark:text-gray-400">External Sources</p>
+            <p className="text-xs font-medium text-gray-500 dark:text-gray-500">External Sources</p>
           </li>
           {EXTERNAL_OPTIONS.map((option) => {
             const IconComponent = option.icon;
@@ -285,13 +294,19 @@ export const Search = ({ session }: SearchProps) => {
                 value={option.navigate}
               >
                 {({ active }) => (
-                  <li className="flex items-center justify-start space-x-3 cursor-default select-none p-2 py-2 ui-active:bg-orange-400 ui-active:text-white ui-not-active:text-gray-900">
+                  <li
+                    className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 ${
+                      active
+                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
+                        : "text-gray-900 dark:text-gray-100"
+                    }`}
+                  >
                     <IconComponent
-                      className={`size-5 py-2 px-0 ${
-                        active ? "bg-orange-400 text-white" : "text-gray-900"
+                      className={`size-5 shrink-0 ${
+                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
                       }`}
                     />
-                    <span className="text-left">{option.label}</span>
+                    <span className="text-left text-sm">{option.label}</span>
                   </li>
                 )}
               </ComboboxOption>
@@ -313,7 +328,6 @@ export const Search = ({ session }: SearchProps) => {
 
   const [placeholderText, setPlaceholderText] = useState("Search");
 
-  // Using effect to avoid mismatch on hydration. TODO: context provider for user agent
   useEffect(function updatePlaceholderText() {
     if (!isMac()) {
       return;
@@ -321,14 +335,14 @@ export const Search = ({ session }: SearchProps) => {
     setPlaceholderText("Search (or ⌘K)");
   }, []);
 
-  // Check if tenant switching is available - with null/undefined check safety
+  // Check if tenant switching is available
   const hasTenantSwitcher =
     session &&
     session.user &&
     session.user.tenantIds &&
     session.user.tenantIds.length > 1;
 
-  // Get current tenant logo URL if available - this now works even with just one tenant
+  // Get current tenant logo URL
   const currentTenant = session?.user?.tenantIds?.find(
     (tenant) => tenant.tenant_id === session.tenantId
   );
@@ -336,30 +350,34 @@ export const Search = ({ session }: SearchProps) => {
   const hasTenantLogo = Boolean(tenantLogoUrl);
 
   return (
-    <div className="flex items-center w-full py-3 px-2 border-b border-gray-300">
-      <div className="flex-shrink-0 flex items-center">
+    <div className="flex flex-col gap-y-3 px-3 pt-4 pb-3">
+      {/* Header: Logo + Company Name */}
+      <div className="flex items-center gap-x-2">
         {hasTenantSwitcher ? (
           <Popover className="relative">
             {({ open }) => (
               <>
                 <Popover.Button
-                  className="focus:outline-none flex items-center"
+                  className="focus:outline-none flex items-center gap-x-2"
                   disabled={isLoading}
                 >
-                  <Image className="w-8" src={KeepPng} alt="Keep Logo" />
-                  {tenantLogoUrl && (
+                  <Image className="w-7" src={KeepPng} alt="Keep Logo" />
+                  <span className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+                    Keep
+                  </span>
+                  {hasTenantLogo && (
                     <Image
                       src={tenantLogoUrl || ""}
                       alt={`${currentTenant?.tenant_name || "Tenant"} Logo`}
-                      width={60}
-                      height={60}
-                      className="ml-4 object-cover"
+                      width={48}
+                      height={48}
+                      className="ml-2 object-cover"
                     />
                   )}
                 </Popover.Button>
 
-                <Popover.Panel className="absolute z-10 mt-1 w-48 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
-                  <div className="py-1 divide-y divide-gray-200">
+                <Popover.Panel className="absolute z-10 mt-2 w-48 rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none">
+                  <div className="py-1 divide-y divide-gray-100 dark:divide-gray-800">
                     <div className="px-3 py-2 text-xs font-medium text-gray-500">
                       Switch Tenant
                     </div>
@@ -368,8 +386,8 @@ export const Search = ({ session }: SearchProps) => {
                         key={tenant.tenant_id}
                         className={`block w-full text-left px-4 py-2 text-sm ${
                           tenant.tenant_id === session.tenantId
-                            ? "bg-orange-50 text-orange-700 font-medium"
-                            : "text-gray-700 hover:bg-gray-50"
+                            ? "bg-blue-50 text-blue-700 font-medium dark:bg-blue-400/10 dark:text-blue-400"
+                            : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
                         }`}
                         onClick={() => switchTenant(tenant.tenant_id)}
                         disabled={
@@ -385,22 +403,26 @@ export const Search = ({ session }: SearchProps) => {
             )}
           </Popover>
         ) : (
-          <Link href="/" className="flex items-center">
-            <Image className="w-8" src={KeepPng} alt="Keep Logo" />
+          <Link href="/" className="flex items-center gap-x-2">
+            <Image className="w-7" src={KeepPng} alt="Keep Logo" />
+            <span className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+              Keep
+            </span>
             {hasTenantLogo && (
               <Image
                 src={tenantLogoUrl || ""}
                 alt={`${currentTenant?.tenant_name || "Tenant"} Logo`}
-                width={60}
-                height={60}
-                className="ml-4 object-cover"
+                width={48}
+                height={48}
+                className="ml-2 object-cover"
               />
             )}
           </Link>
         )}
       </div>
 
-      <div className="flex-grow ml-4">
+      {/* Search Bar */}
+      <div>
         <Combobox
           value={query}
           onChange={onOptionSelection}
@@ -418,9 +440,8 @@ export const Search = ({ session }: SearchProps) => {
               )}
 
               <ComboboxInput
-                className="z-20 tremor-TextInput-root relative flex items-center w-full outline-none rounded-lg transition duration-100 border shadow-sm dark:shadow-sm bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800 tremor-TextInput-input bg-transparent focus:outline-none focus:ring-0 text-sm py-2 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none pr-3 pl-3 placeholder:text-gray-700 dark:placeholder:text-gray-300"
+                className="z-20 relative flex items-center w-full outline-none rounded-md transition duration-100 border shadow-sm bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-sm py-1.5 pr-3 pl-3 placeholder:text-gray-400 dark:placeholder:text-gray-500"
                 placeholder={placeholderText}
-                color="blue"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 ref={comboboxInputRef}
@@ -434,7 +455,7 @@ export const Search = ({ session }: SearchProps) => {
                 leaveTo="opacity-0"
               >
                 <ComboboxOptions
-                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none z-20 w-96 divide-y divide-gray-200 dark:divide-gray-800"
+                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none z-20 w-96 divide-y divide-gray-200 dark:divide-gray-800"
                   as="ul"
                 >
                   <NoQueriesFoundResult />

@@ -17,12 +17,15 @@ export default async function NavbarInner() {
     <>
       <Menu session={session}>
         <Search session={session} />
-        <div className="pt-4 space-y-4 flex-1 overflow-auto scrollable-menu-shadow">
+        <nav
+          aria-label="core navigation links"
+          className="flex flex-1 flex-col space-y-6 overflow-y-auto pt-2 pb-4 scrollable-menu-shadow"
+        >
           <IncidentsLinks session={session} />
           <AlertsLinks session={session} />
           <NoiseReductionLinks session={session} />
           <DashboardLinks />
-        </div>
+        </nav>
         <UserInfo session={session} />
       </Menu>
       <MinimizeMenuButton />

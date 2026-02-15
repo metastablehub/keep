@@ -35,9 +35,7 @@ export const AILink = () => {
 
   return (
     <LinkWithIcon href="/ai" icon={RiSparkling2Line} className="w-full">
-      <div className="flex justify-between items-center w-full">
-        <p className="text-gray-500 dark:text-gray-400 text-xs break-all">{text}</p>
-      </div>
+      {text}
     </LinkWithIcon>
   );
 };

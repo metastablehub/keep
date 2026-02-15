@@ -36,9 +36,7 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
   useHotkeys(
     "[",
     () => {
-      // Toggle the state based on its current value
       const newState = !isMenuMinimized;
-      console.log(newState ? "Closing menu ([)" : "Opening menu ([)");
       setisMenuMinimized(newState);
     },
     [isMenuMinimized]
@@ -48,34 +46,35 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
     <Popover>
       {({ close: closeMenu }) => (
         <>
+          {/* Mobile hamburger */}
           <div className="p-3 w-full block lg:hidden">
-            <Popover.Button className="p-1 hover:bg-stone-200/50 font-medium rounded-lg hover:text-orange-400 focus:ring focus:ring-orange-300">
-              <AiOutlineMenu className="size-5 text-orange-500" />
+            <Popover.Button className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+              <AiOutlineMenu className="size-5 text-gray-600 dark:text-gray-400" />
             </Popover.Button>
           </div>
 
+          {/* Desktop sidebar */}
           <aside
-            className='relative bg-gray-50 col-span-1 border-r border-gray-300 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible'
+            className='relative bg-white dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transition-all duration-150'
             data-minimized={isMenuMinimized}
           >
             <nav className="flex flex-col h-full">
-              {/* No more TenantSwitcher - the logo and tenant switching is now in Search component */}
               {children}
             </nav>
           </aside>
 
+          {/* Mobile overlay menu */}
           <CloseMenuOnRouteChange closeMenu={closeMenu} />
           <Popover.Panel
-            className="bg-gray-50 col-span-1 border-r border-gray-300 z-50 h-screen fixed inset-0 md:overflow-scroll sm:overflow-scroll"
+            className="bg-white dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 z-50 h-screen fixed inset-0 overflow-y-auto"
             as="nav"
           >
-            <div className="p-3 fixed top-0 right-0 ">
-              <Popover.Button className="p-1 hover:bg-stone-200/50 font-medium rounded-lg hover:text-orange-400 focus:ring focus:ring-orange-300">
-                <AiOutlineClose className="size-5 text-orange-500" />
+            <div className="p-3 fixed top-0 right-0 z-10">
+              <Popover.Button className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                <AiOutlineClose className="size-5 text-gray-600 dark:text-gray-400" />
               </Popover.Button>
             </div>
 
-            {/* No more TenantSwitcher here either */}
             <div className="mt-12">{children}</div>
           </Popover.Panel>
         </>

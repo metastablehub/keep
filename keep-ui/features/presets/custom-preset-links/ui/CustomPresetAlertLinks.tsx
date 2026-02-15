@@ -102,10 +102,10 @@ export const AlertPresetLink = ({
           "opacity-50": isSilenced,
         })}
         className={clsx(
-          "flex items-center space-x-2 p-1 text-slate-400 font-medium rounded-lg",
+          "flex items-center space-x-2 p-1 font-medium rounded-md",
           {
-            "bg-stone-200/50": isActive,
-            "hover:text-orange-400 focus:ring focus:ring-orange-300 group hover:bg-stone-200/50":
+            "bg-blue-50 dark:bg-blue-400/10": isActive,
+            "hover:bg-gray-100 dark:hover:bg-gray-900 group":
               !isDragging,
           }
         )}
@@ -118,8 +118,9 @@ export const AlertPresetLink = ({
         }}
       >
         <p
-          className={clsx("text-gray-500 dark:text-gray-400 truncate text-xs max-w-24", {
-            "text-orange-400": isActive,
+          className={clsx("truncate text-xs max-w-24", {
+            "text-blue-600 dark:text-blue-500": isActive,
+            "text-gray-700 dark:text-gray-300": !isActive,
           })}
           title={preset.name}
         >

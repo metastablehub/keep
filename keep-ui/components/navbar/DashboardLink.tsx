@@ -38,9 +38,10 @@ export const DashboardLink = ({
     >
       <p
         className={clsx(
-          "text-gray-500 dark:text-gray-400 text-sm",
+          "text-sm",
           {
-            "text-orange-400": isActive,
+            "text-blue-600 dark:text-blue-500": isActive,
+            "text-gray-700 dark:text-gray-300": !isActive,
             "pointer-events-none cursor-auto": isDragging,
           },
           titleClassName

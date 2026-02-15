@@ -48,17 +48,17 @@ export const LinkWithIcon = ({
       );
 
   const iconClasses = clsx(
-    "group-hover:text-orange-400",
+    "shrink-0 transition-colors",
     {
-      "text-orange-400": isActive,
-      "text-black": !isActive,
+      "text-blue-600 dark:text-blue-500": isActive,
+      "text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500": !isActive,
     },
     iconClassName
   );
 
-  const textClasses = clsx("truncate", {
-    "text-orange-400": isActive,
-    "text-black": !isActive,
+  const textClasses = clsx("truncate text-sm", {
+    "text-blue-600 dark:text-blue-500 font-medium": isActive,
+    "text-gray-700 dark:text-gray-300": !isActive,
   });
 
   const handleMouseEnter = () => setIsHovered(true);
@@ -81,10 +81,10 @@ export const LinkWithIcon = ({
   return (
     <div
       className={clsx(
-        "flex items-center justify-between py-0.5 px-1 font-medium rounded-lg focus:ring focus:ring-orange-300 group w-full min-w-0",
+        "flex items-center justify-between px-2 py-1.5 rounded-md transition-colors group w-full min-w-0",
         {
-          "bg-stone-200/50": isActive,
-          "hover:bg-stone-200/50": !isActive,
+          "bg-blue-50 dark:bg-blue-400/10": isActive,
+          "hover:bg-gray-100 dark:hover:bg-gray-900": !isActive,
         },
         className
       )}
@@ -95,7 +95,7 @@ export const LinkWithIcon = ({
       <Link
         tabIndex={tabIndex}
         {...restOfLinkProps}
-        className="flex items-center space-x-1 flex-1 min-w-0"
+        className="flex items-center gap-x-2.5 flex-1 min-w-0"
         onClick={onClick}
         data-testid={`${testId}-link`}
       >
@@ -107,10 +107,10 @@ export const LinkWithIcon = ({
               className="flex items-center p-0 bg-transparent border-none cursor-pointer"
               type="button"
             >
-              <IconComponent className={clsx(iconClasses, "size-5")} />
+              <IconComponent className={clsx(iconClasses, "size-[18px]")} />
             </button>
           ) : (
-            <IconComponent className={clsx(iconClasses, "size-5")} />
+            <IconComponent className={clsx(iconClasses, "size-[18px]")} />
           );
         })()}
         <span className={textClasses}>{children}</span>
@@ -119,9 +119,9 @@ export const LinkWithIcon = ({
         {count !== undefined && count !== null && (
           <Badge
             size="xs"
-            variant="warning"
+            variant="neutral"
             data-testid={`${testId}-badge`}
-            className="px-1 mr-0.5 min-w-5"
+            className="px-1.5 min-w-5 text-[11px]"
           >
             <div className="flex gap-1 items-center">
               {renderBeforeCount && renderBeforeCount() && (
@@ -132,16 +132,16 @@ export const LinkWithIcon = ({
           </Badge>
         )}
         {isBeta && (
-          <Badge variant="warning" size="xs" className="ml-1">
+          <Badge variant="default" size="xs" className="ml-1 text-[11px]">
             Beta
           </Badge>
         )}
         {isDeletable && onDelete && (
           <button
             onClick={onDelete}
-            className={`flex items-center text-slate-400 hover:text-red-500 p-0`}
+            className="flex items-center text-gray-400 hover:text-red-500 p-0"
           >
-            <Trashcan className="text-slate-400 hover:text-red-500 group-hover:block hidden h-4 w-4" />
+            <Trashcan className="text-gray-400 hover:text-red-500 group-hover:block hidden h-4 w-4" />
           </button>
         )}
       </div>

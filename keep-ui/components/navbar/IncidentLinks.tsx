@@ -35,29 +35,32 @@ export const IncidentsLinks = ({ session }: IncidentsLinksProps) => {
   }
 
   return (
-    <Disclosure as="div" className="space-y-0.5" defaultOpen>
-      <Disclosure.Button className="w-full flex justify-between items-center px-2">
+    <Disclosure as="div" className="space-y-1" defaultOpen>
+      <Disclosure.Button className="w-full flex justify-between items-center px-3">
         {({ open }) => (
           <>
-            <p className="text-gray-500 dark:text-gray-400 text-xs ml-2 text-gray-900 font-medium uppercase">
-              INCIDENTS
-            </p>
+            <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+              Incidents
+            </span>
             <IoChevronUp
-              className={clsx({ "rotate-180": open }, "mr-2 text-slate-400")}
+              className={clsx(
+                "size-3.5 text-gray-400 transition-transform",
+                { "rotate-180": open }
+              )}
             />
           </>
         )}
       </Disclosure.Button>
 
-      <Disclosure.Panel as="ul" className="space-y-0.5 p-1 pr-1">
-        <li className="relative">
+      <Disclosure.Panel as="ul" className="space-y-0.5 px-1">
+        <li>
           <LinkWithIcon
             href="/incidents"
             icon={MdFlashOn}
             count={incidents?.count}
             testId="incidents"
           >
-            <p className="text-gray-500 dark:text-gray-400 text-xs">Incidents</p>
+            Incidents
           </LinkWithIcon>
         </li>
       </Disclosure.Panel>
