@@ -226,7 +226,7 @@ export function AlertTriggerModal({
           <Button
             onClick={onClose}
             variant="secondary"
-            className="border border-orange-500 text-orange-500"
+            className="border border-blue-500 text-blue-500"
           >
             Cancel
           </Button>

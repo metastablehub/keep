@@ -149,7 +149,7 @@ export default function CreateApiKeyModal({
           <Button
             onClick={handleClose}
             variant="secondary"
-            className="border border-orange-500 text-orange-500"
+            className="border border-gray-300 dark:border-gray-700 text-blue-500"
           >
             Cancel
           </Button>

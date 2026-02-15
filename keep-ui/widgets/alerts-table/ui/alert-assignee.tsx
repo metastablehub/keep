@@ -21,8 +21,8 @@ export default function AlertAssignee({ assignee }: Props) {
   if (users.length === 0) {
     return (
       <div className="flex items-center gap-2">
-        <div className="h-8 w-8 rounded-full bg-orange-100 flex items-center justify-center">
-          <span className="text-xs font-medium text-orange-600">
+        <div className="size-6 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
             {assignee.charAt(0).toUpperCase()}
           </span>
         </div>
@@ -36,7 +36,7 @@ export default function AlertAssignee({ assignee }: Props) {
   return !imageError ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className="h-8 w-8 rounded-full"
+      className="size-6 rounded-full"
       src={
         user?.picture ||
         `https://ui-avatars.com/api/?name=${userName}&background=random`
@@ -50,10 +50,10 @@ export default function AlertAssignee({ assignee }: Props) {
   ) : (
     <NameInitialsAvatar
       name={userName}
-      bgColor="orange"
+      bgColor="gray"
       borderWidth="1px"
       textColor="white"
-      size="32px"
+      size="24px"
     />
   );
 }

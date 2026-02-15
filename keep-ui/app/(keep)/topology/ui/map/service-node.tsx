@@ -111,7 +111,7 @@ export function ServiceNode({ data, selected }: NodeProps<ServiceNodeType>) {
   const incidentsCount = data.incidents ?? 0;
   const alertsCount = data.alerts ?? 0;
   const badgeColor =
-    incidentsCount < THRESHOLD ? "bg-orange-500" : "bg-red-500";
+    incidentsCount < THRESHOLD ? "bg-blue-500" : "bg-red-500";
 
   return (
     <>
@@ -164,7 +164,7 @@ export function ServiceNode({ data, selected }: NodeProps<ServiceNodeType>) {
                     ? "error"
                     : ["green", "emerald", "lime", "teal"].includes(color)
                     ? "success"
-                    : ["orange", "amber", "yellow"].includes(color)
+                    : ["blue", "amber", "yellow"].includes(color)
                     ? "warning"
                     : ["blue", "sky", "indigo", "violet", "cyan"].includes(color)
                     ? "default"

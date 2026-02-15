@@ -101,9 +101,9 @@ export default function MaintenanceRulesTable({
       cell: (context) => (
         <div>
           {context.row.original.enabled ? (
-            <IoCheckmark className="size-5 text-orange-500" />
+            <IoCheckmark className="size-5 text-blue-500" />
           ) : (
-            <HiMiniXMark className="size-5 text-orange-500" />
+            <HiMiniXMark className="size-5 text-blue-500" />
           )}
         </div>
       ),

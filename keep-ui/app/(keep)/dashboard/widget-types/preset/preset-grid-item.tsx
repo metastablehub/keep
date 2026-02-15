@@ -113,7 +113,7 @@ const PresetGridItem: React.FC<GridItemProps> = ({ item }) => {
             </Tooltip.Trigger>
             <Tooltip.Portal>
               <Tooltip.Content sideOffset={5}>
-                <div className="bg-white invert-dark-mode border py-0.5 px-1 rounded-md text-orange-500">
+                <div className="bg-white invert-dark-mode border py-0.5 px-1 rounded-md text-blue-500">
                   {presetCel}
                 </div>
                 <Tooltip.Arrow />

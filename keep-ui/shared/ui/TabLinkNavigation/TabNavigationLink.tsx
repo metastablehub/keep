@@ -45,8 +45,8 @@ export function TabNavigationLink({
 
         // Active state
         isActive && [
-          "border-orange-500 dark:border-orange-500",
-          "text-orange-500 dark:text-orange-500",
+          "border-blue-500 dark:border-blue-500",
+          "text-blue-500 dark:text-blue-500",
           "pointer-events-none",
         ],
 

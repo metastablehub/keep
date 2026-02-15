@@ -55,10 +55,10 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
 
           {/* Desktop sidebar */}
           <aside
-            className='relative bg-white dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transition-all duration-150'
+            className='relative bg-[#f9fafb] dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transform-gpu transition-all duration-100 will-change-transform'
             data-minimized={isMenuMinimized}
           >
-            <nav className="flex flex-col h-full">
+            <nav className="flex grow flex-col gap-y-4 overflow-y-auto whitespace-nowrap h-full">
               {children}
             </nav>
           </aside>
@@ -66,7 +66,7 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
           {/* Mobile overlay menu */}
           <CloseMenuOnRouteChange closeMenu={closeMenu} />
           <Popover.Panel
-            className="bg-white dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 z-50 h-screen fixed inset-0 overflow-y-auto"
+            className="bg-[#f9fafb] dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 z-50 h-screen fixed inset-0 overflow-y-auto"
             as="nav"
           >
             <div className="p-3 fixed top-0 right-0 z-10">

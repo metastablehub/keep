@@ -11,9 +11,6 @@ import {
 import { arrayMove, SortableContext } from "@dnd-kit/sortable";
 import { usePathname, useRouter } from "next/navigation";
 import { Button, Badge } from "@/components/tremor-raw";
-import { Disclosure } from "@headlessui/react";
-import { IoChevronUp } from "react-icons/io5";
-import clsx from "clsx";
 import { useDashboards } from "utils/hooks/useDashboards";
 import { useApi } from "@/shared/lib/hooks/useApi";
 import { PlusIcon } from "@radix-ui/react-icons";
@@ -52,7 +49,6 @@ export const DashboardLinks = () => {
           dashboards.filter((dashboard) => dashboard.id !== id),
           false
         );
-        // now redirect to the first dashboard
         router.push(
           `/dashboard/${encodeURIComponent(dashboards[0].dashboard_name)}`
         );
@@ -82,31 +78,16 @@ export const DashboardLinks = () => {
   };
 
   return (
-    <Disclosure as="div" className="space-y-1" defaultOpen>
-      <Disclosure.Button className="w-full flex justify-between items-center px-3">
-        {({ open }) => (
-          <>
-            <div className="flex items-center gap-x-2">
-              <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
-                Dashboards
-              </span>
-              <Badge variant="default" size="xs" className="text-[11px]">
-                Beta
-              </Badge>
-            </div>
-            <IoChevronUp
-              className={clsx(
-                "size-3.5 text-gray-400 transition-transform",
-                { "rotate-180": open }
-              )}
-            />
-          </>
-        )}
-      </Disclosure.Button>
-      <Disclosure.Panel
-        as="ul"
-        className="space-y-0.5 overflow-auto px-1 pr-3"
-      >
+    <div>
+      <div className="flex items-center gap-x-2">
+        <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+          Dashboards
+        </span>
+        <Badge variant="default" size="xs" className="text-[11px]">
+          Beta
+        </Badge>
+      </div>
+      <ul role="list" className="mt-1 space-y-2 overflow-auto pr-1">
         <DndContext
           sensors={sensors}
           collisionDetection={rectIntersection}
@@ -130,17 +111,18 @@ export const DashboardLinks = () => {
             )}
           </SortableContext>
         </DndContext>
-        {/* TODO: use link instead of button */}
-        <Button
-          size="xs"
-          variant="light"
-          className="mx-2 mt-1"
-          onClick={handleCreateDashboard}
-          icon={PlusIcon}
-        >
-          Add Dashboard
-        </Button>
-      </Disclosure.Panel>
-    </Disclosure>
+        <li>
+          <Button
+            size="xs"
+            variant="light"
+            className="mt-1"
+            onClick={handleCreateDashboard}
+            icon={PlusIcon}
+          >
+            Add Dashboard
+          </Button>
+        </li>
+      </ul>
+    </div>
   );
 };

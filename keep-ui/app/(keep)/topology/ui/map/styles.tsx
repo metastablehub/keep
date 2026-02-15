@@ -19,10 +19,10 @@ export const edgeMarkerEndNoHover = {
 export const edgeLabelBgStyleHover = {
   ...edgeLabelBgStyleNoHover,
   stroke: "none",
-  fill: "orange",
+  fill: "#3b82f6",
   color: "white",
 };
 export const edgeMarkerEndHover = {
   ...edgeMarkerEndNoHover,
-  color: "orange",
+  color: "#3b82f6",
 };

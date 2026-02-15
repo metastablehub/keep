@@ -101,8 +101,8 @@ export function ProviderImageUploader({
               file:mr-4 file:py-2 file:px-4
               file:rounded-full file:border-0
               file:text-sm file:font-semibold
-              file:bg-orange-50 file:text-orange-700
-              hover:file:bg-orange-100"
+              file:bg-blue-50 dark:file:bg-blue-400/10 file:text-blue-700 dark:file:text-blue-400
+              hover:file:bg-blue-100 dark:hover:file:bg-blue-400/20"
           />
           <p className="mt-1 text-xs text-gray-500 dark:text-gray-500">
             Only PNG files are supported

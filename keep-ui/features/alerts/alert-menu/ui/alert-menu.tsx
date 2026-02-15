@@ -223,7 +223,7 @@ export function AlertMenu({
         showActionsOnHover
           ? [
               "transition-opacity duration-100",
-              "opacity-0 bg-orange-100",
+              "opacity-0 bg-gray-100 dark:bg-gray-900",
               "group-hover:opacity-100",
             ]
           : "opacity-100"
@@ -237,7 +237,7 @@ export function AlertMenu({
           <TbCodeDots
             className={clsx(
               "w-4 h-4 object-cover rounded text-gray-500",
-              viewedAlert ? "text-orange-400" : ""
+              viewedAlert ? "text-blue-600 dark:text-blue-500" : ""
             )}
           />
         )}
@@ -262,7 +262,7 @@ export function AlertMenu({
           <IoExpandSharp
             className={clsx(
               "w-4 h-4 object-cover rounded",
-              expanded ? "text-orange-400" : "text-gray-500"
+              expanded ? "text-blue-600 dark:text-blue-500" : "text-gray-500"
             )}
           />
         )}

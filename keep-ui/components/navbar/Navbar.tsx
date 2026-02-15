@@ -19,7 +19,7 @@ export default async function NavbarInner() {
         <Search session={session} />
         <nav
           aria-label="core navigation links"
-          className="flex flex-1 flex-col space-y-6 overflow-y-auto pt-2 pb-4 scrollable-menu-shadow"
+          className="flex flex-1 flex-col space-y-10 overflow-y-auto px-3 pb-4 scrollable-menu-shadow"
         >
           <IncidentsLinks session={session} />
           <AlertsLinks session={session} />

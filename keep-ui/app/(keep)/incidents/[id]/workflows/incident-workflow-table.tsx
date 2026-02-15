@@ -148,7 +148,7 @@ export default function IncidentWorkflowTable({ incident }: Props) {
         return triggered_by ? (
           <div className="flex items-center gap-2">
             <Button
-              className="px-3 py-1 bg-orange-100 text-black rounded-xl border-2 border-orange-400 inline-flex items-center gap-2 font-bold hover:bg-orange-200"
+              className="px-3 py-1 bg-gray-100 dark:bg-gray-900 text-black rounded-xl border-2 border-blue-400 inline-flex items-center gap-2 font-bold hover:bg-gray-200 dark:hover:bg-gray-800"
               variant="secondary"
               tooltip={triggered_by ?? ""}
               icon={getTriggerIcon(valueToShow)}

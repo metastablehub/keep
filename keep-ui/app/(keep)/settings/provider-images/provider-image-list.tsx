@@ -109,7 +109,7 @@ export function ProviderImagesList() {
               {/* <TableCell>
                 <button
                   onClick={() => onSelectProvider(image.provider_name)}
-                  className="text-orange-500 hover:text-orange-700"
+                  className="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400"
                 >
                   Update
                 </button>

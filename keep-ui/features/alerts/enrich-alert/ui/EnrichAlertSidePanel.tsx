@@ -176,7 +176,7 @@ export const EnrichAlertSidePanel: React.FC<EnrichAlertModalProps> = ({
       <div className="sticky bottom-0 p-4 border-t border-gray-200 bg-white flex justify-end gap-2">
         <Button
           onClick={addCustomField}
-          className="bg-orange-500"
+          className="bg-blue-500"
           variant="primary"
         >
           + Add Field

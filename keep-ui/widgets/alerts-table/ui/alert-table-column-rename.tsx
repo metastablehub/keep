@@ -84,10 +84,10 @@ export const ColumnRenameSubMenu = ({
         columnRenameMapping[columnId] ? "Edit column name" : "Rename column"
       }
       nested={true}
-      iconClassName="text-gray-900 group-hover:text-orange-500"
+      iconClassName="text-gray-900 group-hover:text-gray-700 dark:group-hover:text-gray-300"
     >
       <div className="px-3 py-2" onClick={stopPropagation}>
-        <div className="mb-1 text-xs border-orange-500 text-gray-500">
+        <div className="mb-1 text-xs border-gray-300 dark:border-gray-700 text-gray-500">
           {columnRenameMapping[columnId]
             ? "Edit column name:"
             : "Enter new column name:"}

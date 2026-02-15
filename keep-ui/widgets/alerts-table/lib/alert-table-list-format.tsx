@@ -302,7 +302,7 @@ const ListFormatSubMenu = ({
       icon={FaList}
       label="Format list"
       nested={true}
-      iconClassName="text-gray-900 group-hover:text-orange-500"
+      iconClassName="text-gray-900 group-hover:text-gray-700 dark:group-hover:text-gray-300"
     >
       <DropdownMenu.Item
         label="Text (original value)"

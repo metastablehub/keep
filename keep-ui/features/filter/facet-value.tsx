@@ -79,7 +79,7 @@ export const FacetValue: React.FC<FacetValueProps> = ({
       <div className="flex-shrink-0 w-8 text-right flex justify-end">
         <button
           onClick={handleActionClick}
-          className="h-full text-xs text-orange-600 hidden hover:text-orange-800 group-hover:block"
+          className="h-full text-xs text-blue-600 dark:text-blue-400 hidden hover:text-blue-800 dark:hover:text-blue-300 group-hover:block"
         >
           {isExclusivelySelected ? "All" : "Only"}
         </button>

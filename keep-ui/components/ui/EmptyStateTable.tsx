@@ -30,7 +30,7 @@ export function EmptyStateTable({
               {message}
             </p>
             <Button
-              className="mt-4 !bg-orange-500 hover:!bg-orange-600"
+              className="mt-4 bg-blue-500 hover:bg-blue-600"
               variant="primary"
               onClick={() => window.open(documentationURL, "_blank")}
             >

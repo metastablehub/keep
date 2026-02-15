@@ -449,7 +449,7 @@ export function IncidentOverview({ incident: initialIncidentData }: Props) {
                   )}
                   <div>
                     <span
-                      className="text-sm text-gray-500 cursor-pointer hover:text-orange-500 underline"
+                      className="text-sm text-gray-500 cursor-pointer hover:text-blue-500 underline"
                       onClick={() => {
                         if (
                           confirm(

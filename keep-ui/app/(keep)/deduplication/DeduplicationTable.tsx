@@ -227,7 +227,7 @@ export const DeduplicationTable: React.FC<DeduplicationTableProps> = ({
             ...item,
             number: maxNumber > 0 ? item.number / maxNumber + 1 : 0.5,
           }));
-          const colors = ["orange"];
+          const colors = ["blue"];
           const showGradient = true;
           return (
             <SparkAreaChart

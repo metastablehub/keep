@@ -55,14 +55,14 @@ export const AlertTimeline: React.FC<AlertTimelineProps> = ({
           className="rounded-full flex-shrink-0"
         />
       ) : (
-        <span className="relative inline-flex items-center justify-center w-10 h-10 overflow-hidden bg-orange-400 rounded-full flex-shrink-0">
+        <span className="relative inline-flex items-center justify-center w-10 h-10 overflow-hidden bg-blue-600 dark:bg-blue-500 rounded-full flex-shrink-0">
           <span className="font-medium text-white text-xs">
             {getInitials(entry.user_id)}
           </span>
         </span>
       )}
       <div className="flex flex-col justify-center flex-grow overflow-hidden">
-        <p className="text-gray-500 dark:text-gray-400 text-sm text-orange-500 font-semibold whitespace-normal overflow-wrap-break-word">
+        <p className="text-gray-500 dark:text-gray-400 text-sm text-blue-500 font-semibold whitespace-normal overflow-wrap-break-word">
           {entry.action.toLowerCase()}
         </p>
         <p className="text-gray-500 dark:text-gray-400 text-xs whitespace-normal overflow-wrap-break-word">
@@ -104,10 +104,10 @@ export const AlertTimeline: React.FC<AlertTimelineProps> = ({
               slideShow={false}
               mode="VERTICAL"
               theme={{
-                primary: "orange",
-                secondary: "rgb(255 247 237)",
-                titleColor: "orange",
-                titleColorActive: "orange",
+                primary: "rgb(59 130 246)",
+                secondary: "rgb(239 246 255)",
+                titleColor: "rgb(59 130 246)",
+                titleColorActive: "rgb(59 130 246)",
               }}
               fontSizes={{
                 title: ".75rem",

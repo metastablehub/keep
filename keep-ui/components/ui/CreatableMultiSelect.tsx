@@ -8,19 +8,19 @@ type OptionType = { value: string; label: string };
 const customStyles: StylesConfig<OptionType, true> = {
   control: (provided: any, state: any) => ({
     ...provided,
-    borderColor: state.isFocused ? 'orange' : '#ccc',
+    borderColor: state.isFocused ? '#3b82f6' : '#ccc',
     '&:hover': {
-      borderColor: 'orange',
+      borderColor: '#3b82f6',
     },
-    boxShadow: state.isFocused ? '0 0 0 1px orange' : null,
+    boxShadow: state.isFocused ? '0 0 0 1px #3b82f6' : null,
     backgroundColor: 'transparent',
   }),
   option: (provided: any, state: any) => ({
     ...provided,
-    backgroundColor: state.isSelected ? 'orange' : state.isFocused ? 'rgba(255, 165, 0, 0.1)' : 'transparent',
+    backgroundColor: state.isSelected ? '#3b82f6' : state.isFocused ? 'rgba(59, 130, 246, 0.1)' : 'transparent',
     color: state.isSelected ? 'white' : 'black',
     '&:hover': {
-      backgroundColor: 'rgba(255, 165, 0, 0.3)',
+      backgroundColor: 'rgba(59, 130, 246, 0.3)',
     },
   }),
   multiValue: (provided: any) => ({
@@ -33,9 +33,9 @@ const customStyles: StylesConfig<OptionType, true> = {
   }),
   multiValueRemove: (provided: any) => ({
     ...provided,
-    color: 'orange',
+    color: '#3b82f6',
     '&:hover': {
-      backgroundColor: 'orange',
+      backgroundColor: '#3b82f6',
       color: 'white',
     },
   }),

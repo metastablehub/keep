@@ -59,7 +59,7 @@ export function UsersTable({
           <TableRow
             key={user.email}
             className={`
-              ${user.email === currentUserEmail ? "bg-orange-50" : ""}
+              ${user.email === currentUserEmail ? "bg-blue-50 dark:bg-blue-400/10" : ""}
               ${isDisabled ? "opacity-50" : "hover:bg-gray-50 cursor-pointer"}
               transition-colors duration-200 group
             `}

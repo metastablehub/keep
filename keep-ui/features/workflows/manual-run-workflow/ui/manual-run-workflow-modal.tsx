@@ -151,7 +151,7 @@ export function ManualRunWorkflowModal({
             Workflow started successfully.{" "}
             <Link
               href={executionUrl}
-              className="text-orange-500 hover:text-orange-600 underline"
+              className="text-blue-500 hover:text-blue-600 underline"
               onClick={(e) => {
                 e.stopPropagation();
               }}

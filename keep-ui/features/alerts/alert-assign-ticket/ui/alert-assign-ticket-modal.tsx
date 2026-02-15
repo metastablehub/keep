@@ -255,7 +255,7 @@ export const AlertAssignTicketModal = ({
             <Button
               onClick={handleModalClose}
               variant="secondary"
-              className="mt-4 border border-orange-500 text-orange-500"
+              className="mt-4 border border-blue-500 text-blue-500"
             >
               Close
             </Button>

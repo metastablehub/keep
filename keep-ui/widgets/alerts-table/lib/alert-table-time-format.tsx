@@ -90,7 +90,7 @@ const TimeFormatSubMenu = ({
       icon={ClockIcon}
       label="Format time"
       nested={true}
-      iconClassName="text-gray-900 group-hover:text-orange-500"
+      iconClassName="text-gray-900 group-hover:text-gray-700 dark:group-hover:text-gray-300"
     >
       <DropdownMenu.Item
         label="Time ago (e.g. 5 minutes ago)"

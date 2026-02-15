@@ -320,7 +320,7 @@ export const PresetWidgetForm: React.FC<PresetWidgetFormProps> = ({
                   onClick={() => remove(index)}
                   className="p-2"
                 >
-                  <Trashcan className="h-5 w-5 text-orange-500" />
+                  <Trashcan className="h-5 w-5 text-blue-500" />
                 </button>
               )}
             </div>

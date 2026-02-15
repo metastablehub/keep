@@ -134,16 +134,16 @@ export const getRowClassName = (
 
   return clsx(
     "cursor-pointer group",
-    isLastViewed ? "bg-orange-50" : rowBgColor,
+    isLastViewed ? "bg-blue-50 dark:bg-blue-400/10" : rowBgColor,
     // Expanded rows should have auto height with a larger minimum height
-    expanded ? "h-auto min-h-16" : rowStyle === "default" ? "h-8" : "h-12",
+    expanded ? "h-auto min-h-16" : "",
     // More padding for expanded rows
     expanded
       ? "[&>td]:p-3"
       : rowStyle === "default"
-        ? "[&>td]:px-0.5 [&>td]:py-0"
+        ? "[&>td]:py-2"
         : "[&>td]:p-2",
-    "hover:bg-orange-100"
+    "hover:bg-gray-50 dark:hover:bg-gray-900"
   );
 };
 
@@ -182,8 +182,8 @@ export const getCellClassName = (
     isDescriptionCell && expanded && "whitespace-pre-wrap break-words",
     // Remove line clamp for expanded rows
     expanded && "!whitespace-pre-wrap !overflow-visible",
-    "group-hover:bg-orange-100", // Group hover styling
-    isLastViewed && "bg-orange-50" // Override with highlight if this is the last viewed row
+    "group-hover:bg-gray-50 dark:group-hover:bg-gray-900", // Group hover styling
+    isLastViewed && "bg-blue-50 dark:bg-blue-400/10" // Override with highlight if this is the last viewed row
   );
 };
 
@@ -477,7 +477,7 @@ export const useAlertTableCols = (
             className="flex items-center justify-center"
             title={context.getValue()}
           >
-            <StatusIcon className={`!p-0 h-8 w-8 size-5 ${colorClass}`} />
+            <StatusIcon className={`size-5 ${colorClass}`} />
           </div>
         );
       },

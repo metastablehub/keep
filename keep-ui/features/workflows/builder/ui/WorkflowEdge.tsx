@@ -81,7 +81,7 @@ export const WorkflowEdge: React.FC<WorkflowEdgeProps> = ({
       ? "left-0 bg-green-500"
       : dynamicLabel === "False"
         ? "bg-red-500"
-        : "bg-orange-500";
+        : "bg-blue-500";
 
   return (
     <>
@@ -167,7 +167,7 @@ export const WorkflowEdge: React.FC<WorkflowEdgeProps> = ({
               className={clsx(
                 "size-7 rounded text-sm border text-black",
                 selectedEdge === id
-                  ? "border-orange-500 bg-orange-50"
+                  ? "border-blue-500 bg-blue-50 dark:bg-blue-400/10"
                   : "border-gray-700 hover:bg-gray-50 bg-white"
               )}
             />

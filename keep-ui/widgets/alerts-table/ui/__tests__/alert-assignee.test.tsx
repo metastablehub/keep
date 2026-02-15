@@ -183,7 +183,7 @@ describe("AlertAssignee", () => {
     );
     expect(screen.getByTestId("name-initials-avatar")).toHaveAttribute(
       "data-bg-color",
-      "orange"
+      "gray"
     );
     expect(screen.getByTestId("name-initials-avatar")).toHaveAttribute(
       "data-text-color",

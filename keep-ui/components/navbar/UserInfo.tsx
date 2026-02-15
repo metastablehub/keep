@@ -1,21 +1,18 @@
 "use client";
 
 import { Menu } from "@headlessui/react";
-import { LinkWithIcon } from "components/LinkWithIcon";
 import { Session } from "next-auth";
 import { useConfig } from "utils/hooks/useConfig";
 import { AuthType } from "@/utils/authenticationType";
 import Link from "next/link";
 import { VscDebugDisconnect } from "react-icons/vsc";
 import { useFloating } from "@floating-ui/react";
-import UserAvatar from "./UserAvatar";
 import { useSignOut } from "@/shared/lib/hooks/useSignOut";
 import { FaSlack } from "react-icons/fa";
 import { ThemeControl } from "@/shared/ui";
 import { HiOutlineDocumentText } from "react-icons/hi2";
-import { ChevronUpDownIcon } from "@heroicons/react/24/outline";
-
-const ONBOARDING_FLOW_ID = "flow_FHDz1hit";
+import { ChevronsUpDown } from "lucide-react";
+import { getInitials } from "./UserAvatar";
 
 type UserDropdownProps = {
   session: Session;
@@ -34,20 +31,25 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
   }
   const { userRole, user } = session;
   const { name, image, email } = user;
+  const displayName = name ?? email;
 
   const isNoAuth = configData?.AUTH_TYPE === AuthType.NOAUTH;
   const docsUrl = configData?.KEEP_DOCS_URL || "https://docs.keephq.dev";
 
   return (
     <Menu as="div" ref={refs.setReference} className="w-full">
-      <Menu.Button className="flex items-center justify-between w-full text-sm px-2 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md transition-colors group">
-        <span className="flex items-center gap-x-2.5 min-w-0">
-          <UserAvatar image={image} name={name ?? email} />
-          <span className="text-sm text-gray-700 dark:text-gray-300 truncate">
-            {name ?? email}
+      <Menu.Button className="group flex w-full items-center justify-between rounded-md px-1 py-2 text-sm font-medium text-gray-900 dark:text-gray-50 hover:bg-gray-200/50 data-[state=open]:bg-gray-200/50 dark:hover:bg-gray-800/50 dark:data-[state=open]:bg-gray-900 transition outline outline-offset-2 outline-0 focus-visible:outline-2 outline-blue-500 dark:outline-blue-500">
+        <span className="flex items-center gap-3">
+          {/* Bordered circle avatar matching Insights template */}
+          <span
+            className="size-8 flex shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-xs text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
+            aria-hidden="true"
+          >
+            {getInitials(displayName ?? "U")}
           </span>
+          <span className="block truncate">{displayName}</span>
         </span>
-        <ChevronUpDownIcon className="size-4 text-gray-400 shrink-0" />
+        <ChevronsUpDown className="size-4 shrink-0 text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-400" aria-hidden="true" />
       </Menu.Button>
 
       <Menu.Items
@@ -134,7 +136,7 @@ type UserInfoProps = {
 
 export const UserInfo = ({ session }: UserInfoProps) => {
   return (
-    <div className="mt-auto border-t border-gray-200 dark:border-gray-800 px-2 py-3">
+    <div className="mt-auto border-t border-gray-200 dark:border-gray-800 px-3 pt-3 pb-4">
       {session && <UserDropdown session={session} />}
     </div>
   );

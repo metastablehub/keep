@@ -228,7 +228,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
                 config?.KEEP_DOCS_URL || "https://docs.keephq.dev"
               }/overview/deduplication`}
               target="_blank"
-              className="text-orange-600 hover:underline mt-4"
+              className="text-blue-600 hover:underline mt-4"
             >
               Learn more about deduplication rules
             </a>
@@ -521,7 +521,7 @@ const DeduplicationSidebar: React.FC<DeduplicationSidebarProps> = ({
             variant="secondary"
             onClick={handleToggle}
             type="button"
-            className="border border-orange-500 text-orange-500"
+            className="border border-gray-300 dark:border-gray-700 text-blue-500"
           >
             Cancel
           </Button>

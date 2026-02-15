@@ -47,20 +47,6 @@ export const LinkWithIcon = ({
         restOfLinkProps.href?.toString() || ""
       );
 
-  const iconClasses = clsx(
-    "shrink-0 transition-colors",
-    {
-      "text-blue-600 dark:text-blue-500": isActive,
-      "text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-500": !isActive,
-    },
-    iconClassName
-  );
-
-  const textClasses = clsx("truncate text-sm", {
-    "text-blue-600 dark:text-blue-500 font-medium": isActive,
-    "text-gray-700 dark:text-gray-300": !isActive,
-  });
-
   const handleMouseEnter = () => setIsHovered(true);
   const handleMouseLeave = () => setIsHovered(false);
 
@@ -81,11 +67,15 @@ export const LinkWithIcon = ({
   return (
     <div
       className={clsx(
-        "flex items-center justify-between px-2 py-1.5 rounded-md transition-colors group w-full min-w-0",
-        {
-          "bg-blue-50 dark:bg-blue-400/10": isActive,
-          "hover:bg-gray-100 dark:hover:bg-gray-900": !isActive,
-        },
+        // Base styles matching Insights template exactly
+        "flex items-center justify-between rounded-md px-2 py-[0.6rem] text-sm font-medium transition",
+        "hover:bg-gray-200/50 dark:hover:bg-gray-900",
+        "outline outline-offset-2 outline-0 focus-visible:outline-2 outline-blue-500 dark:outline-blue-500",
+        "group w-full min-w-0",
+        // Active/inactive text color (no background change for active)
+        isActive
+          ? "text-blue-600 dark:text-blue-500"
+          : "text-gray-700 dark:text-gray-300",
         className
       )}
       onMouseEnter={handleMouseEnter}
@@ -107,13 +97,13 @@ export const LinkWithIcon = ({
               className="flex items-center p-0 bg-transparent border-none cursor-pointer"
               type="button"
             >
-              <IconComponent className={clsx(iconClasses, "size-[18px]")} />
+              <IconComponent className={clsx("size-5 shrink-0", iconClassName)} />
             </button>
           ) : (
-            <IconComponent className={clsx(iconClasses, "size-[18px]")} />
+            <IconComponent className={clsx("size-5 shrink-0", iconClassName)} />
           );
         })()}
-        <span className={textClasses}>{children}</span>
+        <span className="truncate">{children}</span>
       </Link>
       <div className="flex items-center">
         {count !== undefined && count !== null && (

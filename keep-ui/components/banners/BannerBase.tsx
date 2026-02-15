@@ -17,7 +17,7 @@ const KeepBanner = ({
   newWindow = false,
 }: KeepBannerProps)  => {
   return (
-    <div className="w-full py-2 pl-4 pr-2 mb-4 bg-orange-50 border border-orange-200 rounded-lg">
+    <div className="w-full py-2 pl-4 pr-2 mb-4 bg-blue-50 dark:bg-blue-400/10 border border-gray-300 dark:border-gray-700 rounded-lg">
       <div className="flex items-center justify-between gap-4">
         <Image
           src={KeepPng}
@@ -31,7 +31,7 @@ const KeepBanner = ({
         </p>
         <div className="flex items-center gap-2">
           <Button
-            className="[&>span]:text-xs !bg-orange-500 hover:!bg-orange-600"
+            className="[&>span]:text-xs bg-blue-500 hover:bg-blue-600"
             onClick={() => {
               capture("star-us", {
                 source: bannerId,
@@ -48,7 +48,7 @@ const KeepBanner = ({
             Give us a ⭐️
           </Button>
           <Button
-            className="[&>span]:text-xs !bg-orange-50 !text-orange-700 hover:!bg-orange-100"
+            className="[&>span]:text-xs bg-blue-50 dark:bg-blue-400/10 text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-400/20"
             onClick={() => {
                 capture("talk-to-us", {
                   source: bannerId,

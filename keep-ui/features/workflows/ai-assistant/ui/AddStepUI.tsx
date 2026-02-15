@@ -48,7 +48,7 @@ export const AddStepUI = ({
     return (
       <a
         href={`#${nodeId}`}
-        className="text-orange-500 hover:underline"
+        className="text-blue-500 hover:underline"
         onClick={selectNode}
       >
         "{nodeId}"

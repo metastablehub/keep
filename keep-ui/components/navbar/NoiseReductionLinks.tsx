@@ -3,13 +3,10 @@
 import { LinkWithIcon } from "components/LinkWithIcon";
 import { Mapping, Rules, Workflows, ExportIcon } from "components/icons";
 import { Session } from "next-auth";
-import { Disclosure } from "@headlessui/react";
-import { IoChevronUp } from "react-icons/io5";
 import { TbTopologyRing } from "react-icons/tb";
 import { FaVolumeMute } from "react-icons/fa";
 import { IoMdGitMerge } from "react-icons/io";
 import { useTopology } from "@/app/(keep)/topology/model/useTopology";
-import clsx from "clsx";
 import { AILink } from "./AILink";
 import { useConfig } from "@/utils/hooks/useConfig";
 import { useTenantConfiguration } from "@/utils/hooks/useTenantConfiguration";
@@ -51,7 +48,7 @@ const TogglableLink = ({ children, disabledConfigKey }: TogglableLinkProps) => {
 export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
   const isNOCRole = session?.userRole === "noc";
   const { topologyData } = useTopology();
-  const { data: tenantConfig, isLoading } = useTenantConfiguration();
+  const { data: tenantConfig } = useTenantConfiguration();
   const noiseReductionKeys = {
     HIDE_NAVBAR_DEDUPLICATION: "HIDE_NAVBAR_DEDUPLICATION",
     HIDE_NAVBAR_CORRELATION: "HIDE_NAVBAR_CORRELATION",
@@ -72,33 +69,17 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
   }
 
   return (
-    <Disclosure as="div" className="space-y-1" defaultOpen>
-      <Disclosure.Button className="w-full flex justify-between items-center px-3">
-        {({ open }) => (
-          <>
-            {tenantConfig && (
-              <>
-                <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
-                  Noise Reduction
-                </span>
-                <IoChevronUp
-                  className={clsx(
-                    "size-3.5 text-gray-400 transition-transform",
-                    { "rotate-180": open }
-                  )}
-                />
-              </>
-            )}
-            {!tenantConfig && (
-              <div className="flex items-center h-7 pl-2">
-                <Skeleton className="min-h-5 min-w-36" />
-              </div>
-            )}
-          </>
-        )}
-      </Disclosure.Button>
-
-      <Disclosure.Panel as="ul" className="space-y-0.5 px-1">
+    <div>
+      {tenantConfig ? (
+        <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+          AI Noise Reduction
+        </span>
+      ) : (
+        <div className="flex items-center h-7">
+          <Skeleton className="min-h-5 min-w-36" />
+        </div>
+      )}
+      <ul role="list" className="mt-1 space-y-2">
         <TogglableLink
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_DEDUPLICATION}
         >
@@ -130,7 +111,6 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
             </LinkWithIcon>
           </li>
         </TogglableLink>
-
         <TogglableLink
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_SERVICE_TOPOLOGY}
         >
@@ -187,10 +167,10 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_AI_PLUGINS}
         >
           <li>
-            <AILink></AILink>
+            <AILink />
           </li>
         </TogglableLink>
-      </Disclosure.Panel>
-    </Disclosure>
+      </ul>
+    </div>
   );
 };

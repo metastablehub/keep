@@ -34,7 +34,7 @@ export function IncidentAlertActionTray({
       <div
         className={clsx("flex items-center", [
           "transition-opacity duration-100",
-          "opacity-0 bg-orange-100",
+          "opacity-0 bg-gray-100 dark:bg-gray-900",
           "group-hover:opacity-100",
         ])}
       >
@@ -49,7 +49,7 @@ export function IncidentAlertActionTray({
             <IoExpandSharp
               className={clsx(
                 "w-4 h-4 object-cover rounded",
-                expanded ? "text-orange-400" : "text-gray-500"
+                expanded ? "text-blue-600 dark:text-blue-500" : "text-gray-500"
               )}
             />
           )}

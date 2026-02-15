@@ -734,7 +734,7 @@ const ProviderForm = ({
         <p className="text-gray-500 dark:text-gray-400">
           Need help? Check out the{" "}
           <Link
-            className="text-orange-600 underline"
+            className="text-blue-600 dark:text-blue-400 underline"
             href={`${
               config?.KEEP_DOCS_URL || "http://docs.keephq.dev"
             }/providers/documentation/${provider.type}-provider`}
@@ -744,7 +744,7 @@ const ProviderForm = ({
           </Link>
           , or ask{" "}
           <Link
-            className="text-orange-600 underline"
+            className="text-blue-600 dark:text-blue-400 underline"
             href={`https://getkeep.slack.com/join/shared_invite/zt-2leydxr6s-XmuQtBttgxZ0GOv8MJu6rQ#/shared-invite/email`}
             target="_blank"
           >

@@ -126,7 +126,7 @@ const DroppableContainer: React.FC<{
   return (
     <div
       ref={setNodeRef}
-      className={`transition-colors ${isOver ? "bg-orange-50" : ""}`}
+      className={`transition-colors ${isOver ? "bg-blue-50 dark:bg-blue-400/10" : ""}`}
     >
       {children}
     </div>

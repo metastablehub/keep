@@ -8,8 +8,6 @@ import {
 } from "@/features/presets/custom-preset-links";
 import { AiOutlineSwap } from "react-icons/ai";
 import { FiFilter } from "react-icons/fi";
-import { Disclosure } from "@headlessui/react";
-import { IoChevronUp } from "react-icons/io5";
 import { Session } from "next-auth";
 import Modal from "@/components/ui/Modal";
 import CreatableMultiSelect from "@/components/ui/CreatableMultiSelect";
@@ -61,11 +59,9 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
 
   // Determine if we should show the feed link
   const shouldShowFeed = (() => {
-    // For the initial render on the server, always show feed
     if (!isMounted || (!staticPresets && !staticPresetsError)) {
       return true;
     }
-
     return staticPresets?.some((preset) => preset.name === "feed");
   })();
 
@@ -74,66 +70,52 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
 
   return (
     <>
-      <Disclosure as="div" className="space-y-1" defaultOpen>
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="w-full flex justify-between items-center px-3">
-              <div className="flex items-center relative group">
-                <span className="text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
-                  Alerts
-                </span>
-                <FiFilter
-                  className={clsx(
-                    "absolute left-full ml-2 cursor-pointer transition-opacity",
-                    {
-                      "opacity-100 text-blue-500": storedTags.length > 0,
-                      "opacity-0 group-hover:opacity-100 text-gray-400 group-hover:text-blue-500":
-                        storedTags.length === 0,
-                    }
-                  )}
-                  size={14}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleOpenModal();
-                  }}
-                />
-              </div>
-              <IoChevronUp
-                className={clsx(
-                  "size-3.5 text-gray-400 transition-transform",
-                  { "rotate-180": open }
-                )}
-              />
-            </Disclosure.Button>
-
-            <Disclosure.Panel as="ul" className="space-y-0.5 px-1">
-              {shouldShowFeed && (
-                <li>
-                  <LinkWithIcon
-                    href="/alerts/feed"
-                    icon={AiOutlineSwap}
-                    count={feedAlertsTotalCount}
-                    testId="menu-alerts-feed"
-                    onClick={(e) => {
-                      // If we're already on the feed page, force a reload
-                      if (
-                        decodeURIComponent(window.location.pathname) ===
-                        "/alerts/feed"
-                      ) {
-                        e.preventDefault();
-                        window.location.href = "/alerts/feed";
-                      }
-                    }}
-                  >
-                    Feed
-                  </LinkWithIcon>
-                </li>
-              )}
-              <CustomPresetAlertLinks selectedTags={storedTags} />
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
+      <div>
+        <div className="flex items-center relative group">
+          <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+            Alerts
+          </span>
+          <FiFilter
+            className={clsx(
+              "absolute left-full ml-2 cursor-pointer transition-opacity",
+              {
+                "opacity-100 text-blue-500": storedTags.length > 0,
+                "opacity-0 group-hover:opacity-100 text-gray-400 group-hover:text-blue-500":
+                  storedTags.length === 0,
+              }
+            )}
+            size={14}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleOpenModal();
+            }}
+          />
+        </div>
+        <ul role="list" className="mt-1 space-y-2">
+          {shouldShowFeed && (
+            <li>
+              <LinkWithIcon
+                href="/alerts/feed"
+                icon={AiOutlineSwap}
+                count={feedAlertsTotalCount}
+                testId="menu-alerts-feed"
+                onClick={(e) => {
+                  if (
+                    decodeURIComponent(window.location.pathname) ===
+                    "/alerts/feed"
+                  ) {
+                    e.preventDefault();
+                    window.location.href = "/alerts/feed";
+                  }
+                }}
+              >
+                Feed
+              </LinkWithIcon>
+            </li>
+          )}
+          <CustomPresetAlertLinks selectedTags={storedTags} />
+        </ul>
+      </div>
 
       <Modal
         isOpen={isTagModalOpen}

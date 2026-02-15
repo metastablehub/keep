@@ -69,7 +69,7 @@ export default function MappingExecutionDetailsPage(props: {
                 Alert ID:{" "}
                 <Link
                   href={alertFilterUrl}
-                  className="text-orange-500 hover:text-orange-600"
+                  className="text-blue-500 hover:text-blue-600"
                 >
                   {execution.enrichment_event.alert_id}
                 </Link>

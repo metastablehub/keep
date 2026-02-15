@@ -235,7 +235,7 @@ const DraggableHeaderCell = ({
         "relative group",
         column.columnDef.meta?.thClassName,
         (column.getIsPinned() === false || column.id == "name") &&
-          "hover:bg-orange-100",
+          "hover:bg-gray-50 dark:hover:bg-gray-900",
         className
       )}
       style={{ ...dragStyle, ...style }}
@@ -252,8 +252,7 @@ const DraggableHeaderCell = ({
         <button
           className={clsx(
             "flex items-center flex-1 min-w-0",
-            rowStyle === "default" && "px-0.5 py-0",
-            rowStyle === "relaxed" && "px-2 py-1",
+            "px-2 py-1",
             column.id !== "checkbox" && "flex-1",
             column.id === "checkbox" && "justify-center"
           )}
@@ -294,7 +293,7 @@ const DraggableHeaderCell = ({
           <DropdownMenu.Menu
             icon={ChevronDownIcon}
             label=""
-            className="opacity-0 group-hover:opacity-100 transition-opacity border-l !border-orange-500 hover:!bg-orange-500 text-orange-500 hover:text-white dark:hover:text-gray-900 !rounded-none"
+            className="opacity-0 group-hover:opacity-100 transition-opacity border-l border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 !rounded-none"
             iconClassName=" "
             onClick={(event) => {
               // prevent click propagation, so the header cell is not clicked
@@ -505,7 +504,7 @@ export default function AlertsTableHeaders({
           <TableRow
             key={headerGroup.id}
             className={clsx(
-              "border-b border-gray-200 dark:border-gray-800",
+              "border-y border-gray-200 dark:border-gray-800",
               "[&>th]:p-0"
             )}
           >

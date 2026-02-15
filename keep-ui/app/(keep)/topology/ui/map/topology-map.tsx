@@ -384,7 +384,7 @@ export function TopologyMap({
     const newEdges = [...edges];
     const currentEdge = newEdges.find((e) => e.id === edge.id);
     if (currentEdge) {
-      currentEdge.style = eventType === "enter" ? { stroke: "orange" } : {};
+      currentEdge.style = eventType === "enter" ? { stroke: "#3b82f6" } : {};
       currentEdge.labelBgStyle =
         eventType === "enter" ? edgeLabelBgStyleHover : edgeLabelBgStyleNoHover;
       currentEdge.markerEnd =

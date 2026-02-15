@@ -108,8 +108,8 @@ describe("AlertPresetManager", () => {
     // The test alerts button is rendered, check by its color and variant
     const buttons = screen.getAllByRole("button");
     const testButton = buttons.find(button => 
-      button.className.includes("border-orange-500") && 
-      button.className.includes("text-orange-500")
+      button.className.includes("border-blue-500") && 
+      button.className.includes("text-blue-500")
     );
     expect(testButton).toBeInTheDocument();
   });

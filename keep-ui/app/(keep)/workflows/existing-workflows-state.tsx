@@ -138,7 +138,7 @@ export function ExistingWorkflowsState({
               return <XCircleIcon className="w-5 h-5 text-red-500" />;
             }
             case "in_progress": {
-              return <ArrowPathIcon className="w-5 h-5 text-orange-500" />;
+              return <ArrowPathIcon className="w-5 h-5 text-blue-500" />;
             }
             default: {
               return (

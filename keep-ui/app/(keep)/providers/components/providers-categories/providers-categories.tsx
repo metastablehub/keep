@@ -37,7 +37,7 @@ export const ProvidersCategories = () => {
       {categories.map((category) => (
         <Badge
           color={
-            providersSelectedCategories.includes(category) ? "orange" : "slate"
+            providersSelectedCategories.includes(category) ? "blue" : "slate"
           }
           className={`rounded-full ${
             providersSelectedCategories.includes(category)

@@ -72,7 +72,7 @@ export const GroupedRow = ({
           <TableCell
             colSpan={row.getVisibleCells().length}
             onClick={() => onToggleExpanded?.(groupKey)}
-            className="group-header-cell bg-orange-100 group-hover:bg-orange-200"
+            className="group-header-cell bg-gray-50 dark:bg-gray-900 group-hover:bg-gray-100 dark:group-hover:bg-gray-800"
           >
             <div className="flex items-center gap-2">
               <ChevronDownIcon

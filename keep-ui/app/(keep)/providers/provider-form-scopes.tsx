@@ -88,7 +88,7 @@ const ProviderFormScopes = ({
                         <span className="text-red-400">*</span>
                       ) : null}
                       {scope.mandatory_for_webhook ? (
-                        <span className="text-orange-300">*</span>
+                        <span className="text-red-400">*</span>
                       ) : null}
                     </TableCell>
                     <TableCell id="scope-badge">

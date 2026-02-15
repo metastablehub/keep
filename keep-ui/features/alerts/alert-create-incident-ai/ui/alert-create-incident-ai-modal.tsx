@@ -349,7 +349,7 @@ export const CreateIncidentWithAIModal = ({
                       id={`incident-${incident.id}`}
                       checked={selectedIncidents.includes(incident.id)}
                       onChange={() => toggleIncidentSelection(incident.id)}
-                      className="w-5 h-5 text-orange-500 border-orange-500 rounded focus:ring-orange-500"
+                      className="w-5 h-5 text-blue-500 border-blue-500 rounded focus:ring-blue-500"
                     />
                   </div>
                   <IncidentCard
@@ -381,7 +381,7 @@ export const CreateIncidentWithAIModal = ({
                       />
                     </div>
                     <div className="w-1/12 break-words">
-                      <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded text-sm">
+                      <span className="bg-blue-50 dark:bg-blue-400/10 text-blue-700 dark:text-blue-400 px-2 py-1 rounded text-sm">
                         {activeAlert.severity || "N/A"}
                       </span>
                     </div>

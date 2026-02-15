@@ -10,7 +10,7 @@ const customClassNames: ClassNamesConfig<any, false, any> = {
   control: (state) =>
     clsx(
       "p-1 min-w-14 !rounded-full !min-h-0",
-      state.isFocused ? "border-orange-500" : ""
+      state.isFocused ? "border-blue-500" : ""
     ),
   valueContainer: () => "!p-0",
   dropdownIndicator: () => "!p-0",
@@ -21,7 +21,7 @@ const customClassNames: ClassNamesConfig<any, false, any> = {
   option: (state) =>
     clsx(
       "!p-1",
-      state.isSelected ? "!bg-orange-500 !text-white [&_svg]:text-white" : "",
+      state.isSelected ? "!bg-blue-500 !text-white [&_svg]:text-white" : "",
       state.isFocused && !state.isSelected ? "!bg-slate-100" : ""
     ),
 };
@@ -53,7 +53,7 @@ export function IncidentSeveritySelect({ value, onChange, className }: Props) {
                   color === "red"
                     ? "w-4 h-4 mr-2 text-red-500"
                     : color === "orange"
-                      ? "w-4 h-4 mr-2 text-orange-500"
+                      ? "w-4 h-4 mr-2 text-blue-500"
                       : color === "yellow"
                         ? "w-4 h-4 mr-2 text-yellow-500"
                         : color === "green"

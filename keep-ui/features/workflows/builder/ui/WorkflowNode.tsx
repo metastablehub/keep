@@ -161,7 +161,7 @@ function WorkflowNode({ id, data }: FlowNode) {
           className={clsx(
             "flex shadow-md border-2 w-full h-full cursor-pointer transition-colors",
             id === selectedNode
-              ? "border-orange-500 bg-orange-50"
+              ? "border-blue-500 bg-blue-50 dark:bg-blue-400/10"
               : "border-stone-400 bg-white",
             id !== selectedNode && "hover:bg-gray-50",
             id !== selectedNode && isError && "!border-red-500",
@@ -247,15 +247,15 @@ function WorkflowNode({ id, data }: FlowNode) {
         >
           <div className={`flex flex-col items-center justify-center`}>
             {type === "start" && (
-              <MdNotStarted className="size-20 bg-orange-500 text-white rounded-full font-bold mb-2" />
+              <MdNotStarted className="size-20 bg-blue-500 text-white rounded-full font-bold mb-2" />
             )}
             {type === "end" && (
-              <GoSquareFill className="size-20 bg-orange-500 text-white rounded-full font-bold mb-2" />
+              <GoSquareFill className="size-20 bg-blue-500 text-white rounded-full font-bold mb-2" />
             )}
             {["threshold", "assert", "foreach"].includes(type) && (
               <div
                 className={`border-2 ${
-                  id === selectedNode ? "border-orange-500" : "border-stone-400"
+                  id === selectedNode ? "border-blue-500" : "border-stone-400"
                 }`}
               >
                 {id.includes("end") ? (

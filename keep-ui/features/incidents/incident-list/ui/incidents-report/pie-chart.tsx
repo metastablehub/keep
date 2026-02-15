@@ -20,7 +20,7 @@ export const PieChart: React.FC<PieChartProps> = ({
       "red-500",
       "blue-700",
       "green-500",
-      "orange-500",
+      "blue-500",
       "yellow-500",
       "purple-500",
       "teal-500",

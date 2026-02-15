@@ -126,7 +126,7 @@ export const CorrelationSidebarBody = ({
           <Link
             icon={ArrowUpRightIcon}
             iconPosition="right"
-            className="!text-orange-500 hover:!text-orange-700 ml-0.5"
+            className="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 ml-0.5"
             target="_blank"
             href={`${
               config?.KEEP_DOCS_URL || "https://docs.keephq.dev"

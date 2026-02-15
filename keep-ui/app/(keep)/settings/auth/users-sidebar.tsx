@@ -351,7 +351,7 @@ const UsersSidebar = ({
                     e.preventDefault();
                     handleClose();
                   }}
-                  className="border border-orange-500 text-orange-500"
+                  className="border border-gray-300 dark:border-gray-700 text-blue-500"
                 >
                   Close
                 </Button>

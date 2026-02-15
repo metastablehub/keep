@@ -58,7 +58,7 @@ export const EnrichmentEditableForm = ({fields, title, onUpdate, onDelete, child
         onClick={handleOpenForm}
         icon={() => (
           <MdModeEdit
-            className={`w-4 h-4 text-orange-500`}
+            className={`w-4 h-4 text-blue-500`}
           />
         )}
       />
@@ -100,7 +100,7 @@ export const EnrichmentEditableForm = ({fields, title, onUpdate, onDelete, child
           disabled={!some(Object.values(newFields))}
           title="Save"
           icon={() => <FiSave
-            className={`w-4 h-4 text-orange-500`}
+            className={`w-4 h-4 text-blue-500`}
           />}
           onClick={handleSave}
         />

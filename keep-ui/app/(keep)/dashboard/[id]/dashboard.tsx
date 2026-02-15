@@ -169,7 +169,7 @@ const DashboardPage = () => {
               onChange={handleNameChange}
               onBlur={toggleEditingName}
               placeholder="Dashboard Name"
-              className="border-orange-500 focus:border-orange-600 focus:ring-orange-600"
+              className="border-blue-500 focus:border-blue-600 focus:ring-blue-600"
             />
           ) : (
             <p className="text-gray-500 dark:text-gray-400 mr-2">
@@ -177,7 +177,7 @@ const DashboardPage = () => {
             </p>
           )}
           <FiEdit2
-            className="size-4 cursor-pointer absolute right-0 top-0 transform -translate-y-1/2 translate-x-1/2 text-sm text-orange-500"
+            className="size-4 cursor-pointer absolute right-0 top-0 transform -translate-y-1/2 translate-x-1/2 text-sm text-blue-500"
             onClick={toggleEditingName}
           />
         </div>

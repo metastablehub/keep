@@ -211,7 +211,7 @@ export function TriggerEditor() {
                       });
                     }
                   }}
-                  color={"orange"}
+                  color={"blue"}
                 />
                 <label
                   htmlFor={`incident-${event}`}

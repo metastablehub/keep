@@ -36,7 +36,7 @@ export function WorkflowBuilderChatSafe({
         <div className="w-full h-full absolute inset-0 bg-white/80" />
         <div className="flex flex-col items-center justify-center h-full z-10">
           <div className="flex flex-col items-center justify-center bg-[radial-gradient(circle,white_50%,transparent)] p-8 rounded-lg aspect-square">
-            <SparklesIcon className="size-10 text-orange-500" />
+            <SparklesIcon className="size-10 text-blue-500" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">AI is disabled</h3>
             <p className="text-sm text-gray-500 dark:text-gray-500">Contact us to enable AI for you.</p>
             <Link

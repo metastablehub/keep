@@ -41,7 +41,7 @@ export default function Page(props: PageProps) {
       {workflowPreviewData && workflowPreviewData.name !== key && (
         <>
           <Link
-            className="p-2 bg-orange-500 text-white hover:bg-orange-600 rounded"
+            className="p-2 bg-blue-500 text-white hover:bg-blue-600 rounded"
             href="/workflows"
           >
             Go Back

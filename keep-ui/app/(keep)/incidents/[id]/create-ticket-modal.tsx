@@ -221,7 +221,7 @@ export function CreateTicketModal({
                 <strong>Note:</strong> After creating the ticket, you&apos;ll need to manually link it back to this incident using the ticket URL.
               </p>
             </div>
-            <p className="text-sm text-orange-500 mt-1">
+            <p className="text-sm text-blue-500 mt-1">
               You will be redirected to the {selectedProvider.display_name || selectedProvider.id} instance with the details above.
             </p>
           </>

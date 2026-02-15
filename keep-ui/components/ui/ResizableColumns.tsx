@@ -59,7 +59,7 @@ const ResizableColumns = ({
       </div>
 
       <div
-        className="w-1 bg-gray-200 hover:bg-orange-500 cursor-col-resize transition-colors mt-2.5"
+        className="w-1 bg-gray-200 hover:bg-gray-300 dark:hover:bg-gray-700 cursor-col-resize transition-colors mt-2.5"
         onMouseDown={startDragging}
       />
 

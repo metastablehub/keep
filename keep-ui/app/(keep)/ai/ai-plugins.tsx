@@ -41,7 +41,7 @@ function RangeInputWithLabel({
       <p className="text-right text-sm text-gray-500">value: {value}</p>
       <input
         type="range"
-        className="bg-orange-500 accent-orange-500 [&::-webkit-slider-runnable-track]:bg-gray-100 [&::-webkit-slider-runnable-track]:rounded-full"
+        className="bg-blue-500 accent-blue-500 [&::-webkit-slider-runnable-track]:bg-gray-100 [&::-webkit-slider-runnable-track]:rounded-full"
         step={(setting.max - setting.min) / 100}
         min={setting.min}
         max={setting.max}
@@ -126,7 +126,7 @@ export function AIPlugins() {
                     <p className="pt-2">
                       <a
                         href="https://www.keephq.dev/meet-keep"
-                        className="text-orange-500 underline"
+                        className="text-blue-500 underline"
                       >
                         Talk to us to get access!
                       </a>
@@ -166,7 +166,7 @@ export function AIPlugins() {
                                   algorithm_config
                                 );
                               }}
-                              className="mt-2 bg-orange-500 accent-orange-200"
+                              className="mt-2 bg-blue-500 accent-blue-200"
                             />
                           ) : null}
                           <div>
@@ -237,7 +237,7 @@ export function AIPlugins() {
                             )
                           )}
                           <button
-                            className="mt-2 p-2 bg-orange-500 text-white rounded"
+                            className="mt-2 p-2 bg-blue-500 text-white rounded"
                             onClick={() => {
                               algorithm_config.settings =
                                 algorithm_config.settings_proposed_by_algorithm;
