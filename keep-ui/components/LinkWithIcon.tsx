@@ -1,15 +1,16 @@
 import React, { AnchorHTMLAttributes, ReactNode, useState } from "react";
 import Link, { LinkProps } from "next/link";
-import { IconType } from "react-icons/lib";
 import { Badge } from "@/components/tremor-raw";
 import { usePathname } from "next/navigation";
 import { Trashcan } from "@/components/icons";
 import clsx from "clsx";
 import { ShortNumber } from "./ui";
 
+type IconComponent = React.ComponentType<{ className?: string }>;
+
 type LinkWithIconProps = {
   children: ReactNode;
-  icon: IconType;
+  icon: IconComponent;
   count?: number;
   isBeta?: boolean;
   isDeletable?: boolean;

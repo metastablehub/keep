@@ -6,7 +6,7 @@ import {
   CustomPresetAlertLinks,
   usePresetAlertsCount,
 } from "@/features/presets/custom-preset-links";
-import { AiOutlineSwap } from "react-icons/ai";
+import { ScrollText } from "lucide-react";
 import { FiFilter } from "react-icons/fi";
 import { Session } from "next-auth";
 import Modal from "@/components/ui/Modal";
@@ -96,7 +96,7 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
             <li>
               <LinkWithIcon
                 href="/alerts/feed"
-                icon={AiOutlineSwap}
+                icon={ScrollText}
                 count={feedAlertsTotalCount}
                 testId="menu-alerts-feed"
                 onClick={(e) => {

@@ -3,7 +3,7 @@
 import { LinkWithIcon } from "components/LinkWithIcon";
 import { Session } from "next-auth";
 import { useIncidents, usePollIncidents } from "utils/hooks/useIncidents";
-import { MdFlashOn } from "react-icons/md";
+import { Cable } from "lucide-react";
 import {
   DEFAULT_INCIDENTS_CEL,
   DEFAULT_INCIDENTS_SORTING,
@@ -39,7 +39,7 @@ export const IncidentsLinks = ({ session }: IncidentsLinksProps) => {
         <li>
           <LinkWithIcon
             href="/incidents"
-            icon={MdFlashOn}
+            icon={Cable}
             count={incidents?.count}
             testId="incidents"
           >

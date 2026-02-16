@@ -1,11 +1,16 @@
 "use client";
 
 import { LinkWithIcon } from "components/LinkWithIcon";
-import { Mapping, Rules, Workflows, ExportIcon } from "components/icons";
 import { Session } from "next-auth";
-import { TbTopologyRing } from "react-icons/tb";
-import { FaVolumeMute } from "react-icons/fa";
-import { IoMdGitMerge } from "react-icons/io";
+import {
+  Merge,
+  CookingPot,
+  Waypoints,
+  Network,
+  FolderTree,
+  FlaskConical,
+  VolumeX,
+} from "lucide-react";
 import { useTopology } from "@/app/(keep)/topology/model/useTopology";
 import { AILink } from "./AILink";
 import { useConfig } from "@/utils/hooks/useConfig";
@@ -86,7 +91,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           <li>
             <LinkWithIcon
               href="/deduplication"
-              icon={IoMdGitMerge}
+              icon={Merge}
               testId="deduplication"
             >
               Deduplication
@@ -97,7 +102,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_CORRELATION}
         >
           <li>
-            <LinkWithIcon href="/rules" icon={Rules} testId="rules">
+            <LinkWithIcon href="/rules" icon={CookingPot} testId="rules">
               Correlations
             </LinkWithIcon>
           </li>
@@ -106,7 +111,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_WORKFLOWS}
         >
           <li>
-            <LinkWithIcon href="/workflows" icon={Workflows} testId="workflows">
+            <LinkWithIcon href="/workflows" icon={Waypoints} testId="workflows">
               Workflows
             </LinkWithIcon>
           </li>
@@ -117,7 +122,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           <li>
             <LinkWithIcon
               href="/topology"
-              icon={TbTopologyRing}
+              icon={Network}
               isBeta={!topologyData || topologyData.length === 0}
               count={
                 topologyData?.length === 0 ? undefined : topologyData?.length
@@ -132,7 +137,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           disabledConfigKey={noiseReductionKeys.HIDE_NAVBAR_MAPPING}
         >
           <li>
-            <LinkWithIcon href="/mapping" icon={Mapping} testId="mapping">
+            <LinkWithIcon href="/mapping" icon={FolderTree} testId="mapping">
               Mapping
             </LinkWithIcon>
           </li>
@@ -143,7 +148,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           <li>
             <LinkWithIcon
               href="/extraction"
-              icon={ExportIcon}
+              icon={FlaskConical}
               testId="extraction"
             >
               Extraction
@@ -156,7 +161,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
           <li>
             <LinkWithIcon
               href="/maintenance"
-              icon={FaVolumeMute}
+              icon={VolumeX}
               testId="maintenance"
             >
               Maintenance Windows

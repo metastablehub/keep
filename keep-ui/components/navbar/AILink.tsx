@@ -1,7 +1,7 @@
 "use client";
 
 import { LinkWithIcon } from "components/LinkWithIcon";
-import { RiSparkling2Line } from "react-icons/ri";
+import { Cpu } from "lucide-react";
 
 import { useEffect, useState } from "react";
 import { usePollAILogs } from "utils/hooks/useAI";
@@ -34,7 +34,7 @@ export const AILink = () => {
   }, [newText]);
 
   return (
-    <LinkWithIcon href="/ai" icon={RiSparkling2Line} className="w-full">
+    <LinkWithIcon href="/ai" icon={Cpu} className="w-full">
       {text}
     </LinkWithIcon>
   );
