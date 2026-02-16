@@ -58,7 +58,7 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
             className='relative bg-[#f9fafb] dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transform-gpu transition-all duration-100 will-change-transform'
             data-minimized={isMenuMinimized}
           >
-            <nav className="flex grow flex-col gap-y-4 overflow-y-auto whitespace-nowrap h-full">
+            <nav className="flex grow flex-col gap-y-4 overflow-y-auto overflow-x-hidden h-full">
               {children}
             </nav>
           </aside>

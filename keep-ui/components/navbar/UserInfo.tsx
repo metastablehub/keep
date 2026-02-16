@@ -53,7 +53,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
       </Menu.Button>
 
       <Menu.Items
-        className="w-52 ml-1 origin-bottom-left divide-y divide-gray-100 dark:divide-gray-800 rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none z-10"
+        className="w-52 ml-1 origin-bottom-left divide-y divide-gray-100 dark:divide-gray-800 rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none z-50"
         style={floatingStyles}
         ref={refs.setFloating}
         as="ul"
