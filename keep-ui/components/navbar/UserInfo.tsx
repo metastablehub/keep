@@ -61,7 +61,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
         {/* Theme toggle */}
         <div className="px-2 py-2 flex items-center justify-between">
           <span className="text-xs text-gray-500 dark:text-gray-500">Theme</span>
-          <ThemeControl className="text-sm size-8 flex items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" />
+          <ThemeControl />
         </div>
 
         {/* Links section */}

@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
                     <Navbar />
                     <main className="page-container flex flex-col col-start-3 overflow-auto lg:bg-gray-50 dark:lg:bg-gray-950 lg:py-3 lg:pr-3">
                       {config.READ_ONLY && <ReadOnlyBanner />}
-                      <div className="flex-1 bg-white dark:bg-gray-925 lg:rounded-lg lg:border lg:border-gray-200 dark:lg:border-gray-900 p-4 sm:p-6">{children}</div>
+                      <div className="flex-1 bg-white dark:bg-gray-925 lg:rounded-lg p-4 sm:p-6">{children}</div>
                       {process.env.GIT_COMMIT_HASH &&
                         process.env.SHOW_BUILD_INFO !== "false" && (
                           <div className="pointer-events-none opacity-80 w-full p-2 text-slate-400 text-xs">

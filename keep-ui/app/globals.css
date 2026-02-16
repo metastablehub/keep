@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 html {
-  /* override default font size for better look on small screens */
-  font-size: 14px;
+  /* Use browser default 16px so rem-based Tailwind sizes match Tremor UI kit */
+  font-size: 16px;
 }
 
 /* --- Dark mode support --- */
@@ -94,4 +94,3 @@ For example, tooltip, that should look different from main content */
     filter: none;
   }
 }
-
