@@ -1,0 +1,54 @@
+workflow:
+  id: oneuptime-incident-creator
+  name: OneUptime Incident Creator
+  description: Creates incidents in OneUptime when critical alerts fire in Keep, triggering on-call paging via OneUptime's escalation policies.
+  triggers:
+    - type: alert
+      filters:
+        - key: severity
+          value: critical
+  steps: []
+  actions:
+    - name: create-oneuptime-incident
+      provider:
+        type: oneuptime
+        config: "{{ providers.oneuptime-prod }}"
+        with:
+          title: "{{ alert.name }} - {{ alert.description }}"
+          description: "Alert fired from {{ alert.source }}. Severity: {{ alert.severity }}"
+          severity: "{{ alert.severity }}"
+---
+workflow:
+  id: oneuptime-resolve-incident
+  name: OneUptime Incident Resolver
+  description: Resolves an existing OneUptime incident when the corresponding alert is resolved in Keep.
+  triggers:
+    - type: alert
+      filters:
+        - key: status
+          value: resolved
+  steps: []
+  actions:
+    - name: resolve-oneuptime-incident
+      if: "'{{ alert.oneuptime_incident_id }}' != ''"
+      provider:
+        type: oneuptime
+        config: "{{ providers.oneuptime-prod }}"
+        with:
+          incident_id: "{{ alert.oneuptime_incident_id }}"
+          status: resolved
+---
+workflow:
+  id: oneuptime-query-incident
+  name: OneUptime Incident Query
+  description: Query an existing OneUptime incident by ID.
+  triggers:
+    - type: manual
+  steps:
+    - name: get-oneuptime-incident
+      provider:
+        type: oneuptime
+        config: "{{ providers.oneuptime-prod }}"
+        with:
+          incident_id: "your-incident-id-here"
+  actions: []
