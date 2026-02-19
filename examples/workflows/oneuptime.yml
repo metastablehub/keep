@@ -1,41 +1,39 @@
 workflow:
   id: oneuptime-incident-creator
   name: OneUptime Incident Creator
-  description: Creates incidents in OneUptime when critical alerts fire in Keep, triggering on-call paging via OneUptime's escalation policies.
+  description: Sends every Keep incident to OneUptime, triggering on-call paging via OneUptime escalation policies.
   triggers:
-    - type: alert
-      filters:
-        - key: severity
-          value: critical
+    - type: incident
+      events:
+        - created
   steps: []
   actions:
     - name: create-oneuptime-incident
       provider:
         type: oneuptime
-        config: "{{ providers.oneuptime-prod }}"
+        config: "{{ providers.Keep-Oneuptime }}"
         with:
-          title: "{{ alert.name }} - {{ alert.description }}"
-          description: "Alert fired from {{ alert.source }}. Severity: {{ alert.severity }}"
-          severity: "{{ alert.severity }}"
+          title: "{{ incident.user_generated_name }}"
+          description: "Incident from Keep. Services: {{ incident.services }}. Sources: {{ incident.alert_sources }}"
+          severity: "{{ incident.severity }}"
 ---
 workflow:
   id: oneuptime-resolve-incident
   name: OneUptime Incident Resolver
-  description: Resolves an existing OneUptime incident when the corresponding alert is resolved in Keep.
+  description: Resolves an existing OneUptime incident when the corresponding incident is resolved in Keep.
   triggers:
-    - type: alert
-      filters:
-        - key: status
-          value: resolved
+    - type: incident
+      events:
+        - updated
   steps: []
   actions:
     - name: resolve-oneuptime-incident
-      if: "'{{ alert.oneuptime_incident_id }}' != ''"
+      if: "'{{ incident.status }}' == 'resolved' and '{{ incident.oneuptime_incident_id }}' != ''"
       provider:
         type: oneuptime
-        config: "{{ providers.oneuptime-prod }}"
+        config: "{{ providers.Keep-Oneuptime }}"
         with:
-          incident_id: "{{ alert.oneuptime_incident_id }}"
+          incident_id: "{{ incident.oneuptime_incident_id }}"
           status: resolved
 ---
 workflow:
@@ -48,7 +46,7 @@ workflow:
     - name: get-oneuptime-incident
       provider:
         type: oneuptime
-        config: "{{ providers.oneuptime-prod }}"
+        config: "{{ providers.Keep-Oneuptime }}"
         with:
           incident_id: "your-incident-id-here"
   actions: []
