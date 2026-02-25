@@ -491,7 +491,7 @@ export default function EnhancedDateRangePicker({
               <Badge
                 variant={isPaused ? "neutral" : "success"}
                 className={`mr-2 min-w-14 justify-center ${
-                  isPaused ? "" : "bg-green-700"
+                  isPaused ? "" : "bg-emerald-100 text-emerald-800 ring-emerald-300"
                 }`}
               >
                 {getSelectedBadgeText()}
@@ -516,7 +516,7 @@ export default function EnhancedDateRangePicker({
                     <Button
                       key={index}
                       variant="secondary"
-                      className="w-full justify-start rounded-none border-transparent first:rounded-t h-8 hover:bg-gray-200 px-2"
+                      className="w-full justify-start rounded-none border-transparent first:rounded-t h-8 hover:bg-accent px-2"
                       onClick={() => handlePresetSelect(preset)}
                     >
                       <Badge
@@ -533,7 +533,7 @@ export default function EnhancedDateRangePicker({
 
                   <Button
                     variant="secondary"
-                    className="w-full justify-start rounded-none border-transparent h-8 hover:bg-gray-200 px-2"
+                    className="w-full justify-start rounded-none border-transparent h-8 hover:bg-accent px-2"
                     onClick={() => setShowCalendar(true)}
                   >
                     <div className="flex items-center w-full">
@@ -551,7 +551,7 @@ export default function EnhancedDateRangePicker({
 
                   <Button
                     variant="secondary"
-                    className="w-full justify-start rounded-none border-transparent last:rounded-b h-8 hover:bg-gray-200 px-2"
+                    className="w-full justify-start rounded-none border-transparent last:rounded-b h-8 hover:bg-accent px-2"
                     onClick={() => setShowMoreOptions(!showMoreOptions)}
                   >
                     <div className="flex items-center w-full">

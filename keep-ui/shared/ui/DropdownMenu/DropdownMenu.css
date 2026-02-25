@@ -1,15 +1,15 @@
 .DropdownMenuButton {
-  @apply border-slate-200 p-2 rounded-lg;
+  @apply border-border p-2 rounded-lg;
 }
 
 .DropdownMenuButton[data-open],
 .DropdownMenuButton:hover {
   /* background: var(--active-unfocused); */
-  @apply bg-slate-200;
+  @apply bg-accent;
 }
 
 .DropdownMenu {
-  @apply z-50 absolute mt-2 divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none;
+  @apply z-50 absolute mt-2 divide-y divide-border rounded-md bg-popover shadow-lg ring-1 ring-border focus:outline-none;
 
   & > .DropdownMenuItem {
     &:not(:first-child) {
@@ -59,15 +59,15 @@
 
 .DropdownMenuItem:focus {
   /* background: var(--highlighted); */
-  @apply bg-slate-100;
+  @apply bg-accent;
 }
 
 .DropdownMenuItem[data-nested][data-open]:not([data-focus-inside]) {
   /* background: var(--highlighted); */
-  @apply bg-slate-100;
+  @apply bg-accent;
 }
 
 .DropdownMenuItem[data-focus-inside][data-open] {
   /* background: var(--active-unfocused); */
-  @apply bg-slate-100;
+  @apply bg-accent;
 }

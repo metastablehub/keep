@@ -48,14 +48,14 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
         <>
           {/* Mobile hamburger */}
           <div className="p-3 w-full block lg:hidden">
-            <Popover.Button className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-              <AiOutlineMenu className="size-5 text-gray-600 dark:text-gray-400" />
+            <Popover.Button className="p-1.5 hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-ring/40">
+              <AiOutlineMenu className="size-5 text-muted-foreground" />
             </Popover.Button>
           </div>
 
           {/* Desktop sidebar */}
           <aside
-            className='relative bg-[#f9fafb] dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transform-gpu transition-all duration-100 will-change-transform'
+            className='relative bg-sidebar col-span-1 border-r border-border h-full hidden lg:block [&[data-minimized="true"]>nav]:invisible ease transform-gpu transition-all duration-100 will-change-transform'
             data-minimized={isMenuMinimized}
           >
             <nav className="flex grow flex-col gap-y-4 overflow-y-auto overflow-x-hidden h-full">
@@ -66,12 +66,12 @@ export const Menu = ({ children, session }: MenuButtonProps) => {
           {/* Mobile overlay menu */}
           <CloseMenuOnRouteChange closeMenu={closeMenu} />
           <Popover.Panel
-            className="bg-[#f9fafb] dark:bg-gray-950 col-span-1 border-r border-gray-200 dark:border-gray-800 z-50 h-screen fixed inset-0 overflow-y-auto"
+            className="bg-sidebar col-span-1 border-r border-border z-50 h-screen fixed inset-0 overflow-y-auto"
             as="nav"
           >
             <div className="p-3 fixed top-0 right-0 z-10">
-              <Popover.Button className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-                <AiOutlineClose className="size-5 text-gray-600 dark:text-gray-400" />
+              <Popover.Button className="p-1.5 hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-ring/40">
+                <AiOutlineClose className="size-5 text-muted-foreground" />
               </Popover.Button>
             </div>
 

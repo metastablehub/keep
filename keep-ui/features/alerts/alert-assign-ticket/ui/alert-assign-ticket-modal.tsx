@@ -170,7 +170,7 @@ export const AlertAssignTicketModal = ({
                   Ticket Provider
                 </label>
                 <QuestionMarkCircleIcon
-                  title="Select a Ticketing provider from the list below, Keep will use the select provider and Ticket URL to enrich your alert."
+                  title="Select a Ticketing provider from the list below, Encarta will use the select provider and Ticket URL to enrich your alert."
                   className="w-4 h-4 ml-2 z-[60]"
                 />
               </div>

@@ -43,7 +43,7 @@ const SidePanel: React.FC<SidePanelProps> = ({
           leaveTo="translate-x-full"
         >
           <Dialog.Panel
-            className={`fixed right-0 inset-y-0 ${panelWidth} bg-white z-30 flex flex-col p-6`}
+            className={`fixed right-0 inset-y-0 ${panelWidth} bg-card z-30 flex flex-col p-6`}
           >
             {children}
           </Dialog.Panel>

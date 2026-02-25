@@ -6,7 +6,7 @@ import { useConfig } from "utils/hooks/useConfig";
 import { AuthType } from "@/utils/authenticationType";
 import Link from "next/link";
 import { VscDebugDisconnect } from "react-icons/vsc";
-import { useFloating } from "@floating-ui/react";
+import { useFloating, FloatingPortal } from "@floating-ui/react";
 import { useSignOut } from "@/shared/lib/hooks/useSignOut";
 import { FaSlack } from "react-icons/fa";
 import { ThemeControl } from "@/shared/ui";
@@ -38,29 +38,30 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
 
   return (
     <Menu as="div" ref={refs.setReference} className="w-full">
-      <Menu.Button className="group flex w-full items-center justify-between rounded-md px-1 py-2 text-sm font-medium text-gray-900 dark:text-gray-50 hover:bg-gray-200/50 data-[state=open]:bg-gray-200/50 dark:hover:bg-gray-800/50 dark:data-[state=open]:bg-gray-900 transition outline outline-offset-2 outline-0 focus-visible:outline-2 outline-blue-500 dark:outline-blue-500">
+      <Menu.Button className="group flex w-full items-center justify-between rounded-md px-1 py-2 text-sm font-medium text-foreground hover:bg-accent data-[state=open]:bg-accent transition outline outline-offset-2 outline-0 focus-visible:outline-2 outline-ring">
         <span className="flex items-center gap-3">
           {/* Bordered circle avatar matching Insights template */}
           <span
-            className="size-8 flex shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-xs text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
+            className="size-8 flex shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs text-foreground"
             aria-hidden="true"
           >
             {getInitials(displayName ?? "U")}
           </span>
           <span className="block truncate">{displayName}</span>
         </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-gray-500 group-hover:text-gray-700 dark:group-hover:text-gray-400" aria-hidden="true" />
+        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground" aria-hidden="true" />
       </Menu.Button>
 
+      <FloatingPortal>
       <Menu.Items
-        className="w-52 ml-1 origin-bottom-left divide-y divide-gray-100 dark:divide-gray-800 rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none z-50"
+        className="w-52 ml-1 origin-bottom-left divide-y divide-border rounded-md bg-popover text-popover-foreground shadow-lg ring-1 ring-border focus:outline-none z-[9999]"
         style={floatingStyles}
         ref={refs.setFloating}
         as="ul"
       >
         {/* Theme toggle */}
         <div className="px-2 py-2 flex items-center justify-between">
-          <span className="text-xs text-gray-500 dark:text-gray-500">Theme</span>
+          <span className="text-xs text-muted-foreground">Theme</span>
           <ThemeControl />
         </div>
 
@@ -70,9 +71,9 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
             <Menu.Item
               as={Link}
               href="/providers"
-              className="ui-active:bg-blue-50 ui-active:text-blue-600 dark:ui-active:bg-blue-400/10 dark:ui-active:text-blue-500 ui-not-active:text-gray-700 dark:ui-not-active:text-gray-300 group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
+              className="ui-active:bg-accent ui-active:text-accent-foreground ui-not-active:text-foreground group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
             >
-              <VscDebugDisconnect className="size-4 text-gray-500 dark:text-gray-400" />
+              <VscDebugDisconnect className="size-4 text-muted-foreground" />
               Providers
             </Menu.Item>
           </li>
@@ -81,9 +82,9 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
               as="a"
               href="https://slack.keephq.dev/"
               target="_blank"
-              className="ui-active:bg-blue-50 ui-active:text-blue-600 dark:ui-active:bg-blue-400/10 dark:ui-active:text-blue-500 ui-not-active:text-gray-700 dark:ui-not-active:text-gray-300 group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
+              className="ui-active:bg-accent ui-active:text-accent-foreground ui-not-active:text-foreground group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
             >
-              <FaSlack className="size-4 text-gray-500 dark:text-gray-400" />
+              <FaSlack className="size-4 text-muted-foreground" />
               Slack Community
             </Menu.Item>
           </li>
@@ -92,9 +93,9 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
               as="a"
               href={docsUrl}
               target="_blank"
-              className="ui-active:bg-blue-50 ui-active:text-blue-600 dark:ui-active:bg-blue-400/10 dark:ui-active:text-blue-500 ui-not-active:text-gray-700 dark:ui-not-active:text-gray-300 group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
+              className="ui-active:bg-accent ui-active:text-accent-foreground ui-not-active:text-foreground group flex w-full items-center gap-x-2 rounded-md px-2 py-2 text-sm"
             >
-              <HiOutlineDocumentText className="size-4 text-gray-500 dark:text-gray-400" />
+              <HiOutlineDocumentText className="size-4 text-muted-foreground" />
               Documentation
             </Menu.Item>
           </li>
@@ -107,7 +108,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
               <Menu.Item
                 as={Link}
                 href="/settings"
-                className="ui-active:bg-blue-50 ui-active:text-blue-600 dark:ui-active:bg-blue-400/10 dark:ui-active:text-blue-500 ui-not-active:text-gray-700 dark:ui-not-active:text-gray-300 group flex w-full items-center rounded-md px-2 py-2 text-sm"
+                className="ui-active:bg-accent ui-active:text-accent-foreground ui-not-active:text-foreground group flex w-full items-center rounded-md px-2 py-2 text-sm"
               >
                 Settings
               </Menu.Item>
@@ -117,7 +118,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
             <li>
               <Menu.Item
                 as="button"
-                className="ui-active:bg-blue-50 ui-active:text-blue-600 dark:ui-active:bg-blue-400/10 dark:ui-active:text-blue-500 ui-not-active:text-gray-700 dark:ui-not-active:text-gray-300 group flex w-full items-center rounded-md px-2 py-2 text-sm"
+                className="ui-active:bg-accent ui-active:text-accent-foreground ui-not-active:text-foreground group flex w-full items-center rounded-md px-2 py-2 text-sm"
                 onClick={signOut}
               >
                 Sign out
@@ -126,6 +127,7 @@ const UserDropdown = ({ session }: UserDropdownProps) => {
           )}
         </div>
       </Menu.Items>
+      </FloatingPortal>
     </Menu>
   );
 };
@@ -136,7 +138,7 @@ type UserInfoProps = {
 
 export const UserInfo = ({ session }: UserInfoProps) => {
   return (
-    <div className="mt-auto border-t border-gray-200 dark:border-gray-800 px-3 pt-3 pb-4">
+    <div className="mt-auto border-t border-border px-3 pt-3 pb-4">
       {session && <UserDropdown session={session} />}
     </div>
   );

@@ -35,7 +35,7 @@ const SortableHeaderCell = ({
   return (
     <TableHeaderCell
       className={clsx(
-        "relative bg-white dark:bg-gray-950 group",
+        "relative bg-card group",
         commonClassName,
         className
       )}
@@ -87,7 +87,7 @@ export const IncidentTableComponent = (props: Props) => {
       <TableHead>
         {table.getHeaderGroups().map((headerGroup, index) => (
           <TableRow
-            className="border-b border-gray-200 dark:border-gray-800"
+            className="border-b border-border"
             key={`${headerGroup.id}-${index}`}
           >
             {headerGroup.headers.map((header, index) => {
@@ -109,9 +109,9 @@ export const IncidentTableComponent = (props: Props) => {
       </TableHead>
       <TableBody>
         {table.getRowModel().rows.map((row) => (
-          <TableRow
+            <TableRow
             key={row.id}
-            className="even:bg-gray-50 even:dark:bg-gray-900"
+            className="even:bg-muted/50"
           >
             {row.getVisibleCells().map((cell) => {
               const { style, className } = getCommonPinningStylesAndClassNames(
@@ -124,7 +124,7 @@ export const IncidentTableComponent = (props: Props) => {
                   className={clsx(
                     cell.column.columnDef.meta?.tdClassName,
                     className,
-                    "bg-white",
+                    "bg-card",
                     cell.column.id === "actions" ? "p-1" : ""
                   )}
                 >

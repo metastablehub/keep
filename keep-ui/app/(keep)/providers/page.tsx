@@ -8,6 +8,6 @@ export default async function Page(props: {
 }
 
 export const metadata = {
-  title: "Keep - Providers",
-  description: "Connect providers to Keep to make your alerts better.",
+  title: "Encarta - Providers",
+  description: "Connect providers to Encarta to make your alerts better.",
 };

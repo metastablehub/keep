@@ -30,7 +30,6 @@ import { MdOutlineEngineering, MdOutlineSearchOff } from "react-icons/md";
 import { useConfig } from "utils/hooks/useConfig";
 import { Session } from "next-auth";
 import { signIn } from "next-auth/react";
-import KeepPng from "../../keep.png";
 
 const NAVIGATION_OPTIONS = [
   {
@@ -109,19 +108,19 @@ export const Search = ({ session }: SearchProps) => {
   const EXTERNAL_OPTIONS = [
     {
       icon: FileTextIcon,
-      label: "Keep Docs",
+      label: "Encarta Docs",
       shortcut: ["⇧", "D"],
       navigate: docsUrl,
     },
     {
       icon: GitHubLogoIcon,
-      label: "Keep Source code",
+      label: "Encarta Source code",
       shortcut: ["⇧", "C"],
       navigate: "https://github.com/keephq/keep",
     },
     {
       icon: TwitterLogoIcon,
-      label: "Keep Twitter",
+      label: "Encarta Twitter",
       shortcut: ["⇧", "T"],
       navigate: "https://twitter.com/keepalerting",
     },
@@ -194,8 +193,8 @@ export const Search = ({ session }: SearchProps) => {
   const NoQueriesFoundResult = () => {
     if (query.length && queriedOptions.length === 0) {
       return (
-        <li className="flex flex-col items-center justify-center cursor-default select-none px-4 py-2 text-gray-700 h-72 divide-y divide-gray-200 dark:divide-gray-800">
-          <MdOutlineSearchOff className="size-8 text-blue-500" />
+        <li className="flex flex-col items-center justify-center cursor-default select-none px-4 py-2 text-foreground h-72 divide-y divide-border">
+          <MdOutlineSearchOff className="size-8 text-foreground" />
           Nothing found.
         </li>
       );
@@ -220,13 +219,13 @@ export const Search = ({ session }: SearchProps) => {
                   <li
                     className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 rounded-md ${
                       active
-                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
-                        : "text-gray-900 dark:text-gray-100"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-foreground"
                     }`}
                   >
                     <IconComponent
                       className={`size-5 shrink-0 ${
-                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
+                        active ? "text-accent-foreground" : "text-muted-foreground"
                       }`}
                     />
                     <span className="text-left text-sm">{option.label}</span>
@@ -249,9 +248,9 @@ export const Search = ({ session }: SearchProps) => {
 
     return (
       <li className="flex flex-col py-2">
-        <ul className="divide-y divide-gray-200 dark:divide-gray-800">
+        <ul className="divide-y divide-border">
           <li className="pl-2 py-2">
-            <p className="text-xs font-medium text-gray-500 dark:text-gray-500">Navigate</p>
+            <p className="text-xs font-medium text-muted-foreground">Navigate</p>
           </li>
           {NAVIGATION_OPTIONS.map((option) => {
             const IconComponent = option.icon;
@@ -265,13 +264,13 @@ export const Search = ({ session }: SearchProps) => {
                   <li
                     className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 ${
                       active
-                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
-                        : "text-gray-900 dark:text-gray-100"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-foreground"
                     }`}
                   >
                     <IconComponent
                       className={`size-5 shrink-0 ${
-                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
+                        active ? "text-accent-foreground" : "text-muted-foreground"
                       }`}
                     />
                     <span className="text-left text-sm">{option.label}</span>
@@ -281,9 +280,9 @@ export const Search = ({ session }: SearchProps) => {
             );
           })}
         </ul>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-800">
+        <ul className="divide-y divide-border">
           <li className="pl-2 py-2">
-            <p className="text-xs font-medium text-gray-500 dark:text-gray-500">External Sources</p>
+            <p className="text-xs font-medium text-muted-foreground">External Sources</p>
           </li>
           {EXTERNAL_OPTIONS.map((option) => {
             const IconComponent = option.icon;
@@ -297,13 +296,13 @@ export const Search = ({ session }: SearchProps) => {
                   <li
                     className={`flex items-center justify-start gap-x-3 cursor-default select-none p-2 py-2 ${
                       active
-                        ? "bg-blue-50 text-blue-600 dark:bg-blue-400/10 dark:text-blue-500"
-                        : "text-gray-900 dark:text-gray-100"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-foreground"
                     }`}
                   >
                     <IconComponent
                       className={`size-5 shrink-0 ${
-                        active ? "text-blue-600 dark:text-blue-500" : "text-gray-500 dark:text-gray-400"
+                        active ? "text-accent-foreground" : "text-muted-foreground"
                       }`}
                     />
                     <span className="text-left text-sm">{option.label}</span>
@@ -354,17 +353,22 @@ export const Search = ({ session }: SearchProps) => {
       {/* Header: Logo + Company Name */}
       <div className="flex items-center gap-x-2">
         {hasTenantSwitcher ? (
-          <Popover className="relative">
+          <Popover className="relative w-full">
             {({ open }) => (
               <>
                 <Popover.Button
-                  className="focus:outline-none flex items-center gap-x-2"
+                  className="focus:outline-none flex items-center gap-x-2 w-full"
                   disabled={isLoading}
                 >
-                  <Image className="w-7" src={KeepPng} alt="Keep Logo" />
-                  <span className="text-sm font-semibold text-gray-900 dark:text-gray-50">
-                    Keep
-                  </span>
+                  <div className="h-[64px] w-full">
+                    <Image
+                      src="/bannerlogo.png"
+                      alt="Encarta"
+                      width={2048}
+                      height={452}
+                      className="h-full w-full object-contain dark:invert"
+                    />
+                  </div>
                   {hasTenantLogo && (
                     <Image
                       src={tenantLogoUrl || ""}
@@ -403,11 +407,16 @@ export const Search = ({ session }: SearchProps) => {
             )}
           </Popover>
         ) : (
-          <Link href="/" className="flex items-center gap-x-2">
-            <Image className="w-7" src={KeepPng} alt="Keep Logo" />
-            <span className="text-sm font-semibold text-gray-900 dark:text-gray-50">
-              Keep
-            </span>
+          <Link href="/" className="flex items-center gap-x-2 w-full">
+            <div className="h-[64px] w-full">
+              <Image
+                src="/bannerlogo.png"
+                alt="Encarta"
+                width={2048}
+                height={452}
+                className="h-full w-full object-contain dark:invert"
+              />
+            </div>
             {hasTenantLogo && (
               <Image
                 src={tenantLogoUrl || ""}
@@ -440,7 +449,7 @@ export const Search = ({ session }: SearchProps) => {
               )}
 
               <ComboboxInput
-                className="z-20 relative flex items-center w-full outline-none rounded-md transition duration-100 border shadow-sm bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500/40 text-sm py-1.5 pr-3 pl-3 placeholder:text-gray-400 dark:placeholder:text-gray-500"
+                className="z-20 relative flex items-center w-full outline-none rounded-md transition duration-100 border shadow-sm bg-background hover:bg-accent text-foreground border-input focus:outline-none focus:ring-2 focus:ring-ring/40 text-sm py-1.5 pr-3 pl-3 placeholder:text-muted-foreground"
                 placeholder={placeholderText}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -455,7 +464,7 @@ export const Search = ({ session }: SearchProps) => {
                 leaveTo="opacity-0"
               >
                 <ComboboxOptions
-                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/5 dark:ring-gray-700 focus:outline-none z-20 w-96 divide-y divide-gray-200 dark:divide-gray-800"
+                  className="absolute mt-1 max-h-screen overflow-auto rounded-md bg-popover shadow-lg ring-1 ring-border focus:outline-none z-20 w-96 divide-y divide-border"
                   as="ul"
                 >
                   <NoQueriesFoundResult />

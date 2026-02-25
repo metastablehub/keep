@@ -22,7 +22,7 @@ export default function NotFound() {
           Slack
         </Link>
       </p>
-      <Image src="/keep.svg" alt="Keep" width={150} height={150} />
+      <Image src="/keep.svg" alt="Encarta" width={150} height={150} />
       <Button
         onClick={() => {
           router.push("/incidents");

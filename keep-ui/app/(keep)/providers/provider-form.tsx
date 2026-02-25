@@ -575,7 +575,7 @@ const ProviderForm = ({
                   <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Install Webhook</p>
                   <QuestionMarkCircleIcon
                     className="size-5 text-gray-500 ml-1"
-                    title={`Whether to install Keep as a webhook integration in ${provider.type}. This allows Keep to asynchronously receive alerts from ${provider.type}. Please note that this will install a new integration in ${provider.type} and slightly modify your monitors/notification policy to include Keep.`}
+                    title={`Whether to install Encarta as a webhook integration in ${provider.type}. This allows Encarta to asynchronously receive alerts from ${provider.type}. Please note that this will install a new integration in ${provider.type} and slightly modify your monitors/notification policy to include Encarta.`}
                   />
                 </label>
                 {provider.pulling_available && (
@@ -595,7 +595,7 @@ const ProviderForm = ({
                       <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
                       <QuestionMarkCircleIcon
                         className="size-5 text-gray-500 ml-1"
-                        title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                        title={`Whether Encarta should try to pull alerts automatically from the provider once in a while`}
                       />
                     </label>
                   </>
@@ -650,7 +650,7 @@ const ProviderForm = ({
                   <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
                   <QuestionMarkCircleIcon
                     className="size-5 text-gray-500 ml-1"
-                    title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                    title={`Whether Encarta should try to pull alerts automatically from the provider once in a while`}
                   />
                 </label>
               </div>
@@ -675,7 +675,7 @@ const ProviderForm = ({
                 <p className="text-sm text-gray-500 dark:text-gray-500 capitalize">Pulling Enabled</p>
                 <QuestionMarkCircleIcon
                   className="size-5 text-gray-500 ml-1"
-                  title={`Whether Keep should try to pull alerts automatically from the provider once in a while`}
+                  title={`Whether Encarta should try to pull alerts automatically from the provider once in a while`}
                 />
               </label>
             </div>

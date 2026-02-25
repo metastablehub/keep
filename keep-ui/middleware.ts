@@ -97,18 +97,14 @@ export const config = {
     /*
      * Match all request paths except for the ones starting with:
      * - api (API routes)
-     * - keep_big.svg (logo)
-     * - keep.svg (logo)
-     * - gnip.webp (logo)
      * - api/aws-marketplace (aws marketplace)
      * - api/auth (auth)
      * - monitoring (monitoring)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - icons (providers' logos)
+     * - common static assets (png/svg/jpg/jpeg/gif/webp/ico)
      * - api/provider-images (provider icons)
      */
-    "/((?!keep_big\\.svg$|gnip\\.webp|api/aws-marketplace$|api/auth|monitoring|_next/static|_next/image|favicon\\.ico|icons|keep\\.svg|api/provider-images).*)",
+    "/((?!api/aws-marketplace$|api/auth|monitoring|_next/static|_next/image|api/provider-images|.*\\.(?:png|svg|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

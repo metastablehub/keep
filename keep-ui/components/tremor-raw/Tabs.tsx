@@ -28,7 +28,7 @@ const TabsList = React.forwardRef<
       // base
       "flex items-center justify-start border-b",
       // border color
-      "border-gray-200 dark:border-gray-800",
+      "border-border",
       className
     )}
     {...props}
@@ -48,16 +48,15 @@ const TabsTrigger = React.forwardRef<
       // base
       "flex items-center justify-center whitespace-nowrap border-b-2 border-transparent px-3 pb-3 text-sm font-medium transition-all",
       // text color
-      "text-gray-500 dark:text-gray-500",
+      "text-muted-foreground",
       // hover
-      "hover:text-gray-700 hover:dark:text-gray-400",
+      "hover:text-foreground",
       // border hover
-      "hover:border-gray-300 hover:dark:border-gray-400",
+      "hover:border-border",
       // selected
-      "data-[state=active]:border-blue-500 data-[state=active]:text-blue-500",
-      "data-[state=active]:dark:border-blue-500 data-[state=active]:dark:text-blue-500",
+      "data-[state=active]:border-foreground data-[state=active]:text-foreground",
       // disabled
-      "disabled:pointer-events-none disabled:text-gray-300 dark:disabled:text-gray-700",
+      "disabled:pointer-events-none disabled:opacity-50",
       focusRing,
       className
     )}

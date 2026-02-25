@@ -17,7 +17,7 @@ export const predefinedThemes = {
     low: "bg-white",
     info: "bg-white",
   },
-  Keep: {
+  Encarta: {
     critical: "bg-blue-400", // Highest opacity for critical
     high: "bg-blue-300",
     warning: "bg-blue-200",
@@ -35,7 +35,7 @@ export const predefinedThemes = {
 
 const themeKeyMapping = {
   0: "Transparent",
-  1: "Keep",
+  1: "Encarta",
   2: "Basic",
 };
 
@@ -71,7 +71,7 @@ export const AlertTableThemeSelection = ({
           <Tabs value={String(Object.keys(predefinedThemes).indexOf(selectedTab))} onValueChange={(v) => handleTabChange(Number(v) as 0 | 1 | 2)}>
             <TabsList data-testid="theme-tab-list">
               <TabsTrigger value="0">Transparent</TabsTrigger>
-              <TabsTrigger value="1">Keep</TabsTrigger>
+              <TabsTrigger value="1">Encarta</TabsTrigger>
               <TabsTrigger value="2">Basic</TabsTrigger>
             </TabsList>
             {Object.keys(predefinedThemes).map((themeName, index) => (

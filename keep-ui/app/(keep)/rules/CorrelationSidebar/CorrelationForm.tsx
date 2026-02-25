@@ -88,7 +88,7 @@ export const CorrelationForm = ({
             <Button
               className="cursor-default ml-2"
               type="button"
-              title="When the first alert arrives, Keep calculates the timespan. Any new alert within this timeframe will correlate into the same incident. The timeframe cannot exceed 90 days."
+              title="When the first alert arrives, Encarta calculates the timespan. Any new alert within this timeframe will correlate into the same incident. The timeframe cannot exceed 90 days."
               size="xs"
               variant="light"
             >
@@ -138,7 +138,7 @@ export const CorrelationForm = ({
           </label>
           <TextInput
             type="text"
-            placeholder="Use Keep's expressions to create the incident name, for example: 'Incident on hosts {{ alert.host }}' will create an incident name like 'Incident on hosts host1, host2'. Default: correlation rule name will be used."
+            placeholder="Use Encarta's expressions to create the incident name, for example: 'Incident on hosts {{ alert.host }}' will create an incident name like 'Incident on hosts host1, host2'. Default: correlation rule name will be used."
             className="mt-2"
             {...register("incidentNameTemplate", {
               required: {
@@ -335,14 +335,16 @@ export const CorrelationForm = ({
             name="assignee"
             render={({ field: { value, onChange } }) => (
               <Select
-                value={value || ""}
-                onValueChange={onChange}
+                value={value || "__no_assignment__"}
+                onValueChange={(v) =>
+                  onChange(v === "__no_assignment__" ? "" : v)
+                }
               >
                 <SelectTrigger className="mt-2">
                   <SelectValue placeholder="No assignment" />
                 </SelectTrigger>
                 <SelectContent>
-                <SelectItem value="">No assignment</SelectItem>
+                <SelectItem value="__no_assignment__">No assignment</SelectItem>
                 {users.map((user) => (
                   <SelectItem key={user.email} value={user.email}>
                     {user.name || user.email}

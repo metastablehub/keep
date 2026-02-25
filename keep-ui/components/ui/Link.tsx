@@ -16,7 +16,7 @@ export function Link({ icon, iconPosition = "left", ...props }: LinkProps) {
       <NextLink
         {...props}
         className={clsx(
-          "text-sm transition-colors text-black hover:text-blue-500 font-semibold border-b hover:border-b-blue-500/50",
+          "text-sm transition-colors text-foreground hover:text-foreground/70 font-semibold border-b border-b-border hover:border-b-foreground/50",
           props.className
         )}
       >
@@ -31,12 +31,12 @@ export function Link({ icon, iconPosition = "left", ...props }: LinkProps) {
     <NextLink
       {...props}
       className={clsx(
-        "group text-sm text-black inline-flex gap-1 items-center transition-colors hover:text-blue-500",
+        "group text-sm text-foreground inline-flex gap-1 items-center transition-colors hover:text-foreground/70",
         props.className
       )}
     >
       {iconPosition === "left" && <Icon className={iconClassName} />}
-      <span className="inline-block transition-[border] border-b group-hover:border-b-blue-500/50">
+      <span className="inline-block transition-[border] border-b border-b-border group-hover:border-b-foreground/50">
         {props.children}
       </span>
       {iconPosition === "right" && <Icon className={iconClassName} />}

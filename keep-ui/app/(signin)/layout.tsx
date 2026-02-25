@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 export const metadata = {
-  title: "Keep",
+  title: "Encarta",
   description: "The open-source alert management and AIOps platform",
 };
 
@@ -18,14 +18,14 @@ export default function RootLayout({
             <div className="flex items-center gap-3">
               <Image
                 src="/keep_big.svg"
-                alt="Keep Logo"
+                alt="Encarta Logo"
                 width={48}
                 height={48}
                 priority
                 className="object-contain h-full"
               />
               <span className="text-lg font-bold text-gray-900 dark:text-gray-50">
-                Keep
+                Encarta
               </span>
             </div>
             <div

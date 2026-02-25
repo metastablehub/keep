@@ -76,7 +76,7 @@ export const NoiseReductionLinks = ({ session }: NoiseReductionLinksProps) => {
   return (
     <div>
       {tenantConfig ? (
-        <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+        <span className="block h-6 text-xs font-medium leading-6 text-muted-foreground">
           AI Noise Reduction
         </span>
       ) : (

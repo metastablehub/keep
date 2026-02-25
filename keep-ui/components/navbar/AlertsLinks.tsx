@@ -72,15 +72,15 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
     <>
       <div>
         <div className="flex items-center relative group">
-          <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+          <span className="block h-6 text-xs font-medium leading-6 text-muted-foreground">
             Alerts
           </span>
           <FiFilter
             className={clsx(
               "absolute left-full ml-2 cursor-pointer transition-opacity",
               {
-                "opacity-100 text-blue-500": storedTags.length > 0,
-                "opacity-0 group-hover:opacity-100 text-gray-400 group-hover:text-blue-500":
+                "opacity-100 text-foreground": storedTags.length > 0,
+                "opacity-0 group-hover:opacity-100 text-muted-foreground group-hover:text-foreground":
                   storedTags.length === 0,
               }
             )}
@@ -120,10 +120,10 @@ export const AlertsLinks = ({ session }: AlertsLinksProps) => {
       <Modal
         isOpen={isTagModalOpen}
         onClose={() => setIsTagModalOpen(false)}
-        className="w-[30%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-gray-200 dark:ring-gray-800 bg-white p-6 text-left align-middle shadow-lg transition-all rounded-xl"
+        className="w-[30%] max-w-screen-2xl max-h-[710px] transform overflow-auto ring-2 ring-border bg-background p-6 text-left align-middle shadow-lg transition-all rounded-xl"
       >
         <div className="space-y-2">
-          <p className="text-sm text-gray-700 dark:text-gray-300">Select tags to watch</p>
+          <p className="text-sm text-foreground">Select tags to watch</p>
           <Callout title="" variant="warning">
             Customize your presets list by watching specific tags.
           </Callout>

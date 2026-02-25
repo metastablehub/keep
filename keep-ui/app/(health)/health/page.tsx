@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ProviderHealthPage from "./check";
 
 export const metadata: Metadata = {
-  title: "Keep – Check your alerts quality",
+  title: "Encarta – Check your alerts quality",
   description:
     "Easily check the configuration quality of your observability tools such as Datadog, Grafana, Prometheus, and more without the need to sign up.",
 };

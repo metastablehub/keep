@@ -15,7 +15,7 @@ const Label = React.forwardRef<
       // base
       "text-sm font-medium leading-none",
       // text color
-      "text-gray-900 dark:text-gray-50",
+      "text-foreground",
       // disabled
       "peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
       className

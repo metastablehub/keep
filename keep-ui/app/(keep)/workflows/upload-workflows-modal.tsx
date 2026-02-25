@@ -153,7 +153,7 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
           </Button>
         </div>
         <div className="mt-4 text-sm">
-          <h3>Or just try some from Keep examples:</h3>
+          <h3>Or just try some from Encarta examples:</h3>
           <Button
             className="mt-2"
             size="md"
@@ -180,7 +180,7 @@ export const UploadWorkflowsModal: React.FC<UploadWorkflowsModalProps> = ({
               href="https://github.com/keephq/keep/tree/main/examples/workflows"
               target="_blank"
             >
-              Keep GitHub repo
+              Encarta GitHub repo
             </a>
           </p>
         </div>

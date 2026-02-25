@@ -12,24 +12,24 @@ const badgeVariants = tv({
   variants: {
     variant: {
       default: [
-        "bg-blue-50 text-blue-900 ring-blue-500/30",
-        "dark:bg-blue-400/10 dark:text-blue-400 dark:ring-blue-400/30",
+        "bg-primary text-primary-foreground ring-transparent",
       ],
       neutral: [
-        "bg-gray-50 text-gray-900 ring-gray-500/30",
-        "dark:bg-gray-400/10 dark:text-gray-400 dark:ring-gray-400/20",
+        "bg-secondary text-secondary-foreground ring-border",
       ],
       success: [
-        "bg-emerald-50 text-emerald-900 ring-emerald-600/30",
+        "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
         "dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20",
       ],
       error: [
-        "bg-rose-50 text-rose-900 ring-rose-600/20",
-        "dark:bg-rose-400/10 dark:text-rose-500 dark:ring-rose-400/20",
+        "bg-destructive/10 text-destructive ring-destructive/20",
       ],
       warning: [
-        "bg-orange-50 text-orange-900 ring-orange-600/30",
+        "bg-orange-50 text-orange-700 ring-orange-600/20",
         "dark:bg-orange-400/10 dark:text-orange-500 dark:ring-orange-400/20",
+      ],
+      outline: [
+        "bg-transparent text-foreground ring-border",
       ],
     },
     size: {

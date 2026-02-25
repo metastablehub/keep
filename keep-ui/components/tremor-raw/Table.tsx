@@ -14,7 +14,7 @@ const TableRoot = React.forwardRef<
     tremor-id="tremor-raw"
     {...props}
   >
-    <table className="w-full caption-bottom border-b border-gray-200 dark:border-gray-800">
+    <table className="w-full caption-bottom border-b border-border">
       {children}
     </table>
   </div>
@@ -29,7 +29,7 @@ const Table = React.forwardRef<
   <table
     ref={forwardedRef}
     className={cx(
-      "w-full caption-bottom border-b border-gray-200 dark:border-gray-800",
+      "w-full caption-bottom border-b border-border",
       className
     )}
     {...props}
@@ -55,9 +55,9 @@ const TableHeaderCell = React.forwardRef<
     ref={forwardedRef}
     className={cx(
       // base
-      "border-b border-gray-200 px-4 py-1 text-left text-sm font-semibold dark:border-gray-800 whitespace-nowrap",
+      "border-b border-border px-4 py-1 text-left text-sm font-semibold whitespace-nowrap",
       // text color
-      "text-gray-900 dark:text-gray-50",
+      "text-foreground",
       className
     )}
     {...props}
@@ -73,7 +73,7 @@ const TableBody = React.forwardRef<
   <tbody
     ref={forwardedRef}
     className={cx(
-      "divide-y divide-gray-200 dark:divide-gray-800",
+      "divide-y divide-border",
       className
     )}
     {...props}
@@ -89,6 +89,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={forwardedRef}
     className={cx(
+      "transition-colors hover:bg-muted/50",
       "[&_td:last-child]:pr-4 [&_th:last-child]:pr-4",
       "[&_td:first-child]:pl-4 [&_th:first-child]:pl-4",
       className
@@ -109,7 +110,7 @@ const TableCell = React.forwardRef<
       // base
       "p-4 text-sm",
       // text color
-      "text-gray-700 dark:text-gray-300",
+      "text-foreground",
       className
     )}
     {...props}
@@ -127,8 +128,8 @@ const TableFoot = React.forwardRef<
       ref={forwardedRef}
       className={cx(
         // base
-        "border-t border-gray-200 text-left font-medium dark:border-gray-800",
-        "text-gray-900 dark:text-gray-50",
+        "border-t border-border text-left font-medium",
+        "text-foreground",
         className
       )}
       {...props}
@@ -146,7 +147,7 @@ const TableCaption = React.forwardRef<
     ref={forwardedRef}
     className={cx(
       "mt-3 px-3 text-center text-sm",
-      "text-gray-500 dark:text-gray-500",
+      "text-muted-foreground",
       className
     )}
     {...props}

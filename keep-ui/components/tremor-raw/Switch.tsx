@@ -15,8 +15,8 @@ const Switch = React.forwardRef<
       // base
       "group relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors",
       // enabled
-      "data-[state=checked]:bg-blue-500",
-      "data-[state=unchecked]:bg-gray-200 data-[state=unchecked]:dark:bg-gray-800",
+      "data-[state=checked]:bg-primary",
+      "data-[state=unchecked]:bg-input",
       // disabled
       "data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
       focusRing,

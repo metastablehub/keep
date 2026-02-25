@@ -28,7 +28,7 @@ export default function NotAuthorized({ message }: { message?: string }) {
           </Link>
         </p>
       </div>
-      <Image src="/keep.svg" alt="Keep" width={150} height={150} />
+      <Image src="/keep.svg" alt="Encarta" width={150} height={150} />
       <Button
         onClick={() => {
           router.back();

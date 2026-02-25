@@ -10,24 +10,21 @@ const calloutVariants = tv({
   variants: {
     variant: {
       default: [
-        "bg-blue-50 border-blue-200 text-blue-900",
-        "dark:bg-blue-400/10 dark:border-blue-400/20 dark:text-blue-400",
+        "bg-muted border-border text-foreground",
       ],
       success: [
         "bg-emerald-50 border-emerald-200 text-emerald-900",
         "dark:bg-emerald-400/10 dark:border-emerald-400/20 dark:text-emerald-400",
       ],
       error: [
-        "bg-rose-50 border-rose-200 text-rose-900",
-        "dark:bg-rose-400/10 dark:border-rose-400/20 dark:text-rose-500",
+        "bg-destructive/10 border-destructive/20 text-destructive",
       ],
       warning: [
         "bg-orange-50 border-orange-200 text-orange-900",
         "dark:bg-orange-400/10 dark:border-orange-400/20 dark:text-orange-500",
       ],
       neutral: [
-        "bg-gray-50 border-gray-200 text-gray-900",
-        "dark:bg-gray-400/10 dark:border-gray-400/20 dark:text-gray-300",
+        "bg-muted border-border text-muted-foreground",
       ],
     },
   },

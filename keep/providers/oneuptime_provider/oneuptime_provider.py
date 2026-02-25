@@ -65,7 +65,7 @@ KEEP_TO_ONEUPTIME_STATE_MAP = {
 class OneuptimeProvider(BaseProvider):
     """Create, update, and resolve incidents in OneUptime."""
 
-    PROVIDER_DISPLAY_NAME = "OneUptime"
+    PROVIDER_DISPLAY_NAME = "Encarta On-Call"
     PROVIDER_CATEGORY = ["Incident Management"]
     PROVIDER_TAGS = ["incident"]
     PROVIDER_SCOPES = [

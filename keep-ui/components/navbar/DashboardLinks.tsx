@@ -80,7 +80,7 @@ export const DashboardLinks = () => {
   return (
     <div>
       <div className="flex items-center gap-x-2">
-        <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+        <span className="block h-6 text-xs font-medium leading-6 text-muted-foreground">
           Dashboards
         </span>
         <Badge variant="default" size="xs" className="text-[11px]">
@@ -105,7 +105,7 @@ export const DashboardLinks = () => {
                 />
               ))
             ) : (
-              <p className="text-xs text-gray-500 dark:text-gray-500 max-w-[200px] px-2 py-1">
+              <p className="text-xs text-muted-foreground max-w-[200px] px-2 py-1">
                 Dashboards will appear here when saved.
               </p>
             )}

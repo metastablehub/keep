@@ -1,11 +1,11 @@
 .incident-chat {
   .copilotKitInput {
-    @apply sticky bottom-0 bg-white w-[98%] !important;
-    @apply flex items-center outline-none rounded-lg px-3 py-2 mx-2 text-sm focus:ring-2 transition duration-100 border shadow-sm focus:border-blue-400 focus:ring-blue-200 dark:shadow-sm focus:dark:border-blue-500 focus:dark:ring-blue-900 bg-white dark:bg-gray-950 hover:bg-gray-50 dark:hover:bg-gray-900 text-gray-900 dark:text-gray-50 border-gray-200 dark:border-gray-800 placeholder:text-gray-700 dark:placeholder:text-gray-300 !important;
+    @apply sticky bottom-0 bg-background w-[98%] !important;
+    @apply flex items-center outline-none rounded-lg px-3 py-2 mx-2 text-sm focus:ring-2 transition duration-100 border shadow-sm focus:border-ring focus:ring-ring/20 bg-background hover:bg-accent text-foreground border-input placeholder:text-muted-foreground !important;
   }
 
   .copilotKitInput:hover textarea {
-    @apply bg-gray-50 dark:bg-gray-900 transition duration-100 !important;
+    @apply bg-accent transition duration-100 !important;
   }
 
   .copilotKitInput textarea {
@@ -25,11 +25,11 @@
   }
 
   .copilotKitUserMessage {
-    @apply bg-gray-200 dark:bg-gray-800 !important;
+    @apply bg-muted !important;
   }
 
   .copilotKitMessages .suggestion {
-    @apply bg-white text-black scale-100 border-gray-200 dark:border-gray-800 border-2 hover:border-blue-500 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950 transition !important;
+    @apply bg-background text-foreground scale-100 border-border border-2 hover:border-ring hover:text-foreground hover:bg-accent transition !important;
   }
 
   .chat-container {
@@ -58,7 +58,7 @@
   }
 
   .message-feedback button {
-    @apply text-gray-700 dark:text-gray-300;
+    @apply text-muted-foreground;
     opacity: 0.5;
     transition: opacity 0.2s;
   }

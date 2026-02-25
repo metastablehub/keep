@@ -29,7 +29,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         <div
           className={cx(
             "relative flex h-2 w-full items-center rounded-full",
-            "bg-gray-200 dark:bg-gray-800"
+            "bg-secondary"
           )}
           role="progressbar"
           aria-label={label || "progress bar"}
@@ -40,7 +40,7 @@ const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
           <div
             className={cx(
               "h-full flex-col rounded-full",
-              "bg-blue-500 dark:bg-blue-500",
+              "bg-primary",
               showAnimation &&
                 "transform-gpu transition-all duration-300 ease-in-out"
             )}

@@ -15,7 +15,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, forwardedRef) => (
   <AccordionPrimitives.Item
     ref={forwardedRef}
-    className={cx("overflow-hidden border-b border-gray-200 dark:border-gray-800", className)}
+    className={cx("overflow-hidden border-b border-border", className)}
     tremor-id="tremor-raw"
     {...props}
   />
@@ -33,9 +33,9 @@ const AccordionTrigger = React.forwardRef<
         // base
         "group flex flex-1 cursor-pointer items-center justify-between py-4 text-left text-sm font-medium leading-none",
         // text color
-        "text-gray-900 dark:text-gray-50",
+        "text-foreground",
         // disabled
-        "data-[disabled]:cursor-default data-[disabled]:text-gray-400 dark:data-[disabled]:text-gray-600",
+        "data-[disabled]:cursor-default data-[disabled]:opacity-50",
         focusRing,
         className
       )}
@@ -49,7 +49,7 @@ const AccordionTrigger = React.forwardRef<
           // open
           "group-data-[state=open]:rotate-180",
           // text color
-          "text-gray-400 dark:text-gray-600"
+          "text-muted-foreground"
         )}
         aria-hidden="true"
       />
@@ -70,7 +70,7 @@ const AccordionContent = React.forwardRef<
     )}
     {...props}
   >
-    <div className={cx("pb-4 pt-0 text-sm text-gray-700 dark:text-gray-300")}>
+    <div className={cx("pb-4 pt-0 text-sm text-muted-foreground")}>
       {children}
     </div>
   </AccordionPrimitives.Content>

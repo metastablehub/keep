@@ -32,7 +32,7 @@ export const IncidentsLinks = ({ session }: IncidentsLinksProps) => {
 
   return (
     <div>
-      <span className="block h-6 text-xs font-medium leading-6 text-gray-500 dark:text-gray-500">
+      <span className="block h-6 text-xs font-medium leading-6 text-muted-foreground">
         Incidents
       </span>
       <ul role="list" className="mt-1 space-y-2">

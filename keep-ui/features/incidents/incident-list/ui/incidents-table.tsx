@@ -64,7 +64,7 @@ function SelectedRowActions({
 
       <div className="flex gap-2 items-center">
         {selectedRowIds.length ? (
-          <span className="text-gray-700 dark:text-gray-300 text-sm px-2">
+          <span className="text-muted-foreground text-sm px-2">
             {selectedRowIds.length} selected
           </span>
         ) : null}
@@ -218,7 +218,7 @@ export default function IncidentsTable({
               "inline-block",
               index == 0
                 ? ""
-                : "-ml-2 bg-white border-white border-2 rounded-full"
+                : "-ml-2 bg-card border-card border-2 rounded-full"
             )}
             alt={alert_source}
             height={24}
@@ -366,8 +366,8 @@ export default function IncidentsTable({
         <Card className="flex-grow">
           <div className="flex flex-col items-center justify-center gap-y-8 h-full">
             <div className="text-center space-y-3">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50 text-2xl">No Incidents Matching Filters</h3>
-              <p className="text-gray-500 dark:text-gray-400 text-gray-400">
+              <h3 className="text-lg font-semibold text-foreground text-2xl">No Incidents Matching Filters</h3>
+              <p className="text-muted-foreground">
                 Try changing the filters
               </p>
             </div>

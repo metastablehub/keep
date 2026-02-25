@@ -57,7 +57,7 @@ const GenericPopover: React.FC<PopoverProps> = ({
           </Popover.Button>
           <Popover.Overlay className="fixed inset-0 bg-black opacity-30 z-20" />
           <Popover.Panel
-            className="bg-white z-30 p-4 rounded-sm"
+            className="bg-card z-30 p-4 rounded-sm"
             ref={refs.setFloating}
             style={floatingStyles}
           >

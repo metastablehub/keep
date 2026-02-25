@@ -10,16 +10,15 @@ const textareaStyles = tv({
     // base
     "flex min-h-[4rem] w-full rounded-md border px-3 py-2 shadow-sm outline-none transition sm:text-sm",
     // border color
-    "border-gray-300 dark:border-gray-800",
+    "border-input",
     // text color
-    "text-gray-900 dark:text-gray-50",
+    "text-foreground",
     // placeholder color
-    "placeholder-gray-400 dark:placeholder-gray-500",
+    "placeholder-muted-foreground",
     // background color
-    "bg-white dark:bg-[#090E1A]",
+    "bg-background",
     // disabled
-    "disabled:border-gray-300 disabled:bg-gray-100 disabled:text-gray-400",
-    "disabled:dark:border-gray-700 disabled:dark:bg-gray-800 disabled:dark:text-gray-500",
+    "disabled:opacity-50 disabled:cursor-not-allowed",
     // focus
     focusInput,
   ],

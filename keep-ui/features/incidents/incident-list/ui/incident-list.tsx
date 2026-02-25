@@ -302,7 +302,7 @@ export function IncidentList({
           <Card className="mt-10 mb-10 flex-grow">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Incident Predictions</h3>
             <p className="text-gray-500 dark:text-gray-400">
-              Possible problems predicted by Keep AI & Correlation Rules{" "}
+              Possible problems predicted by Encarta AI & Correlation Rules{" "}
               <Badge variant="warning">Beta</Badge>
             </p>
             <PredictedIncidentsTable

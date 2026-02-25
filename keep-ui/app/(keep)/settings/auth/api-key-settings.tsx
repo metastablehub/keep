@@ -113,7 +113,7 @@ export default function ApiKeySettings({ selectedTab }: Props) {
             disabled={!createApiKeyEnabled}
             title={
               !createApiKeyEnabled
-                ? "API Key creation is disabled because Keep is running in NO_AUTH mode."
+                ? "API Key creation is disabled because Encarta is running in NO_AUTH mode."
                 : "Add user"
             }
           >
