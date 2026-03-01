@@ -21,7 +21,7 @@ git checkout workflow-updates
 ### Step 2: Create state directory
 
 ```bash
-mkdir -p state
+mkdir -p state && chown 1000:1000 state
 ```
 
 ### Step 3: Find your VM's IP
