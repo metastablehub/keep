@@ -31,7 +31,13 @@ curl -s ifconfig.me
 ```
 
 ### Step 4: Start
+**Sign in to your GHCR account:**
 
+```bash
+export GHCR_USERNAME=metastablehub
+export GHCR_TOKEN=<<your_PAT>>
+echo <<your_PAT>> | docker login ghcr.io -u metastablehub --password-stdin
+```
 **Option A — Pull pre-built images (fastest, no build needed):**
 
 ```bash
